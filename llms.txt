@@ -1,0 +1,11 @@
+# Cálculo en una variable
+
+> Límites, continuidad, derivada e integral de funciones de una variable real: teoremas del valor medio, Taylor, el teorema fundamental del cálculo, técnicas de integración, aplicaciones e integrales impropias.
+
+Curso visual e interactivo de Alexander A. Ramírez M., con licencia CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/deed.es). Sitio: https://aaramirez.github.io/mate-calculo/
+
+Cada página tiene su versión en Markdown (el mismo nombre con .md). El curso entero en un solo archivo: https://aaramirez.github.io/mate-calculo/curso-completo.md
+
+## Tabla de contenido
+
+- [Tabla de contenido](https://aaramirez.github.io/mate-calculo/temario.md)

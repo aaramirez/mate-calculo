@@ -1,0 +1,1103 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inecuaciones y aproximaciones · Cálculo en una variable · Cálculo en una variable</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Límites, continuidad, derivada e integral de funciones de una variable real: teoremas del valor medio, Taylor, el teorema fundamental del cálculo, técnicas de integración, aplicaciones e integrales impropias.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="inecuaciones-y-aproximaciones">
+<header class="topbar"><a class="brand" href="index.html">Cálculo en <b>una variable</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 01 DE 12</span><h1>Inecuaciones, errores y aproximaciones</h1><p class="lede">El cálculo casi nunca dice «es igual a»: dice «está a menos de», «queda entre», «se equivoca en menos de». Antes del primer límite hace falta soltura con ese idioma. Este capítulo enseña a resolver desigualdades con álgebra y con gráficas, a leer el valor absoluto como una distancia, a encerrar una raíz que no se puede despejar, a medir cuánto se equivoca una aproximación y a usar la desigualdad triangular, la herramienta que aparecerá en casi todas las demostraciones del curso.</p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Por qué el cálculo empieza con desigualdades</h2><div class="prose"><p>Un taller que fabrica tornillos no promete que cada uno mida exactamente 10 mm: promete que mide entre 9,95 y 10,05 mm. Esa promesa, «10 mm con una tolerancia de 0,05», es una desigualdad, y es la única clase de promesa que se puede cumplir en el mundo real. El cálculo hace lo mismo con los números: en lugar de exigir igualdades imposibles, dice qué tan cerca se está.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en la tolerancia de una pieza como un margen alrededor de un blanco. Al cliente no le importa dónde cae exactamente el tornillo dentro del margen; le importa que no se salga. La pregunta del cálculo es siempre de ese tipo: «¿puedo garantizar que me quedo dentro del margen?», y la respuesta se escribe con desigualdades.</p></div><div class="prose"><p>El ejemplo que recorre el curso es un viaje. Sofía maneja de Valle Alto a Puerto Azul por una autopista; sale del reposo y llega en reposo cuatro horas después. Su velocidad, en km/h, a las <span class="math">t</span> horas de salir es</p><div class="math-display" id="eq:c01-velocidad">v(t)=120t-30t^2,\qquad 0\le t\le 4.\tag{1.1}</div><p>¿Durante qué parte del viaje iba a más de 100 km/h? No se pregunta por un instante, sino por todos los <span class="math">t</span> que cumplen <span class="math">v(t)&gt;100</span>. Eso es una <b>inecuación</b> (<i>inequality</i>): una desigualdad con una incógnita, cuya solución es un conjunto de números.</p><div class="math-display">120t-30t^2&gt;100 \iff 30t^2-120t+100&lt;0 \iff 3t^2-12t+10&lt;0.</div><p>La parábola <span class="math">3t^2-12t+10</span> abre hacia arriba y se anula en <span class="math">t=2\pm\tfrac{\sqrt6}{3}</span>, así que es negativa justo entre sus dos raíces. Sofía iba a más de 100 km/h para <span class="math">t\in(2-\tfrac{\sqrt6}{3},\,2+\tfrac{\sqrt6}{3})\approx(1{,}184;\ 2{,}816)</span>, es decir, durante <span class="math">\tfrac{2\sqrt6}{3}\approx1{,}633</span> horas, una hora y 38 minutos.</p></div><figure class="fig fig-esquema" id="01-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 400" style="min-width:640px" role="img" aria-label="La velocidad de Sofía, v de t igual a 120 t menos 30 t al cuadrado, entre t igual a 0 y t igual a 4 horas: una parábola que sube desde 0, llega a 120 kilómetros por hora en t igual a 2 y vuelve a 0 en t igual a 4. La recta horizontal v igual a 100 la corta en t aproximadamente 1,184 y 2,816. El tramo de la curva por encima de la recta está resaltado en verde y el intervalo de tiempo correspondiente, de 1,184 a 2,816, está marcado sobre el eje t.">
+<defs><clipPath id="m01-d1-clip0"><rect x="60.0" y="40.0" width="480.0" height="300.0"/></clipPath><marker id="m01-d1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<path d="M60.0 40.0 L60.0 340.0" class="ln" style="stroke:var(--grid);stroke-width:1"/>
+<path d="M174.3 40.0 L174.3 340.0" class="ln" style="stroke:var(--grid);stroke-width:1"/>
+<path d="M288.6 40.0 L288.6 340.0" class="ln" style="stroke:var(--grid);stroke-width:1"/>
+<path d="M402.9 40.0 L402.9 340.0" class="ln" style="stroke:var(--grid);stroke-width:1"/>
+<path d="M517.1 40.0 L517.1 340.0" class="ln" style="stroke:var(--grid);stroke-width:1"/>
+<path d="M60.0 295.6 L540.0 295.6" class="ln" style="stroke:var(--grid);stroke-width:1"/>
+<path d="M60.0 251.1 L540.0 251.1" class="ln" style="stroke:var(--grid);stroke-width:1"/>
+<path d="M60.0 206.7 L540.0 206.7" class="ln" style="stroke:var(--grid);stroke-width:1"/>
+<path d="M60.0 162.2 L540.0 162.2" class="ln" style="stroke:var(--grid);stroke-width:1"/>
+<path d="M60.0 117.8 L540.0 117.8" class="ln" style="stroke:var(--grid);stroke-width:1"/>
+<path d="M60.0 73.3 L540.0 73.3" class="ln" style="stroke:var(--grid);stroke-width:1"/>
+<path d="M60.0 340.0 L548.0 340.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#m01-d1-muted)"/>
+<text x="552.0" y="344.0" class="t t-b t-mono">t (h)</text>
+<path d="M60.0 340.0 L60.0 32.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#m01-d1-muted)"/>
+<text x="67.0" y="36.0" class="t t-b t-mono">v (km/h)</text>
+<path d="M174.3 337.0 L174.3 343.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="174.3" y="356.0" class="t t-s t-mono t-m" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round">1</text>
+<path d="M288.6 337.0 L288.6 343.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="288.6" y="356.0" class="t t-s t-mono t-m" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round">2</text>
+<path d="M402.9 337.0 L402.9 343.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="402.9" y="356.0" class="t t-s t-mono t-m" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round">3</text>
+<path d="M517.1 337.0 L517.1 343.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="517.1" y="356.0" class="t t-s t-mono t-m" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round">4</text>
+<path d="M57.0 295.6 L63.0 295.6" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="54.0" y="299.6" class="t t-s t-mono t-m" text-anchor="end" style="paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round">20</text>
+<path d="M57.0 251.1 L63.0 251.1" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="54.0" y="255.1" class="t t-s t-mono t-m" text-anchor="end" style="paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round">40</text>
+<path d="M57.0 206.7 L63.0 206.7" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="54.0" y="210.7" class="t t-s t-mono t-m" text-anchor="end" style="paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round">60</text>
+<path d="M57.0 162.2 L63.0 162.2" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="54.0" y="166.2" class="t t-s t-mono t-m" text-anchor="end" style="paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round">80</text>
+<path d="M57.0 117.8 L63.0 117.8" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="54.0" y="121.8" class="t t-s t-mono t-m" text-anchor="end" style="paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round">100</text>
+<path d="M57.0 73.3 L63.0 73.3" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="54.0" y="77.3" class="t t-s t-mono t-m" text-anchor="end" style="paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round">120</text>
+<path d="M195.3 117.8 L196.2 116.9 L197.1 116.0 L198.1 115.2 L199.0 114.3 L199.9 113.4 L200.9 112.6 L201.8 111.8 L202.7 111.0 L203.7 110.1 L204.6 109.3 L205.5 108.5 L206.5 107.8 L207.4 107.0 L208.3 106.2 L209.3 105.4 L210.2 104.7 L211.1 104.0 L212.1 103.2 L213.0 102.5 L213.9 101.8 L214.9 101.1 L215.8 100.4 L216.7 99.7 L217.7 99.0 L218.6 98.3 L219.5 97.7 L220.5 97.0 L221.4 96.4 L222.3 95.7 L223.3 95.1 L224.2 94.5 L225.1 93.9 L226.1 93.3 L227.0 92.7 L227.9 92.1 L228.9 91.5 L229.8 91.0 L230.7 90.4 L231.6 89.9 L232.6 89.3 L233.5 88.8 L234.4 88.3 L235.4 87.8 L236.3 87.3 L237.2 86.8 L238.2 86.3 L239.1 85.8 L240.0 85.4 L241.0 84.9 L241.9 84.4 L242.8 84.0 L243.8 83.6 L244.7 83.2 L245.6 82.7 L246.6 82.3 L247.5 81.9 L248.4 81.6 L249.4 81.2 L250.3 80.8 L251.2 80.4 L252.2 80.1 L253.1 79.8 L254.0 79.4 L255.0 79.1 L255.9 78.8 L256.8 78.5 L257.8 78.2 L258.7 77.9 L259.6 77.6 L260.6 77.3 L261.5 77.1 L262.4 76.8 L263.4 76.6 L264.3 76.3 L265.2 76.1 L266.2 75.9 L267.1 75.7 L268.0 75.5 L269.0 75.3 L269.9 75.1 L270.8 74.9 L271.8 74.8 L272.7 74.6 L273.6 74.5 L274.6 74.3 L275.5 74.2 L276.4 74.1 L277.4 74.0 L278.3 73.9 L279.2 73.8 L280.2 73.7 L281.1 73.6 L282.0 73.6 L283.0 73.5 L283.9 73.4 L284.8 73.4 L285.8 73.4 L286.7 73.4 L287.6 73.3 L288.6 73.3 L289.5 73.3 L290.4 73.4 L291.4 73.4 L292.3 73.4 L293.2 73.4 L294.2 73.5 L295.1 73.6 L296.0 73.6 L297.0 73.7 L297.9 73.8 L298.8 73.9 L299.8 74.0 L300.7 74.1 L301.6 74.2 L302.6 74.3 L303.5 74.5 L304.4 74.6 L305.4 74.8 L306.3 74.9 L307.2 75.1 L308.2 75.3 L309.1 75.5 L310.0 75.7 L311.0 75.9 L311.9 76.1 L312.8 76.3 L313.8 76.6 L314.7 76.8 L315.6 77.1 L316.6 77.3 L317.5 77.6 L318.4 77.9 L319.4 78.2 L320.3 78.5 L321.2 78.8 L322.2 79.1 L323.1 79.4 L324.0 79.8 L325.0 80.1 L325.9 80.4 L326.8 80.8 L327.8 81.2 L328.7 81.6 L329.6 81.9 L330.6 82.3 L331.5 82.7 L332.4 83.2 L333.4 83.6 L334.3 84.0 L335.2 84.4 L336.2 84.9 L337.1 85.4 L338.0 85.8 L339.0 86.3 L339.9 86.8 L340.8 87.3 L341.8 87.8 L342.7 88.3 L343.6 88.8 L344.6 89.3 L345.5 89.9 L346.4 90.4 L347.4 91.0 L348.3 91.5 L349.2 92.1 L350.2 92.7 L351.1 93.3 L352.0 93.9 L353.0 94.5 L353.9 95.1 L354.8 95.7 L355.8 96.4 L356.7 97.0 L357.6 97.7 L358.6 98.3 L359.5 99.0 L360.4 99.7 L361.4 100.4 L362.3 101.1 L363.2 101.8 L364.2 102.5 L365.1 103.2 L366.0 104.0 L367.0 104.7 L367.9 105.4 L368.8 106.2 L369.8 107.0 L370.7 107.8 L371.6 108.5 L372.6 109.3 L373.5 110.1 L374.4 111.0 L375.4 111.8 L376.3 112.6 L377.2 113.4 L378.2 114.3 L379.1 115.2 L380.0 116.0 L381.0 116.9 L381.9 117.8 L381.9 117.8 L381.0 117.8 L380.0 117.8 L379.1 117.8 L378.2 117.8 L377.2 117.8 L376.3 117.8 L375.4 117.8 L374.4 117.8 L373.5 117.8 L372.6 117.8 L371.6 117.8 L370.7 117.8 L369.8 117.8 L368.8 117.8 L367.9 117.8 L367.0 117.8 L366.0 117.8 L365.1 117.8 L364.2 117.8 L363.2 117.8 L362.3 117.8 L361.4 117.8 L360.4 117.8 L359.5 117.8 L358.6 117.8 L357.6 117.8 L356.7 117.8 L355.8 117.8 L354.8 117.8 L353.9 117.8 L353.0 117.8 L352.0 117.8 L351.1 117.8 L350.2 117.8 L349.2 117.8 L348.3 117.8 L347.4 117.8 L346.4 117.8 L345.5 117.8 L344.6 117.8 L343.6 117.8 L342.7 117.8 L341.8 117.8 L340.8 117.8 L339.9 117.8 L339.0 117.8 L338.0 117.8 L337.1 117.8 L336.2 117.8 L335.2 117.8 L334.3 117.8 L333.4 117.8 L332.4 117.8 L331.5 117.8 L330.6 117.8 L329.6 117.8 L328.7 117.8 L327.8 117.8 L326.8 117.8 L325.9 117.8 L325.0 117.8 L324.0 117.8 L323.1 117.8 L322.2 117.8 L321.2 117.8 L320.3 117.8 L319.4 117.8 L318.4 117.8 L317.5 117.8 L316.6 117.8 L315.6 117.8 L314.7 117.8 L313.8 117.8 L312.8 117.8 L311.9 117.8 L311.0 117.8 L310.0 117.8 L309.1 117.8 L308.2 117.8 L307.2 117.8 L306.3 117.8 L305.4 117.8 L304.4 117.8 L303.5 117.8 L302.6 117.8 L301.6 117.8 L300.7 117.8 L299.8 117.8 L298.8 117.8 L297.9 117.8 L297.0 117.8 L296.0 117.8 L295.1 117.8 L294.2 117.8 L293.2 117.8 L292.3 117.8 L291.4 117.8 L290.4 117.8 L289.5 117.8 L288.6 117.8 L287.6 117.8 L286.7 117.8 L285.8 117.8 L284.8 117.8 L283.9 117.8 L283.0 117.8 L282.0 117.8 L281.1 117.8 L280.2 117.8 L279.2 117.8 L278.3 117.8 L277.4 117.8 L276.4 117.8 L275.5 117.8 L274.6 117.8 L273.6 117.8 L272.7 117.8 L271.8 117.8 L270.8 117.8 L269.9 117.8 L269.0 117.8 L268.0 117.8 L267.1 117.8 L266.2 117.8 L265.2 117.8 L264.3 117.8 L263.4 117.8 L262.4 117.8 L261.5 117.8 L260.6 117.8 L259.6 117.8 L258.7 117.8 L257.8 117.8 L256.8 117.8 L255.9 117.8 L255.0 117.8 L254.0 117.8 L253.1 117.8 L252.2 117.8 L251.2 117.8 L250.3 117.8 L249.4 117.8 L248.4 117.8 L247.5 117.8 L246.6 117.8 L245.6 117.8 L244.7 117.8 L243.8 117.8 L242.8 117.8 L241.9 117.8 L241.0 117.8 L240.0 117.8 L239.1 117.8 L238.2 117.8 L237.2 117.8 L236.3 117.8 L235.4 117.8 L234.4 117.8 L233.5 117.8 L232.6 117.8 L231.6 117.8 L230.7 117.8 L229.8 117.8 L228.9 117.8 L227.9 117.8 L227.0 117.8 L226.1 117.8 L225.1 117.8 L224.2 117.8 L223.3 117.8 L222.3 117.8 L221.4 117.8 L220.5 117.8 L219.5 117.8 L218.6 117.8 L217.7 117.8 L216.7 117.8 L215.8 117.8 L214.9 117.8 L213.9 117.8 L213.0 117.8 L212.1 117.8 L211.1 117.8 L210.2 117.8 L209.3 117.8 L208.3 117.8 L207.4 117.8 L206.5 117.8 L205.5 117.8 L204.6 117.8 L203.7 117.8 L202.7 117.8 L201.8 117.8 L200.9 117.8 L199.9 117.8 L199.0 117.8 L198.1 117.8 L197.1 117.8 L196.2 117.8 L195.3 117.8Z" clip-path="url(#m01-d1-clip0)" style="fill:var(--good-soft);fill-opacity:0.9;stroke:none"/>
+<path d="M60.0 117.8 L540.0 117.8" class="ln ln-d" style="stroke:var(--warm);stroke-width:1.8"/>
+<text x="534.3" y="109.8" class="t t-s t-b k-warm" text-anchor="end">v = 100</text>
+<path d="M60.0 340.0 L61.1 337.3 L62.3 334.7 L63.4 332.1 L64.6 329.4 L65.7 326.8 L66.9 324.2 L68.0 321.7 L69.1 319.1 L70.3 316.5 L71.4 314.0 L72.6 311.5 L73.7 309.0 L74.9 306.5 L76.0 304.0 L77.1 301.5 L78.3 299.0 L79.4 296.6 L80.6 294.2 L81.7 291.7 L82.9 289.3 L84.0 286.9 L85.1 284.6 L86.3 282.2 L87.4 279.8 L88.6 277.5 L89.7 275.2 L90.9 272.9 L92.0 270.6 L93.1 268.3 L94.3 266.0 L95.4 263.7 L96.6 261.5 L97.7 259.3 L98.9 257.0 L100.0 254.8 L101.1 252.6 L102.3 250.5 L103.4 248.3 L104.6 246.1 L105.7 244.0 L106.9 241.9 L108.0 239.8 L109.1 237.7 L110.3 235.6 L111.4 233.5 L112.6 231.4 L113.7 229.4 L114.9 227.4 L116.0 225.3 L117.1 223.3 L118.3 221.3 L119.4 219.4 L120.6 217.4 L121.7 215.4 L122.9 213.5 L124.0 211.6 L125.1 209.7 L126.3 207.8 L127.4 205.9 L128.6 204.0 L129.7 202.1 L130.9 200.3 L132.0 198.5 L133.1 196.6 L134.3 194.8 L135.4 193.0 L136.6 191.3 L137.7 189.5 L138.9 187.7 L140.0 186.0 L141.1 184.3 L142.3 182.6 L143.4 180.9 L144.6 179.2 L145.7 177.5 L146.9 175.8 L148.0 174.2 L149.1 172.6 L150.3 170.9 L151.4 169.3 L152.6 167.7 L153.7 166.2 L154.9 164.6 L156.0 163.0 L157.1 161.5 L158.3 160.0 L159.4 158.5 L160.6 157.0 L161.7 155.5 L162.9 154.0 L164.0 152.5 L165.1 151.1 L166.3 149.7 L167.4 148.2 L168.6 146.8 L169.7 145.4 L170.9 144.1 L172.0 142.7 L173.1 141.3 L174.3 140.0 L175.4 138.7 L176.6 137.4 L177.7 136.1 L178.9 134.8 L180.0 133.5 L181.1 132.2 L182.3 131.0 L183.4 129.8 L184.6 128.5 L185.7 127.3 L186.9 126.1 L188.0 125.0 L189.1 123.8 L190.3 122.6 L191.4 121.5 L192.6 120.4 L193.7 119.3 L194.9 118.2 L196.0 117.1 L197.1 116.0 L198.3 114.9 L199.4 113.9 L200.6 112.9 L201.7 111.8 L202.9 110.8 L204.0 109.8 L205.1 108.9 L206.3 107.9 L207.4 106.9 L208.6 106.0 L209.7 105.1 L210.9 104.2 L212.0 103.3 L213.1 102.4 L214.3 101.5 L215.4 100.6 L216.6 99.8 L217.7 99.0 L218.9 98.1 L220.0 97.3 L221.1 96.5 L222.3 95.8 L223.4 95.0 L224.6 94.2 L225.7 93.5 L226.9 92.8 L228.0 92.1 L229.1 91.4 L230.3 90.7 L231.4 90.0 L232.6 89.3 L233.7 88.7 L234.9 88.1 L236.0 87.4 L237.1 86.8 L238.3 86.2 L239.4 85.7 L240.6 85.1 L241.7 84.5 L242.9 84.0 L244.0 83.5 L245.1 83.0 L246.3 82.5 L247.4 82.0 L248.6 81.5 L249.7 81.0 L250.9 80.6 L252.0 80.2 L253.1 79.7 L254.3 79.3 L255.4 78.9 L256.6 78.6 L257.7 78.2 L258.9 77.8 L260.0 77.5 L261.1 77.2 L262.3 76.9 L263.4 76.6 L264.6 76.3 L265.7 76.0 L266.9 75.7 L268.0 75.5 L269.1 75.3 L270.3 75.0 L271.4 74.8 L272.6 74.6 L273.7 74.5 L274.9 74.3 L276.0 74.1 L277.1 74.0 L278.3 73.9 L279.4 73.8 L280.6 73.7 L281.7 73.6 L282.9 73.5 L284.0 73.4 L285.1 73.4 L286.3 73.4 L287.4 73.3 L288.6 73.3 L289.7 73.3 L290.9 73.4 L292.0 73.4 L293.1 73.4 L294.3 73.5 L295.4 73.6 L296.6 73.7 L297.7 73.8 L298.9 73.9 L300.0 74.0 L301.1 74.1 L302.3 74.3 L303.4 74.5 L304.6 74.6 L305.7 74.8 L306.9 75.0 L308.0 75.3 L309.1 75.5 L310.3 75.7 L311.4 76.0 L312.6 76.3 L313.7 76.6 L314.9 76.9 L316.0 77.2 L317.1 77.5 L318.3 77.8 L319.4 78.2 L320.6 78.6 L321.7 78.9 L322.9 79.3 L324.0 79.7 L325.1 80.2 L326.3 80.6 L327.4 81.0 L328.6 81.5 L329.7 82.0 L330.9 82.5 L332.0 83.0 L333.1 83.5 L334.3 84.0 L335.4 84.5 L336.6 85.1 L337.7 85.7 L338.9 86.2 L340.0 86.8 L341.1 87.4 L342.3 88.1 L343.4 88.7 L344.6 89.3 L345.7 90.0 L346.9 90.7 L348.0 91.4 L349.1 92.1 L350.3 92.8 L351.4 93.5 L352.6 94.2 L353.7 95.0 L354.9 95.8 L356.0 96.5 L357.1 97.3 L358.3 98.1 L359.4 99.0 L360.6 99.8 L361.7 100.6 L362.9 101.5 L364.0 102.4 L365.1 103.3 L366.3 104.2 L367.4 105.1 L368.6 106.0 L369.7 106.9 L370.9 107.9 L372.0 108.9 L373.1 109.8 L374.3 110.8 L375.4 111.8 L376.6 112.9 L377.7 113.9 L378.9 114.9 L380.0 116.0 L381.1 117.1 L382.3 118.2 L383.4 119.3 L384.6 120.4 L385.7 121.5 L386.9 122.6 L388.0 123.8 L389.1 125.0 L390.3 126.1 L391.4 127.3 L392.6 128.5 L393.7 129.8 L394.9 131.0 L396.0 132.2 L397.1 133.5 L398.3 134.8 L399.4 136.1 L400.6 137.4 L401.7 138.7 L402.9 140.0 L404.0 141.3 L405.1 142.7 L406.3 144.1 L407.4 145.4 L408.6 146.8 L409.7 148.2 L410.9 149.7 L412.0 151.1 L413.1 152.5 L414.3 154.0 L415.4 155.5 L416.6 157.0 L417.7 158.5 L418.9 160.0 L420.0 161.5 L421.1 163.0 L422.3 164.6 L423.4 166.2 L424.6 167.7 L425.7 169.3 L426.9 170.9 L428.0 172.6 L429.1 174.2 L430.3 175.8 L431.4 177.5 L432.6 179.2 L433.7 180.9 L434.9 182.6 L436.0 184.3 L437.1 186.0 L438.3 187.7 L439.4 189.5 L440.6 191.3 L441.7 193.0 L442.9 194.8 L444.0 196.6 L445.1 198.5 L446.3 200.3 L447.4 202.1 L448.6 204.0 L449.7 205.9 L450.9 207.8 L452.0 209.7 L453.1 211.6 L454.3 213.5 L455.4 215.4 L456.6 217.4 L457.7 219.4 L458.9 221.3 L460.0 223.3 L461.1 225.3 L462.3 227.4 L463.4 229.4 L464.6 231.4 L465.7 233.5 L466.9 235.6 L468.0 237.7 L469.1 239.8 L470.3 241.9 L471.4 244.0 L472.6 246.1 L473.7 248.3 L474.9 250.5 L476.0 252.6 L477.1 254.8 L478.3 257.0 L479.4 259.3 L480.6 261.5 L481.7 263.7 L482.9 266.0 L484.0 268.3 L485.1 270.6 L486.3 272.9 L487.4 275.2 L488.6 277.5 L489.7 279.8 L490.9 282.2 L492.0 284.6 L493.1 286.9 L494.3 289.3 L495.4 291.7 L496.6 294.2 L497.7 296.6 L498.9 299.0 L500.0 301.5 L501.1 304.0 L502.3 306.5 L503.4 309.0 L504.6 311.5 L505.7 314.0 L506.9 316.5 L508.0 319.1 L509.1 321.7 L510.3 324.2 L511.4 326.8 L512.6 329.4 L513.7 332.1 L514.9 334.7 L516.0 337.3 L517.1 340.0" class="ln" clip-path="url(#m01-d1-clip0)" style="stroke:var(--accent);stroke-width:2.5;fill:none"/>
+<path d="M195.3 117.8 L195.7 117.3 L196.2 116.9 L196.7 116.5 L197.1 116.0 L197.6 115.6 L198.1 115.2 L198.5 114.7 L199.0 114.3 L199.5 113.9 L199.9 113.4 L200.4 113.0 L200.9 112.6 L201.3 112.2 L201.8 111.8 L202.3 111.4 L202.7 111.0 L203.2 110.5 L203.7 110.1 L204.1 109.7 L204.6 109.3 L205.1 108.9 L205.5 108.5 L206.0 108.1 L206.5 107.8 L206.9 107.4 L207.4 107.0 L207.9 106.6 L208.3 106.2 L208.8 105.8 L209.3 105.4 L209.7 105.1 L210.2 104.7 L210.7 104.3 L211.1 104.0 L211.6 103.6 L212.1 103.2 L212.5 102.9 L213.0 102.5 L213.5 102.1 L213.9 101.8 L214.4 101.4 L214.9 101.1 L215.3 100.7 L215.8 100.4 L216.3 100.0 L216.7 99.7 L217.2 99.3 L217.7 99.0 L218.1 98.7 L218.6 98.3 L219.1 98.0 L219.5 97.7 L220.0 97.3 L220.5 97.0 L220.9 96.7 L221.4 96.4 L221.9 96.1 L222.3 95.7 L222.8 95.4 L223.3 95.1 L223.7 94.8 L224.2 94.5 L224.7 94.2 L225.1 93.9 L225.6 93.6 L226.1 93.3 L226.5 93.0 L227.0 92.7 L227.5 92.4 L227.9 92.1 L228.4 91.8 L228.9 91.5 L229.3 91.3 L229.8 91.0 L230.3 90.7 L230.7 90.4 L231.2 90.1 L231.6 89.9 L232.1 89.6 L232.6 89.3 L233.0 89.1 L233.5 88.8 L234.0 88.5 L234.4 88.3 L234.9 88.0 L235.4 87.8 L235.8 87.5 L236.3 87.3 L236.8 87.0 L237.2 86.8 L237.7 86.5 L238.2 86.3 L238.6 86.1 L239.1 85.8 L239.6 85.6 L240.0 85.4 L240.5 85.1 L241.0 84.9 L241.4 84.7 L241.9 84.4 L242.4 84.2 L242.8 84.0 L243.3 83.8 L243.8 83.6 L244.2 83.4 L244.7 83.2 L245.2 82.9 L245.6 82.7 L246.1 82.5 L246.6 82.3 L247.0 82.1 L247.5 81.9 L248.0 81.7 L248.4 81.6 L248.9 81.4 L249.4 81.2 L249.8 81.0 L250.3 80.8 L250.8 80.6 L251.2 80.4 L251.7 80.3 L252.2 80.1 L252.6 79.9 L253.1 79.8 L253.6 79.6 L254.0 79.4 L254.5 79.3 L255.0 79.1 L255.4 78.9 L255.9 78.8 L256.4 78.6 L256.8 78.5 L257.3 78.3 L257.8 78.2 L258.2 78.0 L258.7 77.9 L259.2 77.7 L259.6 77.6 L260.1 77.5 L260.6 77.3 L261.0 77.2 L261.5 77.1 L262.0 76.9 L262.4 76.8 L262.9 76.7 L263.4 76.6 L263.8 76.5 L264.3 76.3 L264.8 76.2 L265.2 76.1 L265.7 76.0 L266.2 75.9 L266.6 75.8 L267.1 75.7 L267.6 75.6 L268.0 75.5 L268.5 75.4 L269.0 75.3 L269.4 75.2 L269.9 75.1 L270.4 75.0 L270.8 74.9 L271.3 74.9 L271.8 74.8 L272.2 74.7 L272.7 74.6 L273.2 74.5 L273.6 74.5 L274.1 74.4 L274.6 74.3 L275.0 74.3 L275.5 74.2 L276.0 74.1 L276.4 74.1 L276.9 74.0 L277.4 74.0 L277.8 73.9 L278.3 73.9 L278.8 73.8 L279.2 73.8 L279.7 73.7 L280.2 73.7 L280.6 73.7 L281.1 73.6 L281.6 73.6 L282.0 73.6 L282.5 73.5 L283.0 73.5 L283.4 73.5 L283.9 73.4 L284.4 73.4 L284.8 73.4 L285.3 73.4 L285.8 73.4 L286.2 73.4 L286.7 73.4 L287.2 73.3 L287.6 73.3 L288.1 73.3 L288.6 73.3 L289.0 73.3 L289.5 73.3 L290.0 73.3 L290.4 73.4 L290.9 73.4 L291.4 73.4 L291.8 73.4 L292.3 73.4 L292.8 73.4 L293.2 73.4 L293.7 73.5 L294.2 73.5 L294.6 73.5 L295.1 73.6 L295.6 73.6 L296.0 73.6 L296.5 73.7 L297.0 73.7 L297.4 73.7 L297.9 73.8 L298.4 73.8 L298.8 73.9 L299.3 73.9 L299.8 74.0 L300.2 74.0 L300.7 74.1 L301.2 74.1 L301.6 74.2 L302.1 74.3 L302.6 74.3 L303.0 74.4 L303.5 74.5 L304.0 74.5 L304.4 74.6 L304.9 74.7 L305.4 74.8 L305.8 74.9 L306.3 74.9 L306.8 75.0 L307.2 75.1 L307.7 75.2 L308.2 75.3 L308.6 75.4 L309.1 75.5 L309.6 75.6 L310.0 75.7 L310.5 75.8 L311.0 75.9 L311.4 76.0 L311.9 76.1 L312.4 76.2 L312.8 76.3 L313.3 76.5 L313.8 76.6 L314.2 76.7 L314.7 76.8 L315.2 76.9 L315.6 77.1 L316.1 77.2 L316.6 77.3 L317.0 77.5 L317.5 77.6 L318.0 77.7 L318.4 77.9 L318.9 78.0 L319.4 78.2 L319.8 78.3 L320.3 78.5 L320.8 78.6 L321.2 78.8 L321.7 78.9 L322.2 79.1 L322.6 79.3 L323.1 79.4 L323.6 79.6 L324.0 79.8 L324.5 79.9 L325.0 80.1 L325.4 80.3 L325.9 80.4 L326.4 80.6 L326.8 80.8 L327.3 81.0 L327.8 81.2 L328.2 81.4 L328.7 81.6 L329.2 81.7 L329.6 81.9 L330.1 82.1 L330.6 82.3 L331.0 82.5 L331.5 82.7 L332.0 82.9 L332.4 83.2 L332.9 83.4 L333.4 83.6 L333.8 83.8 L334.3 84.0 L334.8 84.2 L335.2 84.4 L335.7 84.7 L336.2 84.9 L336.6 85.1 L337.1 85.4 L337.6 85.6 L338.0 85.8 L338.5 86.1 L339.0 86.3 L339.4 86.5 L339.9 86.8 L340.4 87.0 L340.8 87.3 L341.3 87.5 L341.8 87.8 L342.2 88.0 L342.7 88.3 L343.2 88.5 L343.6 88.8 L344.1 89.1 L344.6 89.3 L345.0 89.6 L345.5 89.9 L346.0 90.1 L346.4 90.4 L346.9 90.7 L347.4 91.0 L347.8 91.3 L348.3 91.5 L348.8 91.8 L349.2 92.1 L349.7 92.4 L350.2 92.7 L350.6 93.0 L351.1 93.3 L351.6 93.6 L352.0 93.9 L352.5 94.2 L353.0 94.5 L353.4 94.8 L353.9 95.1 L354.4 95.4 L354.8 95.7 L355.3 96.1 L355.8 96.4 L356.2 96.7 L356.7 97.0 L357.2 97.3 L357.6 97.7 L358.1 98.0 L358.6 98.3 L359.0 98.7 L359.5 99.0 L360.0 99.3 L360.4 99.7 L360.9 100.0 L361.4 100.4 L361.8 100.7 L362.3 101.1 L362.8 101.4 L363.2 101.8 L363.7 102.1 L364.2 102.5 L364.6 102.9 L365.1 103.2 L365.6 103.6 L366.0 104.0 L366.5 104.3 L367.0 104.7 L367.4 105.1 L367.9 105.4 L368.4 105.8 L368.8 106.2 L369.3 106.6 L369.8 107.0 L370.2 107.4 L370.7 107.8 L371.2 108.1 L371.6 108.5 L372.1 108.9 L372.6 109.3 L373.0 109.7 L373.5 110.1 L374.0 110.5 L374.4 111.0 L374.9 111.4 L375.4 111.8 L375.8 112.2 L376.3 112.6 L376.8 113.0 L377.2 113.4 L377.7 113.9 L378.2 114.3 L378.6 114.7 L379.1 115.2 L379.6 115.6 L380.0 116.0 L380.5 116.5 L381.0 116.9 L381.4 117.3 L381.9 117.8" class="ln" clip-path="url(#m01-d1-clip0)" style="stroke:var(--good);stroke-width:4;fill:none"/>
+<path d="M195.3 117.8 L195.3 340.0" class="ln ln-d" style="stroke:var(--good);stroke-width:1.2"/>
+<circle cx="195.3" cy="117.8" r="4.5" style="fill:var(--good)"/>
+<path d="M381.9 117.8 L381.9 340.0" class="ln ln-d" style="stroke:var(--good);stroke-width:1.2"/>
+<circle cx="381.9" cy="117.8" r="4.5" style="fill:var(--good)"/>
+<path d="M195.3 340.0 L381.9 340.0" class="ln" style="stroke:var(--good);stroke-width:6"/>
+<circle cx="195.3" cy="340.0" r="4.5" style="fill:var(--card);stroke:var(--good);stroke-width:2"/>
+<circle cx="381.9" cy="340.0" r="4.5" style="fill:var(--card);stroke:var(--good);stroke-width:2"/>
+<text x="195.3" y="372.0" class="t t-s t-mono t-b k-enl" text-anchor="middle">≈ 1,184</text>
+<text x="381.9" y="372.0" class="t t-s t-mono t-b k-enl" text-anchor="middle">≈ 2,816</text>
+<circle cx="288.6" cy="73.3" r="4.5" style="fill:var(--accent)"/>
+<text x="288.6" y="63.3" class="t t-s" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round">máximo: 120 km/h en t = 2</text>
+<rect x="572.0" y="50.0" width="175.0" height="250.0" rx="8" class="caja"/>
+<text x="584.0" y="74.0" class="t t-b">La inecuación</text>
+<text x="584.0" y="98.0" class="t t-s t-mono">120t − 30t² &gt; 100</text>
+<text x="584.0" y="118.0" class="t t-s t-mono">⇔ 3t² − 12t + 10 &lt; 0</text>
+<text x="584.0" y="146.0" class="t t-s">Raíces: 2 ± √6/3</text>
+<text x="584.0" y="174.0" class="t t-s t-b k-enl">Solución:</text>
+<text x="584.0" y="194.0" class="t t-s t-mono k-enl">(1,184; 2,816)</text>
+<text x="584.0" y="222.0" class="t t-s">Duración: 2√6/3 h</text>
+<text x="584.0" y="242.0" class="t t-s">≈ 1,633 h ≈ 1 h 38 min</text>
+<text x="584.0" y="276.0" class="t t-s t-m">El paso a &lt; cambió el</text>
+<text x="584.0" y="292.0" class="t t-s t-m">sentido: se multiplicó por −1</text>
+</svg></div><figcaption><b>El viaje de Sofía por encima de 100 km/h.</b> La velocidad <span class="math">v(t)=120t-30t^2</span> entre <span class="math">t=0</span> y <span class="math">t=4</span> horas, con su máximo de 120 km/h en <span class="math">t=2</span>. La recta horizontal <span class="math">v=100</span> corta la curva en <span class="math">t\approx1{,}184</span> y <span class="math">t\approx2{,}816</span>; el tramo de la curva que queda por encima está resaltado, y el intervalo solución está marcado sobre el eje del tiempo.</figcaption></figure><div class="prose"><p>Dos detalles de este cálculo se repiten en todo el curso. Primero, al pasar de <span class="math">120t-30t^2&gt;100</span> a <span class="math">30t^2-120t+100&lt;0</span> se multiplicó por <span class="math">-1</span> y <b>la desigualdad se dio vuelta</b>. Segundo, la respuesta no es un número sino un <b>intervalo</b> (<i>interval</i>). Para los dos hay notación fija.</p></div><div class="enunciado enunciado-definicion" id="c01-intervalos"><p class="enunciado-t"><b>Definición 1.1</b> <span class="nombre">(intervalos)</span></p><p>Para <span class="math">a&lt;b</span> reales, el <b>intervalo abierto</b> <span class="math">(a,b)</span> es el conjunto de los <span class="math">x</span> con <span class="math">a&lt;x&lt;b</span>; el <b>cerrado</b> <span class="math">[a,b]</span>, el de los <span class="math">x</span> con <span class="math">a\le x\le b</span>; y los semiabiertos <span class="math">[a,b)</span> y <span class="math">(a,b]</span> incluyen solo uno de los extremos. Con <span class="math">\infty</span> se escriben los no acotados: <span class="math">(a,\infty)=\{x: x&gt;a\}</span> y <span class="math">(-\infty,b]=\{x: x\le b\}</span>. El símbolo <span class="math">\infty</span> no es un número: nunca lleva corchete.</p></div><div class="prose"><p>Un ejemplo: <span class="math">[2,5)</span> contiene al <span class="math">2</span> y al <span class="math">4{,}999</span>, pero no al <span class="math">5</span>. Un contraejemplo de una confusión frecuente: <span class="math">(1,2)</span> no es el par ordenado de la gráfica de una función, aunque se escriba igual; el contexto decide.</p><p>Las reglas para operar con desigualdades salen de los axiomas de orden de los reales, que se demuestran en <a href="https://aaramirez.github.io/mate-numeros/temario.html" target="_blank" rel="noopener">Sistemas numéricos</a>. Aquí se usan.</p></div><div class="enunciado enunciado-proposicion" id="c01-reglas"><p class="enunciado-t"><b>Proposición 1.2</b> <span class="nombre">(reglas del orden)</span></p><p>Sean <span class="math">a,b,c</span> reales con <span class="math">a&lt;b</span>. Entonces <span class="math">a+c&lt;b+c</span>; si <span class="math">c&gt;0</span>, <span class="math">ac&lt;bc</span>; si <span class="math">c&lt;0</span>, <span class="math">ac&gt;bc</span>. Si además <span class="math">0&lt;a&lt;b</span>, entonces <span class="math">\tfrac1a&gt;\tfrac1b</span>.</p></div><figure class="fig fig-esquema" id="01-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 330" style="min-width:640px" role="img" aria-label="Tres rectas numéricas. En la primera, a igual a 1 está a la izquierda de b igual a 3. En la segunda, después de sumar 2, quedan en 3 y 5, en el mismo orden. En la tercera, después de multiplicar por menos 1, quedan en menos 1 y menos 3, y ahora menos 3 está a la izquierda: el orden se invierte. A la derecha, una tabla con las reglas: sumar c conserva el orden, multiplicar por c positivo lo conserva, multiplicar por c negativo lo invierte y tomar recíprocos de positivos lo invierte.">
+<defs><marker id="m01-d2-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="30.0" y="38.0" class="t t-b">a &lt; b</text>
+<path d="M30.0 70.0 L476.0 70.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#m01-d2-muted)" marker-start="url(#m01-d2-muted)"/>
+<path d="M50.0 66.0 L50.0 74.0" class="ln" style="stroke:var(--muted);stroke-width:1.1"/>
+<text x="50.0" y="88.0" class="t t-s t-mono t-m" text-anchor="middle">−5</text>
+<path d="M90.0 66.0 L90.0 74.0" class="ln" style="stroke:var(--muted);stroke-width:1.1"/>
+<text x="90.0" y="88.0" class="t t-s t-mono t-m" text-anchor="middle">−4</text>
+<path d="M130.0 66.0 L130.0 74.0" class="ln" style="stroke:var(--muted);stroke-width:1.1"/>
+<text x="130.0" y="88.0" class="t t-s t-mono t-m" text-anchor="middle">−3</text>
+<path d="M170.0 66.0 L170.0 74.0" class="ln" style="stroke:var(--muted);stroke-width:1.1"/>
+<text x="170.0" y="88.0" class="t t-s t-mono t-m" text-anchor="middle">−2</text>
+<path d="M210.0 66.0 L210.0 74.0" class="ln" style="stroke:var(--muted);stroke-width:1.1"/>
+<text x="210.0" y="88.0" class="t t-s t-mono t-m" text-anchor="middle">−1</text>
+<path d="M250.0 66.0 L250.0 74.0" class="ln" style="stroke:var(--muted);stroke-width:1.1"/>
+<text x="250.0" y="88.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<path d="M290.0 66.0 L290.0 74.0" class="ln" style="stroke:var(--muted);stroke-width:1.1"/>
+<text x="290.0" y="88.0" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M330.0 66.0 L330.0 74.0" class="ln" style="stroke:var(--muted);stroke-width:1.1"/>
+<text x="330.0" y="88.0" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<path d="M370.0 66.0 L370.0 74.0" class="ln" style="stroke:var(--muted);stroke-width:1.1"/>
+<text x="370.0" y="88.0" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<path d="M410.0 66.0 L410.0 74.0" class="ln" style="stroke:var(--muted);stroke-width:1.1"/>
+<text x="410.0" y="88.0" class="t t-s t-mono t-m" text-anchor="middle">4</text>
+<path d="M450.0 66.0 L450.0 74.0" class="ln" style="stroke:var(--muted);stroke-width:1.1"/>
+<text x="450.0" y="88.0" class="t t-s t-mono t-m" text-anchor="middle">5</text>
+<circle cx="290.0" cy="70.0" r="6" style="fill:var(--accent)"/>
+<circle cx="370.0" cy="70.0" r="6" style="fill:var(--warm)"/>
+<text x="290.0" y="58.0" class="t t-s t-b k-red" text-anchor="middle">a</text>
+<text x="370.0" y="58.0" class="t t-s t-b k-warm" text-anchor="middle">b</text>
+<text x="466.0" y="38.0" class="t t-s t-mono t-m" text-anchor="end">1 &lt; 3</text>
+<text x="30.0" y="138.0" class="t t-b">Sumar 2: el orden se conserva</text>
+<path d="M30.0 170.0 L476.0 170.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#m01-d2-muted)" marker-start="url(#m01-d2-muted)"/>
+<path d="M50.0 166.0 L50.0 174.0" class="ln" style="stroke:var(--muted);stroke-width:1.1"/>
+<text x="50.0" y="188.0" class="t t-s t-mono t-m" text-anchor="middle">−5</text>
+<path d="M90.0 166.0 L90.0 174.0" class="ln" style="stroke:var(--muted);stroke-width:1.1"/>
+<text x="90.0" y="188.0" class="t t-s t-mono t-m" text-anchor="middle">−4</text>
+<path d="M130.0 166.0 L130.0 174.0" class="ln" style="stroke:var(--muted);stroke-width:1.1"/>
+<text x="130.0" y="188.0" class="t t-s t-mono t-m" text-anchor="middle">−3</text>
+<path d="M170.0 166.0 L170.0 174.0" class="ln" style="stroke:var(--muted);stroke-width:1.1"/>
+<text x="170.0" y="188.0" class="t t-s t-mono t-m" text-anchor="middle">−2</text>
+<path d="M210.0 166.0 L210.0 174.0" class="ln" style="stroke:var(--muted);stroke-width:1.1"/>
+<text x="210.0" y="188.0" class="t t-s t-mono t-m" text-anchor="middle">−1</text>
+<path d="M250.0 166.0 L250.0 174.0" class="ln" style="stroke:var(--muted);stroke-width:1.1"/>
+<text x="250.0" y="188.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<path d="M290.0 166.0 L290.0 174.0" class="ln" style="stroke:var(--muted);stroke-width:1.1"/>
+<text x="290.0" y="188.0" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M330.0 166.0 L330.0 174.0" class="ln" style="stroke:var(--muted);stroke-width:1.1"/>
+<text x="330.0" y="188.0" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<path d="M370.0 166.0 L370.0 174.0" class="ln" style="stroke:var(--muted);stroke-width:1.1"/>
+<text x="370.0" y="188.0" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<path d="M410.0 166.0 L410.0 174.0" class="ln" style="stroke:var(--muted);stroke-width:1.1"/>
+<text x="410.0" y="188.0" class="t t-s t-mono t-m" text-anchor="middle">4</text>
+<path d="M450.0 166.0 L450.0 174.0" class="ln" style="stroke:var(--muted);stroke-width:1.1"/>
+<text x="450.0" y="188.0" class="t t-s t-mono t-m" text-anchor="middle">5</text>
+<circle cx="370.0" cy="170.0" r="6" style="fill:var(--accent)"/>
+<circle cx="450.0" cy="170.0" r="6" style="fill:var(--warm)"/>
+<text x="370.0" y="158.0" class="t t-s t-b k-red" text-anchor="middle">a</text>
+<text x="450.0" y="158.0" class="t t-s t-b k-warm" text-anchor="middle">b</text>
+<text x="466.0" y="138.0" class="t t-s t-mono t-m" text-anchor="end">3 &lt; 5</text>
+<text x="30.0" y="238.0" class="t t-b">Multiplicar por −1: el orden se invierte</text>
+<path d="M30.0 270.0 L476.0 270.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#m01-d2-muted)" marker-start="url(#m01-d2-muted)"/>
+<path d="M50.0 266.0 L50.0 274.0" class="ln" style="stroke:var(--muted);stroke-width:1.1"/>
+<text x="50.0" y="288.0" class="t t-s t-mono t-m" text-anchor="middle">−5</text>
+<path d="M90.0 266.0 L90.0 274.0" class="ln" style="stroke:var(--muted);stroke-width:1.1"/>
+<text x="90.0" y="288.0" class="t t-s t-mono t-m" text-anchor="middle">−4</text>
+<path d="M130.0 266.0 L130.0 274.0" class="ln" style="stroke:var(--muted);stroke-width:1.1"/>
+<text x="130.0" y="288.0" class="t t-s t-mono t-m" text-anchor="middle">−3</text>
+<path d="M170.0 266.0 L170.0 274.0" class="ln" style="stroke:var(--muted);stroke-width:1.1"/>
+<text x="170.0" y="288.0" class="t t-s t-mono t-m" text-anchor="middle">−2</text>
+<path d="M210.0 266.0 L210.0 274.0" class="ln" style="stroke:var(--muted);stroke-width:1.1"/>
+<text x="210.0" y="288.0" class="t t-s t-mono t-m" text-anchor="middle">−1</text>
+<path d="M250.0 266.0 L250.0 274.0" class="ln" style="stroke:var(--muted);stroke-width:1.1"/>
+<text x="250.0" y="288.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<path d="M290.0 266.0 L290.0 274.0" class="ln" style="stroke:var(--muted);stroke-width:1.1"/>
+<text x="290.0" y="288.0" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M330.0 266.0 L330.0 274.0" class="ln" style="stroke:var(--muted);stroke-width:1.1"/>
+<text x="330.0" y="288.0" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<path d="M370.0 266.0 L370.0 274.0" class="ln" style="stroke:var(--muted);stroke-width:1.1"/>
+<text x="370.0" y="288.0" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<path d="M410.0 266.0 L410.0 274.0" class="ln" style="stroke:var(--muted);stroke-width:1.1"/>
+<text x="410.0" y="288.0" class="t t-s t-mono t-m" text-anchor="middle">4</text>
+<path d="M450.0 266.0 L450.0 274.0" class="ln" style="stroke:var(--muted);stroke-width:1.1"/>
+<text x="450.0" y="288.0" class="t t-s t-mono t-m" text-anchor="middle">5</text>
+<circle cx="210.0" cy="270.0" r="6" style="fill:var(--accent)"/>
+<circle cx="130.0" cy="270.0" r="6" style="fill:var(--warm)"/>
+<text x="210.0" y="258.0" class="t t-s t-b k-red" text-anchor="middle">a</text>
+<text x="130.0" y="258.0" class="t t-s t-b k-warm" text-anchor="middle">b</text>
+<text x="466.0" y="238.0" class="t t-s t-mono t-m" text-anchor="end">−3 &lt; −1</text>
+<path d="M290.0 292 C 290.0 312, 210.0 312, 210.0 292" class="ln ln-d" style="stroke:var(--accent);stroke-width:1.4"/>
+<path d="M370.0 292 C 370.0 322, 130.0 322, 130.0 292" class="ln ln-d" style="stroke:var(--warm);stroke-width:1.4"/>
+<rect x="505.0" y="30.0" width="240.0" height="270.0" rx="8" class="caja"/>
+<text x="519.0" y="56.0" class="t t-b">Si a &lt; b, entonces</text>
+<text x="519.0" y="92.0" class="t t-mono t-b k-enl">a + c &lt; b + c</text>
+<text x="519.0" y="110.0" class="t t-s t-m">para todo c</text>
+<text x="519.0" y="144.0" class="t t-mono t-b k-enl">ac &lt; bc</text>
+<text x="519.0" y="162.0" class="t t-s t-m">si c &gt; 0</text>
+<text x="519.0" y="196.0" class="t t-mono t-b k-warm">ac &gt; bc</text>
+<text x="519.0" y="214.0" class="t t-s t-m">si c &lt; 0: se invierte</text>
+<text x="519.0" y="248.0" class="t t-mono t-b k-warm">1/a &gt; 1/b</text>
+<text x="519.0" y="266.0" class="t t-s t-m">si 0 &lt; a &lt; b: se invierte</text>
+</svg></div><figcaption><b>Multiplicar por un negativo da vuelta la recta.</b> Arriba, la recta con <span class="math">a=1</span> a la izquierda de <span class="math">b=3</span>. En el medio, sumar <span class="math">2</span> traslada los dos puntos sin cambiar su orden. Abajo, multiplicar por <span class="math">-1</span> refleja la recta en el cero: <span class="math">-3</span> queda a la izquierda de <span class="math">-1</span>, y la desigualdad se invierte. A la derecha, las cuatro reglas en una tabla.</figcaption></figure><div class="prose"><p>La regla del recíproco se explica con el mismo dibujo: si <span class="math">0&lt;a&lt;b</span>, dividir por el número positivo <span class="math">ab</span> da <span class="math">\tfrac1b&lt;\tfrac1a</span>. Con signos distintos falla: <span class="math">-1&lt;2</span>, pero <span class="math">\tfrac1{-1}=-1&lt;\tfrac12</span>, y el orden no se invierte.</p></div></section>
+<section><h2>Inecuaciones con valor absoluto: distancias en la recta</h2><div class="prose"><p>El valor absoluto se usa en este curso para una sola cosa: medir distancias. Dos casas en una calle recta, una en el kilómetro 3 y otra en el 7, están a <span class="math">|7-3|=4</span> km, y también a <span class="math">|3-7|=4</span>: la distancia no tiene dirección.</p></div><div class="enunciado enunciado-definicion" id="c01-valor-absoluto"><p class="enunciado-t"><b>Definición 1.3</b> <span class="nombre">(valor absoluto y distancia)</span></p><p>El <b>valor absoluto</b> (<i>absolute value</i>) de <span class="math">x</span> es <span class="math">|x|=x</span> si <span class="math">x\ge0</span> y <span class="math">|x|=-x</span> si <span class="math">x&lt;0</span>. La <b>distancia</b> entre <span class="math">x</span> y <span class="math">a</span> en la recta es <span class="math">|x-a|</span>.</p></div><div class="prose"><p>De la definición salen tres propiedades que se usan sin pensar: <span class="math">|x|\ge0</span>, con igualdad solo si <span class="math">x=0</span>; <span class="math">|xy|=|x|\,|y|</span>; y <span class="math">-|x|\le x\le|x|</span>. Un ejemplo: <span class="math">|-5|=5</span> y <span class="math">|{-2}\cdot3|=6=|-2|\,|3|</span>. Un contraejemplo: <span class="math">|x+y|</span> <b>no</b> es <span class="math">|x|+|y|</span> en general, pues <span class="math">|3+(-3)|=0</span> y <span class="math">|3|+|-3|=6</span>; cuánto se separan es el tema de la última sección.</p><p>El valor absoluto convierte frases sobre cercanía en intervalos. «<span class="math">x</span> está a menos de <span class="math">r</span> del número <span class="math">a</span>» se escribe <span class="math">|x-a|&lt;r</span> y se lee en la recta como un intervalo centrado en <span class="math">a</span>.</p></div><div class="enunciado enunciado-teorema" id="c01-abs-intervalo"><p class="enunciado-t"><b>Teorema 1.4</b> <span class="nombre">(distancia menor y mayor que r)</span></p><p>Sea <span class="math">r&gt;0</span>. Entonces</p><div class="math-display" id="eq:c01-banda">|x-a|&lt;r \iff a-r&lt;x&lt;a+r,\tag{1.2}</div><p>y <span class="math">|x-a|&gt;r</span> si y solo si <span class="math">x&lt;a-r</span> o <span class="math">x&gt;a+r</span>.</p></div><div class="prose"><p>La idea: si <span class="math">x-a</span> es positivo, la condición es <span class="math">x-a&lt;r</span>; si es negativo, es <span class="math">a-x&lt;r</span>. Las dos juntas dicen que <span class="math">x</span> no se aleja de <span class="math">a</span> más de <span class="math">r</span> hacia ningún lado.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c01-abs-intervalo">Teorema 1.4</a></summary><p>Como <span class="math">|y|&lt;r</span> equivale a «<span class="math">y&lt;r</span> y <span class="math">-y&lt;r</span>» (porque <span class="math">|y|</span> es <span class="math">y</span> o <span class="math">-y</span>, y el mayor de los dos es <span class="math">|y|</span>), se tiene <span class="math">|y|&lt;r\iff -r&lt;y&lt;r</span>. Con <span class="math">y=x-a</span>: <span class="math">-r&lt;x-a&lt;r</span>, y sumando <span class="math">a</span> a las tres partes, <span class="math">a-r&lt;x&lt;a+r</span>. La segunda afirmación es la negación de la primera con las igualdades aparte: <span class="math">|x-a|\ge r</span> si y solo si <span class="math">x\le a-r</span> o <span class="math">x\ge a+r</span>, y se quitan los casos <span class="math">|x-a|=r</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="01-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 360" style="min-width:640px" role="img" aria-label="Arriba, una recta con el centro a y el intervalo abierto de a menos r a a más r pintado de verde, con dos flechas de largo r desde el centro: son los puntos a menos de r de a, es decir, valor absoluto de x menos a menor que r. En el medio, la misma recta con los dos rayos x menor que a menos r y x mayor que a más r pintados de naranja: valor absoluto de x menos a mayor que r. Abajo, dos ejemplos con números: valor absoluto de x menos 3 menor que 2 da el intervalo de 1 a 5, y valor absoluto de 2x menos 1 mayor o igual que 3 da los rayos hasta menos 1 y desde 2, con los extremos incluidos.">
+<defs><marker id="m01-d3-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m01-d3-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="40.0" y="34.0" class="t t-b t-mono k-enl">|x − a| &lt; r</text>
+<text x="170.0" y="34.0" class="t t-s t-m">los puntos a menos de r del centro</text>
+<path d="M40.0 70.0 L726.0 70.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#m01-d3-muted)" marker-start="url(#m01-d3-muted)"/>
+<path d="M230.0 70.0 L530.0 70.0" class="ln" style="stroke:var(--good);stroke-width:6"/>
+<circle cx="230.0" cy="70.0" r="4.5" style="fill:var(--card);stroke:var(--good);stroke-width:2"/>
+<circle cx="530.0" cy="70.0" r="4.5" style="fill:var(--card);stroke:var(--good);stroke-width:2"/>
+<circle cx="380.0" cy="70.0" r="5" style="fill:var(--accent)"/>
+<path d="M380.0 54.0 L526.0 54.0" class="ln" style="stroke:var(--good);stroke-width:1.4" marker-end="url(#m01-d3-good)"/>
+<path d="M380.0 54.0 L234.0 54.0" class="ln" style="stroke:var(--good);stroke-width:1.4" marker-end="url(#m01-d3-good)"/>
+<text x="455.0" y="48.0" class="t t-s t-b t-mono k-enl" text-anchor="middle">r</text>
+<text x="305.0" y="48.0" class="t t-s t-b t-mono k-enl" text-anchor="middle">r</text>
+<text x="230.0" y="92.0" class="t t-s t-mono" text-anchor="middle">a − r</text>
+<text x="380.0" y="92.0" class="t t-s t-mono" text-anchor="middle">a</text>
+<text x="530.0" y="92.0" class="t t-s t-mono" text-anchor="middle">a + r</text>
+<text x="40.0" y="134.0" class="t t-b t-mono k-warm">|x − a| &gt; r</text>
+<text x="170.0" y="134.0" class="t t-s t-m">los puntos a más de r del centro</text>
+<path d="M40.0 170.0 L726.0 170.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#m01-d3-muted)" marker-start="url(#m01-d3-muted)"/>
+<path d="M42.0 170.0 L230.0 170.0" class="ln" style="stroke:var(--warm);stroke-width:6"/>
+<path d="M530.0 170.0 L720.0 170.0" class="ln" style="stroke:var(--warm);stroke-width:6"/>
+<circle cx="230.0" cy="170.0" r="4.5" style="fill:var(--card);stroke:var(--warm);stroke-width:2"/>
+<circle cx="530.0" cy="170.0" r="4.5" style="fill:var(--card);stroke:var(--warm);stroke-width:2"/>
+<circle cx="380.0" cy="170.0" r="5" style="fill:var(--accent)"/>
+<text x="230.0" y="192.0" class="t t-s t-mono" text-anchor="middle">a − r</text>
+<text x="380.0" y="192.0" class="t t-s t-mono" text-anchor="middle">a</text>
+<text x="530.0" y="192.0" class="t t-s t-mono" text-anchor="middle">a + r</text>
+<rect x="30.0" y="228.0" width="340.0" height="120.0" rx="8" class="caja"/>
+<rect x="390.0" y="228.0" width="340.0" height="120.0" rx="8" class="caja"/>
+<text x="44.0" y="252.0" class="t t-b t-mono">|x − 3| &lt; 2</text>
+<path d="M42.0 310.0 L360.0 310.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M50.0 307.0 L50.0 313.0" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="50.0" y="326.0" class="t t-s t-mono t-m" text-anchor="middle">−2</text>
+<path d="M87.5 307.0 L87.5 313.0" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="87.5" y="326.0" class="t t-s t-mono t-m" text-anchor="middle">−1</text>
+<path d="M125.0 307.0 L125.0 313.0" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="125.0" y="326.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<path d="M162.5 307.0 L162.5 313.0" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="162.5" y="326.0" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M200.0 307.0 L200.0 313.0" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="200.0" y="326.0" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<path d="M237.5 307.0 L237.5 313.0" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="237.5" y="326.0" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<path d="M275.0 307.0 L275.0 313.0" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="275.0" y="326.0" class="t t-s t-mono t-m" text-anchor="middle">4</text>
+<path d="M312.5 307.0 L312.5 313.0" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="312.5" y="326.0" class="t t-s t-mono t-m" text-anchor="middle">5</text>
+<path d="M350.0 307.0 L350.0 313.0" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="350.0" y="326.0" class="t t-s t-mono t-m" text-anchor="middle">6</text>
+<path d="M162.5 310.0 L312.5 310.0" class="ln" style="stroke:var(--good);stroke-width:6"/>
+<circle cx="162.5" cy="310.0" r="4.5" style="fill:var(--card);stroke:var(--good);stroke-width:2"/>
+<circle cx="312.5" cy="310.0" r="4.5" style="fill:var(--card);stroke:var(--good);stroke-width:2"/>
+<circle cx="237.5" cy="296.0" r="3.5" style="fill:var(--accent)"/>
+<text x="237.5" y="290.0" class="t t-s t-m" text-anchor="middle">centro</text>
+<text x="44.0" y="278.0" class="t t-s t-mono t-b k-enl">(1, 5)</text>
+<text x="404.0" y="252.0" class="t t-b t-mono">|2x − 1| ≥ 3  ⇔  |x − ½| ≥ 3/2</text>
+<path d="M402.0 310.0 L720.0 310.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M410.0 307.0 L410.0 313.0" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="410.0" y="326.0" class="t t-s t-mono t-m" text-anchor="middle">−2</text>
+<path d="M447.5 307.0 L447.5 313.0" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="447.5" y="326.0" class="t t-s t-mono t-m" text-anchor="middle">−1</text>
+<path d="M485.0 307.0 L485.0 313.0" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="485.0" y="326.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<path d="M522.5 307.0 L522.5 313.0" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="522.5" y="326.0" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M560.0 307.0 L560.0 313.0" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="560.0" y="326.0" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<path d="M597.5 307.0 L597.5 313.0" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="597.5" y="326.0" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<path d="M635.0 307.0 L635.0 313.0" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="635.0" y="326.0" class="t t-s t-mono t-m" text-anchor="middle">4</text>
+<path d="M672.5 307.0 L672.5 313.0" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="672.5" y="326.0" class="t t-s t-mono t-m" text-anchor="middle">5</text>
+<path d="M710.0 307.0 L710.0 313.0" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="710.0" y="326.0" class="t t-s t-mono t-m" text-anchor="middle">6</text>
+<path d="M402.0 310.0 L447.5 310.0" class="ln" style="stroke:var(--warm);stroke-width:6"/>
+<path d="M560.0 310.0 L720.0 310.0" class="ln" style="stroke:var(--warm);stroke-width:6"/>
+<circle cx="447.5" cy="310.0" r="5.5" style="fill:var(--warm)"/>
+<circle cx="560.0" cy="310.0" r="5.5" style="fill:var(--warm)"/>
+<circle cx="503.8" cy="296.0" r="3.5" style="fill:var(--accent)"/>
+<text x="503.8" y="290.0" class="t t-s t-m" text-anchor="middle">centro</text>
+<text x="404.0" y="278.0" class="t t-s t-mono t-b k-warm">(−∞, −1] ∪ [2, ∞)</text>
+</svg></div><figcaption><b>El valor absoluto como distancia.</b> Arriba, la recta con el centro <span class="math">a</span> y el intervalo abierto <span class="math">(a-r,a+r)</span> en verde: son los puntos a menos de <span class="math">r</span> de <span class="math">a</span>, con dos flechas de largo <span class="math">r</span>. Abajo, los dos rayos <span class="math">x&lt;a-r</span> y <span class="math">x&gt;a+r</span> en naranja: los puntos a más de <span class="math">r</span>. Debajo, dos casos con números: <span class="math">|x-3|&lt;2</span> da <span class="math">(1,5)</span> y <span class="math">|2x-1|\ge3</span> da <span class="math">(-\infty,-1]\cup[2,\infty)</span>.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="c01-ej-abs"><p class="enunciado-t"><b>Ejemplo 1.5</b> <span class="nombre">(dos inecuaciones con valor absoluto)</span></p><p><span class="math">|x-3|&lt;2</span> dice «a menos de 2 del 3»: por <a class="ref" href="#eq:c01-banda">(1.2)</a>, <span class="math">1&lt;x&lt;5</span>, el intervalo <span class="math">(1,5)</span>.</p><p><span class="math">|2x-1|\ge3</span> pide primero sacar el factor: <span class="math">|2x-1|=2\,|x-\tfrac12|</span>, así que la condición es <span class="math">|x-\tfrac12|\ge\tfrac32</span>, «a una distancia de al menos <span class="math">\tfrac32</span> del punto <span class="math">\tfrac12</span>». Eso da <span class="math">x\le-1</span> o <span class="math">x\ge2</span>: la solución es <span class="math">(-\infty,-1]\cup[2,\infty)</span>.</p></div><div class="lab" id="01-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Predice el conjunto solución de |x − 3| &lt; 2 marcándolo en la recta, y compruébalo con la distancia al 3 dibujada como un segmento</h3></div><p class="hint">Elige una inecuación y marca tu predicción: mueve los dos extremos con los deslizadores, elige si la solución está entre ellos o fuera de ellos y si los extremos entran. «Comprobar» pinta la solución verdadera sobre la tuya. Mueve el punto de prueba <span class="math">x</span>: el segmento que lo une con el centro es la distancia, verde si cumple la inecuación y naranja si no.</p><div class="opciones">
+  <label>Inecuación
+    <select id="c1c-q">
+      <option value="0" selected>|x − 3| &lt; 2</option>
+      <option value="1">|x + 1| ≤ 3</option>
+      <option value="2">|x − 2| &gt; 1</option>
+      <option value="3">|2x − 1| ≥ 3</option>
+      <option value="4">|x| &lt; 4</option>
+    </select></label>
+  <label>Tu predicción
+    <select id="c1c-tipo"><option value="dentro" selected>los x entre los dos extremos</option><option value="fuera">los x fuera de los dos extremos</option></select></label>
+  <label>Extremos
+    <select id="c1c-cerr"><option value="no" selected>no entran (abierto)</option><option value="si">sí entran (cerrado)</option></select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Extremo izquierdo <output id="c1c-p-o"></output><input id="c1c-p" type="range" min="-12" max="16" step="1" value="0"></label>
+  <label class="ctl">Extremo derecho <output id="c1c-q2-o"></output><input id="c1c-q2" type="range" min="-12" max="16" step="1" value="8"></label>
+  <label class="ctl">Punto de prueba x <output id="c1c-x-o"></output><input id="c1c-x" type="range" min="-60" max="80" step="1" value="45"></label>
+</div>
+<div class="btns"><button type="button" id="c1c-ok" class="primary">Comprobar</button></div>
+<canvas id="c1c-cv" role="img" aria-label="Recta numérica de menos 6 a 8. Arriba, tu predicción pintada en azul. En el medio, el punto de prueba x unido al centro de la inecuación por un segmento que mide la distancia, verde si la cumple y naranja si no. Abajo, después de comprobar, la solución verdadera en verde."></canvas>
+<p class="hint">Los extremos se mueven de medio en medio. El segmento del punto de prueba mide la distancia que la inecuación compara con el radio.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>tu predicción</span><span><i style="background:var(--good)"></i>cumple / solución verdadera</span><span><i style="background:var(--warm)"></i>no cumple</span></div>
+<div class="readout texto" id="c1c-out" aria-live="polite"></div></div><div class="prose"><p>Una inecuación con <span class="math">r\le0</span> es una trampa frecuente: <span class="math">|x-a|&lt;0</span> no tiene solución, porque una distancia nunca es negativa, y <span class="math">|x-a|&lt;r</span> con <span class="math">r</span> negativo tampoco. El cálculo usa estos conjuntos con un nombre propio: el intervalo <span class="math">(a-\delta,a+\delta)</span> es el <b>entorno</b> (<i>neighborhood</i>) de radio <span class="math">\delta</span> de <span class="math">a</span>, y el conjunto <span class="math">0&lt;|x-a|&lt;\delta</span>, el mismo entorno sin su centro, es el <b>entorno reducido</b> (<i>punctured neighborhood</i>). Son las piezas de la definición de límite del <a href="02-limites.html">capítulo 2</a>. La teoría completa del valor absoluto está en <a href="https://aaramirez.github.io/mate-numeros/temario.html" target="_blank" rel="noopener">Sistemas numéricos</a>.</p></div></section>
+<section><h2>Resolver inecuaciones con la gráfica</h2><div class="prose"><p>Una inecuación <span class="math">f(x)&gt;c</span> tiene una lectura inmediata en la gráfica de <span class="math">f</span>: son los <span class="math">x</span> donde la curva queda <b>por encima</b> de la recta horizontal <span class="math">y=c</span>. Del mismo modo, <span class="math">f(x)&gt;g(x)</span> son los <span class="math">x</span> donde la gráfica de <span class="math">f</span> queda encima de la de <span class="math">g</span>; esta lectura se estudia con detalle en el <a href="https://aaramirez.github.io/mate-funciones/11-ecuaciones-con-graficas.html" target="_blank" rel="noopener">capítulo 11 de Funciones</a>.</p><p>La gráfica da la forma de la respuesta; el álgebra da los extremos exactos. Las dos se apoyan en un hecho que el <a href="03-continuidad.html">capítulo 3</a> demuestra con el teorema de Bolzano: un polinomio, y un cociente de polinomios, <b>solo cambia de signo donde se anula el numerador o el denominador</b>. Entre esos puntos el signo es constante, y basta probarlo en un punto de cada tramo.</p></div><div class="enunciado enunciado-ejemplo" id="c01-ej-tabla"><p class="enunciado-t"><b>Ejemplo 1.6</b> <span class="nombre">(una inecuación racional con tabla de signos)</span></p><p>Resolver <span class="math">\dfrac{x-1}{x+2}\le0</span>. Los puntos críticos son <span class="math">x=1</span> (anula el numerador) y <span class="math">x=-2</span> (anula el denominador). Parten la recta en tres tramos. En <span class="math">x=-3</span> el cociente vale <span class="math">\tfrac{-4}{-1}=4&gt;0</span>; en <span class="math">x=0</span> vale <span class="math">-\tfrac12&lt;0</span>; en <span class="math">x=2</span> vale <span class="math">\tfrac14&gt;0</span>. La solución es el tramo del medio más los puntos donde el cociente vale cero: <span class="math">(-2,1]</span>. El <span class="math">-2</span> queda fuera, porque ahí el cociente no existe.</p></div><figure class="fig fig-comparacion" id="01-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 330" style="min-width:640px" role="img" aria-label="Tabla de signos del cociente x menos 1 sobre x más 2. Columnas: los tramos menos infinito a menos 2, menos 2 a 1, y 1 a infinito. Fila del factor x menos 1: menos, menos, más, con un cero en 1. Fila del factor x más 2: menos, más, más, con un cero en menos 2. Fila del cociente: más, menos, más, con una doble barra en menos 2 porque no existe y un cero en 1. Abajo, la solución de cociente menor o igual que cero sobre la recta: el intervalo de menos 2 a 1, con menos 2 hueco y 1 lleno.">
+<defs><marker id="m01-d4-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="20.0" y="20.0" width="720.0" height="200.0" rx="8" class="caja"/>
+<text x="40.0" y="52.0" class="t t-b t-mono">x</text>
+<text x="166.0" y="52.0" class="t t-mono t-m">−∞</text>
+<text x="346.7" y="52.0" class="t t-b t-mono" text-anchor="middle">−2</text>
+<text x="533.3" y="52.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<text x="714.0" y="52.0" class="t t-mono t-m" text-anchor="end">+∞</text>
+<path d="M20.0 66.0 L740.0 66.0" class="ln" style="stroke:var(--line);stroke-width:1.2"/>
+<text x="40.0" y="105.0" class="t t-mono">x − 1</text>
+<text x="253.3" y="108.0" class="t t-b t-mono k-warm" text-anchor="middle" style="font-size:22px">−</text>
+<text x="440.0" y="108.0" class="t t-b t-mono k-warm" text-anchor="middle" style="font-size:22px">−</text>
+<text x="626.7" y="108.0" class="t t-b t-mono k-enl" text-anchor="middle" style="font-size:22px">+</text>
+<text x="533.3" y="106.0" class="t t-b t-mono " text-anchor="middle">0</text>
+<text x="40.0" y="153.0" class="t t-mono">x + 2</text>
+<text x="253.3" y="156.0" class="t t-b t-mono k-warm" text-anchor="middle" style="font-size:22px">−</text>
+<text x="440.0" y="156.0" class="t t-b t-mono k-enl" text-anchor="middle" style="font-size:22px">+</text>
+<text x="626.7" y="156.0" class="t t-b t-mono k-enl" text-anchor="middle" style="font-size:22px">+</text>
+<text x="346.7" y="154.0" class="t t-b t-mono " text-anchor="middle">0</text>
+<path d="M20.0 178.0 L740.0 178.0" class="ln" style="stroke:var(--line);stroke-width:1.2"/>
+<text x="40.0" y="201.0" class="t t-mono t-b">(x − 1)/(x + 2)</text>
+<text x="253.3" y="204.0" class="t t-b t-mono k-enl" text-anchor="middle" style="font-size:22px">+</text>
+<text x="440.0" y="204.0" class="t t-b t-mono k-warm" text-anchor="middle" style="font-size:22px">−</text>
+<text x="626.7" y="204.0" class="t t-b t-mono k-enl" text-anchor="middle" style="font-size:22px">+</text>
+<text x="346.7" y="202.0" class="t t-b t-mono k-warm" text-anchor="middle" style="font-size:18px">‖</text>
+<text x="533.3" y="202.0" class="t t-b t-mono " text-anchor="middle">0</text>
+<path d="M346.7 66.0 L346.7 220.0" class="ln ln-d" style="stroke:var(--line);stroke-width:1"/>
+<path d="M533.3 66.0 L533.3 220.0" class="ln ln-d" style="stroke:var(--line);stroke-width:1"/>
+<text x="30.0" y="254.0" class="t t-b">Solución de (x − 1)/(x + 2) ≤ 0:</text>
+<text x="330.0" y="254.0" class="t t-b t-mono k-enl">(−2, 1]</text>
+<path d="M100.0 280.0 L670.0 280.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#m01-d4-muted)" marker-start="url(#m01-d4-muted)"/>
+<path d="M120.0 277.0 L120.0 283.0" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="120.0" y="298.0" class="t t-s t-mono t-m" text-anchor="middle">−5</text>
+<path d="M177.8 277.0 L177.8 283.0" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="177.8" y="298.0" class="t t-s t-mono t-m" text-anchor="middle">−4</text>
+<path d="M235.6 277.0 L235.6 283.0" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="235.6" y="298.0" class="t t-s t-mono t-m" text-anchor="middle">−3</text>
+<path d="M293.3 277.0 L293.3 283.0" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="293.3" y="298.0" class="t t-s t-mono t-m" text-anchor="middle">−2</text>
+<path d="M351.1 277.0 L351.1 283.0" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="351.1" y="298.0" class="t t-s t-mono t-m" text-anchor="middle">−1</text>
+<path d="M408.9 277.0 L408.9 283.0" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="408.9" y="298.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<path d="M466.7 277.0 L466.7 283.0" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="466.7" y="298.0" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M524.4 277.0 L524.4 283.0" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="524.4" y="298.0" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<path d="M582.2 277.0 L582.2 283.0" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="582.2" y="298.0" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<path d="M640.0 277.0 L640.0 283.0" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="640.0" y="298.0" class="t t-s t-mono t-m" text-anchor="middle">4</text>
+<path d="M293.3 280.0 L466.7 280.0" class="ln" style="stroke:var(--good);stroke-width:6"/>
+<circle cx="293.3" cy="280.0" r="4.5" style="fill:var(--card);stroke:var(--good);stroke-width:2"/>
+<circle cx="466.7" cy="280.0" r="6" style="fill:var(--good)"/>
+<text x="293.3" y="268.0" class="t t-s t-m" text-anchor="middle">no existe</text>
+<text x="466.7" y="268.0" class="t t-s t-m" text-anchor="middle">vale 0</text>
+</svg></div><figcaption><b>Tabla de signos de <span class="math">(x-1)/(x+2)</span>.</b> Una fila para cada factor y una para el cociente, con los tramos <span class="math">(-\infty,-2)</span>, <span class="math">(-2,1)</span> y <span class="math">(1,\infty)</span>. El factor <span class="math">x-1</span> es <span class="math">-,-,+</span>; el factor <span class="math">x+2</span> es <span class="math">-,+,+</span>; el cociente es <span class="math">+,-,+</span>, con una doble barra en <span class="math">-2</span> (no existe) y un cero en <span class="math">1</span>. Abajo, la solución de <span class="math">\le0</span> pintada en la recta: <span class="math">(-2,1]</span>, con el <span class="math">-2</span> hueco y el <span class="math">1</span> lleno.</figcaption></figure><div class="prose"><p>Un error clásico es multiplicar los dos lados por <span class="math">x+2</span> para «quitar el denominador»: si <span class="math">x+2&lt;0</span>, la desigualdad se invierte, y quien no separa los casos pierde la mitad de la solución. La tabla de signos evita el problema porque no multiplica nada.</p></div><figure class="fig fig-esquema" id="01-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 380" style="min-width:640px" role="img" aria-label="La gráfica en forma de V de y igual a valor absoluto de 2x menos 1, con el vértice en el punto un medio, cero, y la recta horizontal y igual a 3. La curva queda por encima de la recta a la izquierda de x igual a menos 1 y a la derecha de x igual a 2: esos tramos están resaltados en verde y proyectados sobre el eje x como dos rayos con los extremos llenos en menos 1 y 2.">
+<defs><clipPath id="m01-d5-clip0"><rect x="60.0" y="30.0" width="470.0" height="300.0"/></clipPath><marker id="m01-d5-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<path d="M60.0 30.0 L60.0 330.0" class="ln" style="stroke:var(--grid);stroke-width:1"/>
+<path d="M127.1 30.0 L127.1 330.0" class="ln" style="stroke:var(--grid);stroke-width:1"/>
+<path d="M194.3 30.0 L194.3 330.0" class="ln" style="stroke:var(--grid);stroke-width:1"/>
+<path d="M328.6 30.0 L328.6 330.0" class="ln" style="stroke:var(--grid);stroke-width:1"/>
+<path d="M395.7 30.0 L395.7 330.0" class="ln" style="stroke:var(--grid);stroke-width:1"/>
+<path d="M462.9 30.0 L462.9 330.0" class="ln" style="stroke:var(--grid);stroke-width:1"/>
+<path d="M530.0 30.0 L530.0 330.0" class="ln" style="stroke:var(--grid);stroke-width:1"/>
+<path d="M60.0 265.7 L530.0 265.7" class="ln" style="stroke:var(--grid);stroke-width:1"/>
+<path d="M60.0 222.9 L530.0 222.9" class="ln" style="stroke:var(--grid);stroke-width:1"/>
+<path d="M60.0 180.0 L530.0 180.0" class="ln" style="stroke:var(--grid);stroke-width:1"/>
+<path d="M60.0 137.1 L530.0 137.1" class="ln" style="stroke:var(--grid);stroke-width:1"/>
+<path d="M60.0 94.3 L530.0 94.3" class="ln" style="stroke:var(--grid);stroke-width:1"/>
+<path d="M60.0 51.4 L530.0 51.4" class="ln" style="stroke:var(--grid);stroke-width:1"/>
+<path d="M60.0 308.6 L538.0 308.6" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#m01-d5-muted)"/>
+<text x="542.0" y="312.6" class="t t-b t-mono">x</text>
+<path d="M261.4 330.0 L261.4 22.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#m01-d5-muted)"/>
+<text x="268.4" y="26.0" class="t t-b t-mono">y</text>
+<path d="M60.0 305.6 L60.0 311.6" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="60.0" y="324.6" class="t t-s t-mono t-m" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round">−3</text>
+<path d="M127.1 305.6 L127.1 311.6" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="127.1" y="324.6" class="t t-s t-mono t-m" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round">−2</text>
+<path d="M194.3 305.6 L194.3 311.6" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="194.3" y="324.6" class="t t-s t-mono t-m" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round">−1</text>
+<path d="M328.6 305.6 L328.6 311.6" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="328.6" y="324.6" class="t t-s t-mono t-m" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round">1</text>
+<path d="M395.7 305.6 L395.7 311.6" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="395.7" y="324.6" class="t t-s t-mono t-m" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round">2</text>
+<path d="M462.9 305.6 L462.9 311.6" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="462.9" y="324.6" class="t t-s t-mono t-m" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round">3</text>
+<path d="M530.0 305.6 L530.0 311.6" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="530.0" y="324.6" class="t t-s t-mono t-m" text-anchor="middle" style="paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round">4</text>
+<path d="M258.4 265.7 L264.4 265.7" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="255.4" y="269.7" class="t t-s t-mono t-m" text-anchor="end" style="paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round">1</text>
+<path d="M258.4 222.9 L264.4 222.9" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="255.4" y="226.9" class="t t-s t-mono t-m" text-anchor="end" style="paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round">2</text>
+<path d="M258.4 180.0 L264.4 180.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="255.4" y="184.0" class="t t-s t-mono t-m" text-anchor="end" style="paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round">3</text>
+<path d="M258.4 137.1 L264.4 137.1" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="255.4" y="141.1" class="t t-s t-mono t-m" text-anchor="end" style="paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round">4</text>
+<path d="M258.4 94.3 L264.4 94.3" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="255.4" y="98.3" class="t t-s t-mono t-m" text-anchor="end" style="paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round">5</text>
+<path d="M258.4 51.4 L264.4 51.4" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="255.4" y="55.4" class="t t-s t-mono t-m" text-anchor="end" style="paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round">6</text>
+<path d="M60.0 8.6 L60.7 9.4 L61.3 10.3 L62.0 11.1 L62.7 12.0 L63.4 12.9 L64.0 13.7 L64.7 14.6 L65.4 15.4 L66.0 16.3 L66.7 17.1 L67.4 18.0 L68.1 18.9 L68.7 19.7 L69.4 20.6 L70.1 21.4 L70.7 22.3 L71.4 23.1 L72.1 24.0 L72.8 24.9 L73.4 25.7 L74.1 26.6 L74.8 27.4 L75.4 28.3 L76.1 29.1 L76.8 30.0 L77.5 30.9 L78.1 31.7 L78.8 32.6 L79.5 33.4 L80.1 34.3 L80.8 35.1 L81.5 36.0 L82.2 36.9 L82.8 37.7 L83.5 38.6 L84.2 39.4 L84.8 40.3 L85.5 41.1 L86.2 42.0 L86.9 42.9 L87.5 43.7 L88.2 44.6 L88.9 45.4 L89.5 46.3 L90.2 47.1 L90.9 48.0 L91.6 48.9 L92.2 49.7 L92.9 50.6 L93.6 51.4 L94.2 52.3 L94.9 53.1 L95.6 54.0 L96.3 54.9 L96.9 55.7 L97.6 56.6 L98.3 57.4 L98.9 58.3 L99.6 59.1 L100.3 60.0 L101.0 60.9 L101.6 61.7 L102.3 62.6 L103.0 63.4 L103.6 64.3 L104.3 65.1 L105.0 66.0 L105.7 66.9 L106.3 67.7 L107.0 68.6 L107.7 69.4 L108.3 70.3 L109.0 71.1 L109.7 72.0 L110.4 72.9 L111.0 73.7 L111.7 74.6 L112.4 75.4 L113.0 76.3 L113.7 77.1 L114.4 78.0 L115.1 78.9 L115.7 79.7 L116.4 80.6 L117.1 81.4 L117.7 82.3 L118.4 83.1 L119.1 84.0 L119.8 84.9 L120.4 85.7 L121.1 86.6 L121.8 87.4 L122.4 88.3 L123.1 89.1 L123.8 90.0 L124.5 90.9 L125.1 91.7 L125.8 92.6 L126.5 93.4 L127.1 94.3 L127.8 95.1 L128.5 96.0 L129.2 96.9 L129.8 97.7 L130.5 98.6 L131.2 99.4 L131.8 100.3 L132.5 101.1 L133.2 102.0 L133.9 102.9 L134.5 103.7 L135.2 104.6 L135.9 105.4 L136.5 106.3 L137.2 107.1 L137.9 108.0 L138.6 108.9 L139.2 109.7 L139.9 110.6 L140.6 111.4 L141.2 112.3 L141.9 113.1 L142.6 114.0 L143.3 114.9 L143.9 115.7 L144.6 116.6 L145.3 117.4 L145.9 118.3 L146.6 119.1 L147.3 120.0 L148.0 120.9 L148.6 121.7 L149.3 122.6 L150.0 123.4 L150.6 124.3 L151.3 125.1 L152.0 126.0 L152.7 126.9 L153.3 127.7 L154.0 128.6 L154.7 129.4 L155.3 130.3 L156.0 131.1 L156.7 132.0 L157.4 132.9 L158.0 133.7 L158.7 134.6 L159.4 135.4 L160.0 136.3 L160.7 137.1 L161.4 138.0 L162.1 138.9 L162.7 139.7 L163.4 140.6 L164.1 141.4 L164.7 142.3 L165.4 143.1 L166.1 144.0 L166.8 144.9 L167.4 145.7 L168.1 146.6 L168.8 147.4 L169.4 148.3 L170.1 149.1 L170.8 150.0 L171.5 150.9 L172.1 151.7 L172.8 152.6 L173.5 153.4 L174.1 154.3 L174.8 155.1 L175.5 156.0 L176.2 156.9 L176.8 157.7 L177.5 158.6 L178.2 159.4 L178.8 160.3 L179.5 161.1 L180.2 162.0 L180.9 162.9 L181.5 163.7 L182.2 164.6 L182.9 165.4 L183.5 166.3 L184.2 167.1 L184.9 168.0 L185.6 168.9 L186.2 169.7 L186.9 170.6 L187.6 171.4 L188.2 172.3 L188.9 173.1 L189.6 174.0 L190.3 174.9 L190.9 175.7 L191.6 176.6 L192.3 177.4 L192.9 178.3 L193.6 179.1 L194.3 180.0 L194.3 180.0 L193.6 180.0 L192.9 180.0 L192.3 180.0 L191.6 180.0 L190.9 180.0 L190.3 180.0 L189.6 180.0 L188.9 180.0 L188.2 180.0 L187.6 180.0 L186.9 180.0 L186.2 180.0 L185.6 180.0 L184.9 180.0 L184.2 180.0 L183.5 180.0 L182.9 180.0 L182.2 180.0 L181.5 180.0 L180.9 180.0 L180.2 180.0 L179.5 180.0 L178.8 180.0 L178.2 180.0 L177.5 180.0 L176.8 180.0 L176.2 180.0 L175.5 180.0 L174.8 180.0 L174.1 180.0 L173.5 180.0 L172.8 180.0 L172.1 180.0 L171.5 180.0 L170.8 180.0 L170.1 180.0 L169.4 180.0 L168.8 180.0 L168.1 180.0 L167.4 180.0 L166.8 180.0 L166.1 180.0 L165.4 180.0 L164.7 180.0 L164.1 180.0 L163.4 180.0 L162.7 180.0 L162.1 180.0 L161.4 180.0 L160.7 180.0 L160.0 180.0 L159.4 180.0 L158.7 180.0 L158.0 180.0 L157.4 180.0 L156.7 180.0 L156.0 180.0 L155.3 180.0 L154.7 180.0 L154.0 180.0 L153.3 180.0 L152.7 180.0 L152.0 180.0 L151.3 180.0 L150.6 180.0 L150.0 180.0 L149.3 180.0 L148.6 180.0 L148.0 180.0 L147.3 180.0 L146.6 180.0 L145.9 180.0 L145.3 180.0 L144.6 180.0 L143.9 180.0 L143.3 180.0 L142.6 180.0 L141.9 180.0 L141.2 180.0 L140.6 180.0 L139.9 180.0 L139.2 180.0 L138.6 180.0 L137.9 180.0 L137.2 180.0 L136.5 180.0 L135.9 180.0 L135.2 180.0 L134.5 180.0 L133.9 180.0 L133.2 180.0 L132.5 180.0 L131.8 180.0 L131.2 180.0 L130.5 180.0 L129.8 180.0 L129.2 180.0 L128.5 180.0 L127.8 180.0 L127.1 180.0 L126.5 180.0 L125.8 180.0 L125.1 180.0 L124.5 180.0 L123.8 180.0 L123.1 180.0 L122.4 180.0 L121.8 180.0 L121.1 180.0 L120.4 180.0 L119.8 180.0 L119.1 180.0 L118.4 180.0 L117.7 180.0 L117.1 180.0 L116.4 180.0 L115.7 180.0 L115.1 180.0 L114.4 180.0 L113.7 180.0 L113.0 180.0 L112.4 180.0 L111.7 180.0 L111.0 180.0 L110.4 180.0 L109.7 180.0 L109.0 180.0 L108.3 180.0 L107.7 180.0 L107.0 180.0 L106.3 180.0 L105.7 180.0 L105.0 180.0 L104.3 180.0 L103.6 180.0 L103.0 180.0 L102.3 180.0 L101.6 180.0 L101.0 180.0 L100.3 180.0 L99.6 180.0 L98.9 180.0 L98.3 180.0 L97.6 180.0 L96.9 180.0 L96.3 180.0 L95.6 180.0 L94.9 180.0 L94.2 180.0 L93.6 180.0 L92.9 180.0 L92.2 180.0 L91.6 180.0 L90.9 180.0 L90.2 180.0 L89.5 180.0 L88.9 180.0 L88.2 180.0 L87.5 180.0 L86.9 180.0 L86.2 180.0 L85.5 180.0 L84.8 180.0 L84.2 180.0 L83.5 180.0 L82.8 180.0 L82.2 180.0 L81.5 180.0 L80.8 180.0 L80.1 180.0 L79.5 180.0 L78.8 180.0 L78.1 180.0 L77.5 180.0 L76.8 180.0 L76.1 180.0 L75.4 180.0 L74.8 180.0 L74.1 180.0 L73.4 180.0 L72.8 180.0 L72.1 180.0 L71.4 180.0 L70.7 180.0 L70.1 180.0 L69.4 180.0 L68.7 180.0 L68.1 180.0 L67.4 180.0 L66.7 180.0 L66.0 180.0 L65.4 180.0 L64.7 180.0 L64.0 180.0 L63.4 180.0 L62.7 180.0 L62.0 180.0 L61.3 180.0 L60.7 180.0 L60.0 180.0Z" clip-path="url(#m01-d5-clip0)" style="fill:var(--good-soft);fill-opacity:0.9;stroke:none"/>
+<path d="M395.7 180.0 L396.4 179.1 L397.1 178.3 L397.7 177.4 L398.4 176.6 L399.1 175.7 L399.7 174.9 L400.4 174.0 L401.1 173.1 L401.8 172.3 L402.4 171.4 L403.1 170.6 L403.8 169.7 L404.4 168.9 L405.1 168.0 L405.8 167.1 L406.5 166.3 L407.1 165.4 L407.8 164.6 L408.5 163.7 L409.1 162.9 L409.8 162.0 L410.5 161.1 L411.2 160.3 L411.8 159.4 L412.5 158.6 L413.2 157.7 L413.8 156.9 L414.5 156.0 L415.2 155.1 L415.9 154.3 L416.5 153.4 L417.2 152.6 L417.9 151.7 L418.5 150.9 L419.2 150.0 L419.9 149.1 L420.6 148.3 L421.2 147.4 L421.9 146.6 L422.6 145.7 L423.2 144.9 L423.9 144.0 L424.6 143.1 L425.3 142.3 L425.9 141.4 L426.6 140.6 L427.3 139.7 L427.9 138.9 L428.6 138.0 L429.3 137.1 L430.0 136.3 L430.6 135.4 L431.3 134.6 L432.0 133.7 L432.6 132.9 L433.3 132.0 L434.0 131.1 L434.7 130.3 L435.3 129.4 L436.0 128.6 L436.7 127.7 L437.3 126.9 L438.0 126.0 L438.7 125.1 L439.4 124.3 L440.0 123.4 L440.7 122.6 L441.4 121.7 L442.0 120.9 L442.7 120.0 L443.4 119.1 L444.1 118.3 L444.7 117.4 L445.4 116.6 L446.1 115.7 L446.7 114.9 L447.4 114.0 L448.1 113.1 L448.8 112.3 L449.4 111.4 L450.1 110.6 L450.8 109.7 L451.4 108.9 L452.1 108.0 L452.8 107.1 L453.5 106.3 L454.1 105.4 L454.8 104.6 L455.5 103.7 L456.1 102.9 L456.8 102.0 L457.5 101.1 L458.2 100.3 L458.8 99.4 L459.5 98.6 L460.2 97.7 L460.8 96.9 L461.5 96.0 L462.2 95.1 L462.9 94.3 L463.5 93.4 L464.2 92.6 L464.9 91.7 L465.5 90.9 L466.2 90.0 L466.9 89.1 L467.6 88.3 L468.2 87.4 L468.9 86.6 L469.6 85.7 L470.2 84.9 L470.9 84.0 L471.6 83.1 L472.3 82.3 L472.9 81.4 L473.6 80.6 L474.3 79.7 L474.9 78.9 L475.6 78.0 L476.3 77.1 L477.0 76.3 L477.6 75.4 L478.3 74.6 L479.0 73.7 L479.6 72.9 L480.3 72.0 L481.0 71.1 L481.7 70.3 L482.3 69.4 L483.0 68.6 L483.7 67.7 L484.3 66.9 L485.0 66.0 L485.7 65.1 L486.4 64.3 L487.0 63.4 L487.7 62.6 L488.4 61.7 L489.0 60.9 L489.7 60.0 L490.4 59.1 L491.1 58.3 L491.7 57.4 L492.4 56.6 L493.1 55.7 L493.7 54.9 L494.4 54.0 L495.1 53.1 L495.8 52.3 L496.4 51.4 L497.1 50.6 L497.8 49.7 L498.4 48.9 L499.1 48.0 L499.8 47.1 L500.5 46.3 L501.1 45.4 L501.8 44.6 L502.5 43.7 L503.1 42.9 L503.8 42.0 L504.5 41.1 L505.2 40.3 L505.8 39.4 L506.5 38.6 L507.2 37.7 L507.8 36.9 L508.5 36.0 L509.2 35.1 L509.9 34.3 L510.5 33.4 L511.2 32.6 L511.9 31.7 L512.5 30.9 L513.2 30.0 L513.9 29.1 L514.6 28.3 L515.2 27.4 L515.9 26.6 L516.6 25.7 L517.2 24.9 L517.9 24.0 L518.6 23.1 L519.3 22.3 L519.9 21.4 L520.6 20.6 L521.3 19.7 L521.9 18.9 L522.6 18.0 L523.3 17.1 L524.0 16.3 L524.6 15.4 L525.3 14.6 L526.0 13.7 L526.6 12.9 L527.3 12.0 L528.0 11.1 L528.7 10.3 L529.3 9.4 L530.0 8.6 L530.0 180.0 L529.3 180.0 L528.7 180.0 L528.0 180.0 L527.3 180.0 L526.6 180.0 L526.0 180.0 L525.3 180.0 L524.6 180.0 L524.0 180.0 L523.3 180.0 L522.6 180.0 L521.9 180.0 L521.3 180.0 L520.6 180.0 L519.9 180.0 L519.3 180.0 L518.6 180.0 L517.9 180.0 L517.2 180.0 L516.6 180.0 L515.9 180.0 L515.2 180.0 L514.6 180.0 L513.9 180.0 L513.2 180.0 L512.5 180.0 L511.9 180.0 L511.2 180.0 L510.5 180.0 L509.9 180.0 L509.2 180.0 L508.5 180.0 L507.8 180.0 L507.2 180.0 L506.5 180.0 L505.8 180.0 L505.2 180.0 L504.5 180.0 L503.8 180.0 L503.1 180.0 L502.5 180.0 L501.8 180.0 L501.1 180.0 L500.5 180.0 L499.8 180.0 L499.1 180.0 L498.4 180.0 L497.8 180.0 L497.1 180.0 L496.4 180.0 L495.8 180.0 L495.1 180.0 L494.4 180.0 L493.7 180.0 L493.1 180.0 L492.4 180.0 L491.7 180.0 L491.1 180.0 L490.4 180.0 L489.7 180.0 L489.0 180.0 L488.4 180.0 L487.7 180.0 L487.0 180.0 L486.4 180.0 L485.7 180.0 L485.0 180.0 L484.3 180.0 L483.7 180.0 L483.0 180.0 L482.3 180.0 L481.7 180.0 L481.0 180.0 L480.3 180.0 L479.6 180.0 L479.0 180.0 L478.3 180.0 L477.6 180.0 L477.0 180.0 L476.3 180.0 L475.6 180.0 L474.9 180.0 L474.3 180.0 L473.6 180.0 L472.9 180.0 L472.3 180.0 L471.6 180.0 L470.9 180.0 L470.2 180.0 L469.6 180.0 L468.9 180.0 L468.2 180.0 L467.6 180.0 L466.9 180.0 L466.2 180.0 L465.5 180.0 L464.9 180.0 L464.2 180.0 L463.5 180.0 L462.9 180.0 L462.2 180.0 L461.5 180.0 L460.8 180.0 L460.2 180.0 L459.5 180.0 L458.8 180.0 L458.2 180.0 L457.5 180.0 L456.8 180.0 L456.1 180.0 L455.5 180.0 L454.8 180.0 L454.1 180.0 L453.5 180.0 L452.8 180.0 L452.1 180.0 L451.4 180.0 L450.8 180.0 L450.1 180.0 L449.4 180.0 L448.8 180.0 L448.1 180.0 L447.4 180.0 L446.7 180.0 L446.1 180.0 L445.4 180.0 L444.7 180.0 L444.1 180.0 L443.4 180.0 L442.7 180.0 L442.0 180.0 L441.4 180.0 L440.7 180.0 L440.0 180.0 L439.4 180.0 L438.7 180.0 L438.0 180.0 L437.3 180.0 L436.7 180.0 L436.0 180.0 L435.3 180.0 L434.7 180.0 L434.0 180.0 L433.3 180.0 L432.6 180.0 L432.0 180.0 L431.3 180.0 L430.6 180.0 L430.0 180.0 L429.3 180.0 L428.6 180.0 L427.9 180.0 L427.3 180.0 L426.6 180.0 L425.9 180.0 L425.3 180.0 L424.6 180.0 L423.9 180.0 L423.2 180.0 L422.6 180.0 L421.9 180.0 L421.2 180.0 L420.6 180.0 L419.9 180.0 L419.2 180.0 L418.5 180.0 L417.9 180.0 L417.2 180.0 L416.5 180.0 L415.9 180.0 L415.2 180.0 L414.5 180.0 L413.8 180.0 L413.2 180.0 L412.5 180.0 L411.8 180.0 L411.2 180.0 L410.5 180.0 L409.8 180.0 L409.1 180.0 L408.5 180.0 L407.8 180.0 L407.1 180.0 L406.5 180.0 L405.8 180.0 L405.1 180.0 L404.4 180.0 L403.8 180.0 L403.1 180.0 L402.4 180.0 L401.8 180.0 L401.1 180.0 L400.4 180.0 L399.7 180.0 L399.1 180.0 L398.4 180.0 L397.7 180.0 L397.1 180.0 L396.4 180.0 L395.7 180.0Z" clip-path="url(#m01-d5-clip0)" style="fill:var(--good-soft);fill-opacity:0.9;stroke:none"/>
+<path d="M60.0 180.0 L530.0 180.0" class="ln ln-d" style="stroke:var(--warm);stroke-width:1.8"/>
+<text x="526.6" y="196.0" class="t t-s t-b k-warm" text-anchor="end" style="paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round">y = 3</text>
+<path d="M60.0 8.6 L61.2 10.1 L62.4 11.6 L63.5 13.1 L64.7 14.6 L65.9 16.1 L67.0 17.6 L68.2 19.1 L69.4 20.6 L70.6 22.1 L71.7 23.6 L72.9 25.1 L74.1 26.6 L75.3 28.1 L76.5 29.6 L77.6 31.1 L78.8 32.6 L80.0 34.1 L81.1 35.6 L82.3 37.1 L83.5 38.6 L84.7 40.1 L85.8 41.6 L87.0 43.1 L88.2 44.6 L89.4 46.1 L90.6 47.6 L91.7 49.1 L92.9 50.6 L94.1 52.1 L95.2 53.6 L96.4 55.1 L97.6 56.6 L98.8 58.1 L99.9 59.6 L101.1 61.1 L102.3 62.6 L103.5 64.1 L104.7 65.6 L105.8 67.1 L107.0 68.6 L108.2 70.1 L109.3 71.6 L110.5 73.1 L111.7 74.6 L112.9 76.1 L114.1 77.6 L115.2 79.1 L116.4 80.6 L117.6 82.1 L118.8 83.6 L119.9 85.1 L121.1 86.6 L122.3 88.1 L123.4 89.6 L124.6 91.1 L125.8 92.6 L127.0 94.1 L128.1 95.6 L129.3 97.1 L130.5 98.6 L131.7 100.1 L132.8 101.6 L134.0 103.1 L135.2 104.6 L136.4 106.1 L137.6 107.6 L138.7 109.1 L139.9 110.6 L141.1 112.1 L142.2 113.6 L143.4 115.1 L144.6 116.6 L145.8 118.1 L146.9 119.6 L148.1 121.1 L149.3 122.6 L150.5 124.1 L151.7 125.6 L152.8 127.1 L154.0 128.6 L155.2 130.1 L156.4 131.6 L157.5 133.1 L158.7 134.6 L159.9 136.1 L161.1 137.6 L162.2 139.1 L163.4 140.6 L164.6 142.1 L165.8 143.6 L166.9 145.1 L168.1 146.6 L169.3 148.1 L170.4 149.6 L171.6 151.1 L172.8 152.6 L174.0 154.1 L175.2 155.6 L176.3 157.1 L177.5 158.6 L178.7 160.1 L179.9 161.6 L181.0 163.1 L182.2 164.6 L183.4 166.1 L184.6 167.6 L185.7 169.1 L186.9 170.6 L188.1 172.1 L189.2 173.6 L190.4 175.1 L191.6 176.6 L192.8 178.1 L194.0 179.6 L195.1 181.1 L196.3 182.6 L197.5 184.1 L198.7 185.6 L199.8 187.1 L201.0 188.6 L202.2 190.1 L203.3 191.6 L204.5 193.1 L205.7 194.6 L206.9 196.1 L208.1 197.6 L209.2 199.1 L210.4 200.6 L211.6 202.1 L212.8 203.6 L213.9 205.1 L215.1 206.6 L216.3 208.1 L217.5 209.6 L218.6 211.1 L219.8 212.6 L221.0 214.1 L222.2 215.6 L223.3 217.1 L224.5 218.6 L225.7 220.1 L226.8 221.6 L228.0 223.1 L229.2 224.6 L230.4 226.1 L231.6 227.6 L232.7 229.1 L233.9 230.6 L235.1 232.1 L236.2 233.6 L237.4 235.1 L238.6 236.6 L239.8 238.1 L240.9 239.6 L242.1 241.1 L243.3 242.6 L244.5 244.1 L245.7 245.6 L246.8 247.1 L248.0 248.6 L249.2 250.1 L250.3 251.6 L251.5 253.1 L252.7 254.6 L253.9 256.1 L255.0 257.6 L256.2 259.1 L257.4 260.6 L258.6 262.1 L259.8 263.6 L260.9 265.1 L262.1 266.6 L263.3 268.1 L264.4 269.6 L265.6 271.1 L266.8 272.6 L268.0 274.1 L269.1 275.6 L270.3 277.1 L271.5 278.6 L272.7 280.1 L273.9 281.6 L275.0 283.1 L276.2 284.6 L277.4 286.1 L278.5 287.6 L279.7 289.1 L280.9 290.6 L282.1 292.1 L283.2 293.6 L284.4 295.1 L285.6 296.6 L286.8 298.1 L287.9 299.6 L289.1 301.1 L290.3 302.6 L291.5 304.1 L292.6 305.6 L293.8 307.1 L295.0 308.6 L296.2 307.1 L297.4 305.6 L298.5 304.1 L299.7 302.6 L300.9 301.1 L302.1 299.6 L303.2 298.1 L304.4 296.6 L305.6 295.1 L306.8 293.6 L307.9 292.1 L309.1 290.6 L310.3 289.1 L311.5 287.6 L312.6 286.1 L313.8 284.6 L315.0 283.1 L316.2 281.6 L317.3 280.1 L318.5 278.6 L319.7 277.1 L320.8 275.6 L322.0 274.1 L323.2 272.6 L324.4 271.1 L325.6 269.6 L326.7 268.1 L327.9 266.6 L329.1 265.1 L330.3 263.6 L331.4 262.1 L332.6 260.6 L333.8 259.1 L334.9 257.6 L336.1 256.1 L337.3 254.6 L338.5 253.1 L339.6 251.6 L340.8 250.1 L342.0 248.6 L343.2 247.1 L344.4 245.6 L345.5 244.1 L346.7 242.6 L347.9 241.1 L349.1 239.6 L350.2 238.1 L351.4 236.6 L352.6 235.1 L353.8 233.6 L354.9 232.1 L356.1 230.6 L357.3 229.1 L358.4 227.6 L359.6 226.1 L360.8 224.6 L362.0 223.1 L363.1 221.6 L364.3 220.1 L365.5 218.6 L366.7 217.1 L367.9 215.6 L369.0 214.1 L370.2 212.6 L371.4 211.1 L372.6 209.6 L373.7 208.1 L374.9 206.6 L376.1 205.1 L377.2 203.6 L378.4 202.1 L379.6 200.6 L380.8 199.1 L381.9 197.6 L383.1 196.1 L384.3 194.6 L385.5 193.1 L386.7 191.6 L387.8 190.1 L389.0 188.6 L390.2 187.1 L391.3 185.6 L392.5 184.1 L393.7 182.6 L394.9 181.1 L396.1 179.6 L397.2 178.1 L398.4 176.6 L399.6 175.1 L400.8 173.6 L401.9 172.1 L403.1 170.6 L404.3 169.1 L405.4 167.6 L406.6 166.1 L407.8 164.6 L409.0 163.1 L410.1 161.6 L411.3 160.1 L412.5 158.6 L413.7 157.1 L414.9 155.6 L416.0 154.1 L417.2 152.6 L418.4 151.1 L419.6 149.6 L420.7 148.1 L421.9 146.6 L423.1 145.1 L424.2 143.6 L425.4 142.1 L426.6 140.6 L427.8 139.1 L428.9 137.6 L430.1 136.1 L431.3 134.6 L432.5 133.1 L433.7 131.6 L434.8 130.1 L436.0 128.6 L437.2 127.1 L438.3 125.6 L439.5 124.1 L440.7 122.6 L441.9 121.1 L443.1 119.6 L444.2 118.1 L445.4 116.6 L446.6 115.1 L447.8 113.6 L448.9 112.1 L450.1 110.6 L451.3 109.1 L452.4 107.6 L453.6 106.1 L454.8 104.6 L456.0 103.1 L457.1 101.6 L458.3 100.1 L459.5 98.6 L460.7 97.1 L461.9 95.6 L463.0 94.1 L464.2 92.6 L465.4 91.1 L466.6 89.6 L467.7 88.1 L468.9 86.6 L470.1 85.1 L471.2 83.6 L472.4 82.1 L473.6 80.6 L474.8 79.1 L475.9 77.6 L477.1 76.1 L478.3 74.6 L479.5 73.1 L480.6 71.6 L481.8 70.1 L483.0 68.6 L484.2 67.1 L485.4 65.6 L486.5 64.1 L487.7 62.6 L488.9 61.1 L490.1 59.6 L491.2 58.1 L492.4 56.6 L493.6 55.1 L494.7 53.6 L495.9 52.1 L497.1 50.6 L498.3 49.1 L499.4 47.6 L500.6 46.1 L501.8 44.6 L503.0 43.1 L504.2 41.6 L505.3 40.1 L506.5 38.6 L507.7 37.1 L508.8 35.6 L510.0 34.1 L511.2 32.6 L512.4 31.1 L513.5 29.6 L514.7 28.1 L515.9 26.6 L517.1 25.1 L518.2 23.6 L519.4 22.1 L520.6 20.6 L521.8 19.1 L523.0 17.6 L524.1 16.1 L525.3 14.6 L526.5 13.1 L527.6 11.6 L528.8 10.1 L530.0 8.6" class="ln" clip-path="url(#m01-d5-clip0)" style="stroke:var(--accent);stroke-width:2.5;fill:none"/>
+<path d="M60.0 8.6 L60.3 9.0 L60.7 9.4 L61.0 9.9 L61.3 10.3 L61.7 10.7 L62.0 11.1 L62.4 11.6 L62.7 12.0 L63.0 12.4 L63.4 12.9 L63.7 13.3 L64.0 13.7 L64.4 14.1 L64.7 14.6 L65.0 15.0 L65.4 15.4 L65.7 15.9 L66.0 16.3 L66.4 16.7 L66.7 17.1 L67.0 17.6 L67.4 18.0 L67.7 18.4 L68.1 18.9 L68.4 19.3 L68.7 19.7 L69.1 20.1 L69.4 20.6 L69.7 21.0 L70.1 21.4 L70.4 21.9 L70.7 22.3 L71.1 22.7 L71.4 23.1 L71.7 23.6 L72.1 24.0 L72.4 24.4 L72.8 24.9 L73.1 25.3 L73.4 25.7 L73.8 26.1 L74.1 26.6 L74.4 27.0 L74.8 27.4 L75.1 27.9 L75.4 28.3 L75.8 28.7 L76.1 29.1 L76.5 29.6 L76.8 30.0 L77.1 30.4 L77.5 30.9 L77.8 31.3 L78.1 31.7 L78.5 32.1 L78.8 32.6 L79.1 33.0 L79.5 33.4 L79.8 33.9 L80.1 34.3 L80.5 34.7 L80.8 35.1 L81.1 35.6 L81.5 36.0 L81.8 36.4 L82.2 36.9 L82.5 37.3 L82.8 37.7 L83.2 38.1 L83.5 38.6 L83.8 39.0 L84.2 39.4 L84.5 39.9 L84.8 40.3 L85.2 40.7 L85.5 41.1 L85.8 41.6 L86.2 42.0 L86.5 42.4 L86.9 42.9 L87.2 43.3 L87.5 43.7 L87.9 44.1 L88.2 44.6 L88.5 45.0 L88.9 45.4 L89.2 45.9 L89.5 46.3 L89.9 46.7 L90.2 47.1 L90.6 47.6 L90.9 48.0 L91.2 48.4 L91.6 48.9 L91.9 49.3 L92.2 49.7 L92.6 50.1 L92.9 50.6 L93.2 51.0 L93.6 51.4 L93.9 51.9 L94.2 52.3 L94.6 52.7 L94.9 53.1 L95.2 53.6 L95.6 54.0 L95.9 54.4 L96.3 54.9 L96.6 55.3 L96.9 55.7 L97.3 56.1 L97.6 56.6 L97.9 57.0 L98.3 57.4 L98.6 57.9 L98.9 58.3 L99.3 58.7 L99.6 59.1 L99.9 59.6 L100.3 60.0 L100.6 60.4 L101.0 60.9 L101.3 61.3 L101.6 61.7 L102.0 62.1 L102.3 62.6 L102.6 63.0 L103.0 63.4 L103.3 63.9 L103.6 64.3 L104.0 64.7 L104.3 65.1 L104.7 65.6 L105.0 66.0 L105.3 66.4 L105.7 66.9 L106.0 67.3 L106.3 67.7 L106.7 68.1 L107.0 68.6 L107.3 69.0 L107.7 69.4 L108.0 69.9 L108.3 70.3 L108.7 70.7 L109.0 71.1 L109.3 71.6 L109.7 72.0 L110.0 72.4 L110.4 72.9 L110.7 73.3 L111.0 73.7 L111.4 74.1 L111.7 74.6 L112.0 75.0 L112.4 75.4 L112.7 75.9 L113.0 76.3 L113.4 76.7 L113.7 77.1 L114.1 77.6 L114.4 78.0 L114.7 78.4 L115.1 78.9 L115.4 79.3 L115.7 79.7 L116.1 80.1 L116.4 80.6 L116.7 81.0 L117.1 81.4 L117.4 81.9 L117.7 82.3 L118.1 82.7 L118.4 83.1 L118.8 83.6 L119.1 84.0 L119.4 84.4 L119.8 84.9 L120.1 85.3 L120.4 85.7 L120.8 86.1 L121.1 86.6 L121.4 87.0 L121.8 87.4 L122.1 87.9 L122.4 88.3 L122.8 88.7 L123.1 89.1 L123.4 89.6 L123.8 90.0 L124.1 90.4 L124.5 90.9 L124.8 91.3 L125.1 91.7 L125.5 92.1 L125.8 92.6 L126.1 93.0 L126.5 93.4 L126.8 93.9 L127.1 94.3 L127.5 94.7 L127.8 95.1 L128.1 95.6 L128.5 96.0 L128.8 96.4 L129.2 96.9 L129.5 97.3 L129.8 97.7 L130.2 98.1 L130.5 98.6 L130.8 99.0 L131.2 99.4 L131.5 99.9 L131.8 100.3 L132.2 100.7 L132.5 101.1 L132.8 101.6 L133.2 102.0 L133.5 102.4 L133.9 102.9 L134.2 103.3 L134.5 103.7 L134.9 104.1 L135.2 104.6 L135.5 105.0 L135.9 105.4 L136.2 105.9 L136.5 106.3 L136.9 106.7 L137.2 107.1 L137.6 107.6 L137.9 108.0 L138.2 108.4 L138.6 108.9 L138.9 109.3 L139.2 109.7 L139.6 110.1 L139.9 110.6 L140.2 111.0 L140.6 111.4 L140.9 111.9 L141.2 112.3 L141.6 112.7 L141.9 113.1 L142.2 113.6 L142.6 114.0 L142.9 114.4 L143.3 114.9 L143.6 115.3 L143.9 115.7 L144.3 116.1 L144.6 116.6 L144.9 117.0 L145.3 117.4 L145.6 117.9 L145.9 118.3 L146.3 118.7 L146.6 119.1 L146.9 119.6 L147.3 120.0 L147.6 120.4 L148.0 120.9 L148.3 121.3 L148.6 121.7 L149.0 122.1 L149.3 122.6 L149.6 123.0 L150.0 123.4 L150.3 123.9 L150.6 124.3 L151.0 124.7 L151.3 125.1 L151.7 125.6 L152.0 126.0 L152.3 126.4 L152.7 126.9 L153.0 127.3 L153.3 127.7 L153.7 128.1 L154.0 128.6 L154.3 129.0 L154.7 129.4 L155.0 129.9 L155.3 130.3 L155.7 130.7 L156.0 131.1 L156.4 131.6 L156.7 132.0 L157.0 132.4 L157.4 132.9 L157.7 133.3 L158.0 133.7 L158.4 134.1 L158.7 134.6 L159.0 135.0 L159.4 135.4 L159.7 135.9 L160.0 136.3 L160.4 136.7 L160.7 137.1 L161.1 137.6 L161.4 138.0 L161.7 138.4 L162.1 138.9 L162.4 139.3 L162.7 139.7 L163.1 140.1 L163.4 140.6 L163.7 141.0 L164.1 141.4 L164.4 141.9 L164.7 142.3 L165.1 142.7 L165.4 143.1 L165.8 143.6 L166.1 144.0 L166.4 144.4 L166.8 144.9 L167.1 145.3 L167.4 145.7 L167.8 146.1 L168.1 146.6 L168.4 147.0 L168.8 147.4 L169.1 147.9 L169.4 148.3 L169.8 148.7 L170.1 149.1 L170.4 149.6 L170.8 150.0 L171.1 150.4 L171.5 150.9 L171.8 151.3 L172.1 151.7 L172.5 152.1 L172.8 152.6 L173.1 153.0 L173.5 153.4 L173.8 153.9 L174.1 154.3 L174.5 154.7 L174.8 155.1 L175.2 155.6 L175.5 156.0 L175.8 156.4 L176.2 156.9 L176.5 157.3 L176.8 157.7 L177.2 158.1 L177.5 158.6 L177.8 159.0 L178.2 159.4 L178.5 159.9 L178.8 160.3 L179.2 160.7 L179.5 161.1 L179.9 161.6 L180.2 162.0 L180.5 162.4 L180.9 162.9 L181.2 163.3 L181.5 163.7 L181.9 164.1 L182.2 164.6 L182.5 165.0 L182.9 165.4 L183.2 165.9 L183.5 166.3 L183.9 166.7 L184.2 167.1 L184.6 167.6 L184.9 168.0 L185.2 168.4 L185.6 168.9 L185.9 169.3 L186.2 169.7 L186.6 170.1 L186.9 170.6 L187.2 171.0 L187.6 171.4 L187.9 171.9 L188.2 172.3 L188.6 172.7 L188.9 173.1 L189.2 173.6 L189.6 174.0 L189.9 174.4 L190.3 174.9 L190.6 175.3 L190.9 175.7 L191.3 176.1 L191.6 176.6 L191.9 177.0 L192.3 177.4 L192.6 177.9 L192.9 178.3 L193.3 178.7 L193.6 179.1 L194.0 179.6 L194.3 180.0" class="ln" clip-path="url(#m01-d5-clip0)" style="stroke:var(--good);stroke-width:4;fill:none"/>
+<path d="M395.7 180.0 L396.1 179.6 L396.4 179.1 L396.7 178.7 L397.1 178.3 L397.4 177.9 L397.7 177.4 L398.1 177.0 L398.4 176.6 L398.7 176.1 L399.1 175.7 L399.4 175.3 L399.7 174.9 L400.1 174.4 L400.4 174.0 L400.8 173.6 L401.1 173.1 L401.4 172.7 L401.8 172.3 L402.1 171.9 L402.4 171.4 L402.8 171.0 L403.1 170.6 L403.4 170.1 L403.8 169.7 L404.1 169.3 L404.4 168.9 L404.8 168.4 L405.1 168.0 L405.4 167.6 L405.8 167.1 L406.1 166.7 L406.5 166.3 L406.8 165.9 L407.1 165.4 L407.5 165.0 L407.8 164.6 L408.1 164.1 L408.5 163.7 L408.8 163.3 L409.1 162.9 L409.5 162.4 L409.8 162.0 L410.1 161.6 L410.5 161.1 L410.8 160.7 L411.2 160.3 L411.5 159.9 L411.8 159.4 L412.2 159.0 L412.5 158.6 L412.8 158.1 L413.2 157.7 L413.5 157.3 L413.8 156.9 L414.2 156.4 L414.5 156.0 L414.9 155.6 L415.2 155.1 L415.5 154.7 L415.9 154.3 L416.2 153.9 L416.5 153.4 L416.9 153.0 L417.2 152.6 L417.5 152.1 L417.9 151.7 L418.2 151.3 L418.5 150.9 L418.9 150.4 L419.2 150.0 L419.6 149.6 L419.9 149.1 L420.2 148.7 L420.6 148.3 L420.9 147.9 L421.2 147.4 L421.6 147.0 L421.9 146.6 L422.2 146.1 L422.6 145.7 L422.9 145.3 L423.2 144.9 L423.6 144.4 L423.9 144.0 L424.2 143.6 L424.6 143.1 L424.9 142.7 L425.3 142.3 L425.6 141.9 L425.9 141.4 L426.3 141.0 L426.6 140.6 L426.9 140.1 L427.3 139.7 L427.6 139.3 L427.9 138.9 L428.3 138.4 L428.6 138.0 L428.9 137.6 L429.3 137.1 L429.6 136.7 L430.0 136.3 L430.3 135.9 L430.6 135.4 L431.0 135.0 L431.3 134.6 L431.6 134.1 L432.0 133.7 L432.3 133.3 L432.6 132.9 L433.0 132.4 L433.3 132.0 L433.6 131.6 L434.0 131.1 L434.3 130.7 L434.7 130.3 L435.0 129.9 L435.3 129.4 L435.7 129.0 L436.0 128.6 L436.3 128.1 L436.7 127.7 L437.0 127.3 L437.3 126.9 L437.7 126.4 L438.0 126.0 L438.3 125.6 L438.7 125.1 L439.0 124.7 L439.4 124.3 L439.7 123.9 L440.0 123.4 L440.4 123.0 L440.7 122.6 L441.0 122.1 L441.4 121.7 L441.7 121.3 L442.0 120.9 L442.4 120.4 L442.7 120.0 L443.1 119.6 L443.4 119.1 L443.7 118.7 L444.1 118.3 L444.4 117.9 L444.7 117.4 L445.1 117.0 L445.4 116.6 L445.7 116.1 L446.1 115.7 L446.4 115.3 L446.7 114.9 L447.1 114.4 L447.4 114.0 L447.8 113.6 L448.1 113.1 L448.4 112.7 L448.8 112.3 L449.1 111.9 L449.4 111.4 L449.8 111.0 L450.1 110.6 L450.4 110.1 L450.8 109.7 L451.1 109.3 L451.4 108.9 L451.8 108.4 L452.1 108.0 L452.4 107.6 L452.8 107.1 L453.1 106.7 L453.5 106.3 L453.8 105.9 L454.1 105.4 L454.5 105.0 L454.8 104.6 L455.1 104.1 L455.5 103.7 L455.8 103.3 L456.1 102.9 L456.5 102.4 L456.8 102.0 L457.1 101.6 L457.5 101.1 L457.8 100.7 L458.2 100.3 L458.5 99.9 L458.8 99.4 L459.2 99.0 L459.5 98.6 L459.8 98.1 L460.2 97.7 L460.5 97.3 L460.8 96.9 L461.2 96.4 L461.5 96.0 L461.8 95.6 L462.2 95.1 L462.5 94.7 L462.9 94.3 L463.2 93.9 L463.5 93.4 L463.9 93.0 L464.2 92.6 L464.5 92.1 L464.9 91.7 L465.2 91.3 L465.5 90.9 L465.9 90.4 L466.2 90.0 L466.6 89.6 L466.9 89.1 L467.2 88.7 L467.6 88.3 L467.9 87.9 L468.2 87.4 L468.6 87.0 L468.9 86.6 L469.2 86.1 L469.6 85.7 L469.9 85.3 L470.2 84.9 L470.6 84.4 L470.9 84.0 L471.2 83.6 L471.6 83.1 L471.9 82.7 L472.3 82.3 L472.6 81.9 L472.9 81.4 L473.3 81.0 L473.6 80.6 L473.9 80.1 L474.3 79.7 L474.6 79.3 L474.9 78.9 L475.3 78.4 L475.6 78.0 L475.9 77.6 L476.3 77.1 L476.6 76.7 L477.0 76.3 L477.3 75.9 L477.6 75.4 L478.0 75.0 L478.3 74.6 L478.6 74.1 L479.0 73.7 L479.3 73.3 L479.6 72.9 L480.0 72.4 L480.3 72.0 L480.6 71.6 L481.0 71.1 L481.3 70.7 L481.7 70.3 L482.0 69.9 L482.3 69.4 L482.7 69.0 L483.0 68.6 L483.3 68.1 L483.7 67.7 L484.0 67.3 L484.3 66.9 L484.7 66.4 L485.0 66.0 L485.4 65.6 L485.7 65.1 L486.0 64.7 L486.4 64.3 L486.7 63.9 L487.0 63.4 L487.4 63.0 L487.7 62.6 L488.0 62.1 L488.4 61.7 L488.7 61.3 L489.0 60.9 L489.4 60.4 L489.7 60.0 L490.1 59.6 L490.4 59.1 L490.7 58.7 L491.1 58.3 L491.4 57.9 L491.7 57.4 L492.1 57.0 L492.4 56.6 L492.7 56.1 L493.1 55.7 L493.4 55.3 L493.7 54.9 L494.1 54.4 L494.4 54.0 L494.7 53.6 L495.1 53.1 L495.4 52.7 L495.8 52.3 L496.1 51.9 L496.4 51.4 L496.8 51.0 L497.1 50.6 L497.4 50.1 L497.8 49.7 L498.1 49.3 L498.4 48.9 L498.8 48.4 L499.1 48.0 L499.4 47.6 L499.8 47.1 L500.1 46.7 L500.5 46.3 L500.8 45.9 L501.1 45.4 L501.5 45.0 L501.8 44.6 L502.1 44.1 L502.5 43.7 L502.8 43.3 L503.1 42.9 L503.5 42.4 L503.8 42.0 L504.2 41.6 L504.5 41.1 L504.8 40.7 L505.2 40.3 L505.5 39.9 L505.8 39.4 L506.2 39.0 L506.5 38.6 L506.8 38.1 L507.2 37.7 L507.5 37.3 L507.8 36.9 L508.2 36.4 L508.5 36.0 L508.9 35.6 L509.2 35.1 L509.5 34.7 L509.9 34.3 L510.2 33.9 L510.5 33.4 L510.9 33.0 L511.2 32.6 L511.5 32.1 L511.9 31.7 L512.2 31.3 L512.5 30.9 L512.9 30.4 L513.2 30.0 L513.5 29.6 L513.9 29.1 L514.2 28.7 L514.6 28.3 L514.9 27.9 L515.2 27.4 L515.6 27.0 L515.9 26.6 L516.2 26.1 L516.6 25.7 L516.9 25.3 L517.2 24.9 L517.6 24.4 L517.9 24.0 L518.2 23.6 L518.6 23.1 L518.9 22.7 L519.3 22.3 L519.6 21.9 L519.9 21.4 L520.3 21.0 L520.6 20.6 L520.9 20.1 L521.3 19.7 L521.6 19.3 L521.9 18.9 L522.3 18.4 L522.6 18.0 L523.0 17.6 L523.3 17.1 L523.6 16.7 L524.0 16.3 L524.3 15.9 L524.6 15.4 L525.0 15.0 L525.3 14.6 L525.6 14.1 L526.0 13.7 L526.3 13.3 L526.6 12.9 L527.0 12.4 L527.3 12.0 L527.6 11.6 L528.0 11.1 L528.3 10.7 L528.7 10.3 L529.0 9.9 L529.3 9.4 L529.7 9.0 L530.0 8.6" class="ln" clip-path="url(#m01-d5-clip0)" style="stroke:var(--good);stroke-width:4;fill:none"/>
+<circle cx="295.0" cy="308.6" r="4.5" style="fill:var(--accent)"/>
+<text x="303.0" y="300.6" class="t t-s" style="paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round">vértice (½, 0)</text>
+<path d="M194.3 180.0 L194.3 308.6" class="ln ln-d" style="stroke:var(--good);stroke-width:1.2"/>
+<circle cx="194.3" cy="180.0" r="4.5" style="fill:var(--good)"/>
+<path d="M395.7 180.0 L395.7 308.6" class="ln ln-d" style="stroke:var(--good);stroke-width:1.2"/>
+<circle cx="395.7" cy="180.0" r="4.5" style="fill:var(--good)"/>
+<path d="M60.0 308.6 L194.3 308.6" class="ln" style="stroke:var(--good);stroke-width:6"/>
+<path d="M395.7 308.6 L530.0 308.6" class="ln" style="stroke:var(--good);stroke-width:6"/>
+<circle cx="194.3" cy="308.6" r="6" style="fill:var(--good)"/>
+<circle cx="395.7" cy="308.6" r="6" style="fill:var(--good)"/>
+<text x="368.9" y="85.7" class="t t-b t-mono k-red" style="paint-order:stroke;stroke:var(--card);stroke-width:3px;stroke-linejoin:round">y = |2x − 1|</text>
+<rect x="560.0" y="60.0" width="185.0" height="220.0" rx="8" class="caja"/>
+<text x="572.0" y="86.0" class="t t-b t-mono">|2x − 1| ≥ 3</text>
+<text x="572.0" y="114.0" class="t t-s">Curva encima de</text>
+<text x="572.0" y="132.0" class="t t-s">la recta y = 3</text>
+<text x="572.0" y="162.0" class="t t-s t-mono">Cortes: 2x − 1 = ±3</text>
+<text x="572.0" y="180.0" class="t t-s t-mono">x = −1  o  x = 2</text>
+<text x="572.0" y="212.0" class="t t-s t-b k-enl">Solución:</text>
+<text x="572.0" y="232.0" class="t t-s t-mono t-b k-enl">(−∞, −1] ∪ [2, ∞)</text>
+<text x="572.0" y="262.0" class="t t-s t-m">≥ incluye los cortes</text>
+</svg></div><figcaption><b>Leer <span class="math">|2x-1|\ge3</span> en la gráfica.</b> La gráfica en forma de V de <span class="math">y=|2x-1|</span>, con su vértice en <span class="math">(\tfrac12,0)</span>, y la recta horizontal <span class="math">y=3</span>. La curva queda encima de la recta a la izquierda de <span class="math">x=-1</span> y a la derecha de <span class="math">x=2</span>; esos dos tramos están resaltados y proyectados sobre el eje <span class="math">x</span> como dos rayos con los extremos llenos.</figcaption></figure><div class="lab" id="01-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Mueve una banda horizontal sobre la gráfica y mira qué intervalo de x cumple la inecuación</h3></div><p class="hint">Elige una función y el tipo de inecuación: <span class="math">f(x)&gt;c</span>, <span class="math">f(x)&lt;c</span> o la banda <span class="math">|f(x)-c|&lt;r</span>, que pide que la curva quede entre dos rectas. Mueve la altura <span class="math">c</span> y el ancho <span class="math">r</span>: los tramos de la curva que cumplen se pintan de verde y sus <span class="math">x</span> aparecen sobre el eje. La lectura escribe el conjunto solución con sus intervalos.</p><div class="opciones">
+  <label>Función
+    <select id="c1a-f">
+      <option value="sofia" selected>v(t) = 120t − 30t² (Sofía)</option>
+      <option value="cuad">f(x) = x² − x − 2</option>
+      <option value="cub">f(x) = x³ − 3x</option>
+      <option value="abs">f(x) = |2x − 1|</option>
+      <option value="rac">f(x) = (x − 1)/(x + 2)</option>
+    </select></label>
+  <label>Inecuación
+    <select id="c1a-m">
+      <option value="mayor" selected>f(x) &gt; c  (encima de la recta)</option>
+      <option value="menor">f(x) &lt; c  (debajo de la recta)</option>
+      <option value="banda">|f(x) − c| &lt; r  (dentro de la banda)</option>
+    </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Altura c <output id="c1a-c-o"></output>
+    <input id="c1a-c" type="range" min="0" max="140" step="1" value="100"></label>
+  <label class="ctl">Medio ancho de la banda r <output id="c1a-r-o"></output>
+    <input id="c1a-r" type="range" min="1" max="40" step="1" value="10"></label>
+</div>
+<canvas id="c1a-cv" role="img" aria-label="Gráfica de la función elegida con la recta horizontal y igual a c, o la banda entre c menos r y c más r; los tramos de la curva que cumplen la inecuación están en verde y sus valores de x se marcan sobre el eje horizontal"></canvas>
+<p class="hint">El ancho r solo cuenta en el modo banda. Los extremos de cada intervalo se calculan acercándose al cruce con la recta.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>la curva</span><span><i style="background:var(--warm)"></i>recta y = c o banda</span><span><i style="background:var(--good)"></i>tramos que cumplen y su conjunto solución</span></div>
+<div class="readout texto" id="c1a-out" aria-live="polite"></div></div><div class="prose"><p>El modo banda del laboratorio ya es la pregunta del límite: dada una franja horizontal alrededor de una altura, ¿qué <span class="math">x</span> mandan la curva adentro? En el <a href="02-limites.html">capítulo 2</a> la franja se achica y la pregunta se vuelve una definición.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Inecuaciones en SymPy y en GeoGebra</h3></div><p>Vas a resolver con SymPy tres inecuaciones del capítulo y a dibujarlas en GeoGebra. Necesitas Python 3.10 o más reciente. Las prácticas del curso usan una misma carpeta, <code>calculo</code>: si ya la tienes, solo activa su entorno.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>mkdir $HOME\calculo</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd $HOME\calculo</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install sympy numpy scipy matplotlib</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>mkdir -p ~/calculo</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd ~/calculo</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install sympy numpy scipy matplotlib</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>inecuaciones.py</code> dentro de <code>calculo</code> y ejecútalo con <code>python inecuaciones.py</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Tres inecuaciones del capítulo 1 resueltas con SymPy."""</span>
+<span class="ln">from sympy import Abs, Symbol, solve_univariate_inequality, sqrt</span>
+<span class="ln"></span>
+<span class="ln">x = Symbol("x", real=True)</span>
+<span class="ln">t = Symbol("t", real=True)</span>
+<span class="ln"></span>
+<span class="ln">casos = [</span>
+<span class="ln">    ("(x - 1)/(x + 2) &lt;= 0", (x - 1) / (x + 2) &lt;= 0, x),</span>
+<span class="ln">    ("|2x - 1| &gt;= 3", Abs(2 * x - 1) &gt;= 3, x),</span>
+<span class="ln">    ("120t - 30t^2 &gt; 100", 120 * t - 30 * t**2 &gt; 100, t),</span>
+<span class="ln">]</span>
+<span class="ln">for texto, desigualdad, var in casos:</span>
+<span class="ln">    sol = solve_univariate_inequality(desigualdad, var, relational=False)</span>
+<span class="ln">    print(f"{texto:22} -&gt;  {sol}")</span>
+<span class="ln"></span>
+<span class="ln">ini, fin = 2 - sqrt(6) / 3, 2 + sqrt(6) / 3</span>
+<span class="ln">print("Sofía a más de 100 km/h entre", ini.evalf(4), "y", fin.evalf(4), "horas")</span>
+<span class="ln">print("Duración:", (fin - ini).evalf(4), "horas")</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Abre la <a href="https://www.geogebra.org/calculator" target="_blank" rel="noopener">calculadora gráfica de GeoGebra</a> (gratuita y sin registro) y escribe, una por línea, <code>f(x) = (x - 1)/(x + 2)</code>, <code>g(x) = abs(2x - 1) - 3</code> y <code>h(x) = 120x - 30x^2 - 100</code>. Cada inecuación quedó escrita como «función comparada con cero».</span></li><li><span>Para cada función, mira en qué tramos la curva queda por encima o por debajo del eje <span class="math">x</span> y compáralos con lo que imprimió SymPy.</span></li></ol><p><b>Qué observar:</b> SymPy responde con intervalos: <code>Interval.Lopen(-2, 1)</code> es <span class="math">(-2,1]</span> (abierto a la izquierda), la segunda es una unión (<code>Union</code>) de dos rayos y la tercera, un <code>Interval.open</code> entre <span class="math">2-\sqrt6/3</span> y <span class="math">2+\sqrt6/3</span>, es el tramo de Sofía, que dura <code>1.633</code> horas. En GeoGebra, el intervalo de SymPy coincide con la zona donde la curva queda del lado pedido del eje: por encima para <span class="math">&gt;</span> y <span class="math">\ge</span>, por debajo para <span class="math">&lt;</span> y <span class="math">\le</span>. En <span class="math">x=-2</span> la primera curva salta y no toca el eje: por eso el <span class="math">-2</span> queda fuera.</p></div></section>
+<section><h2>Aproximar una solución: tantear y acotar</h2><div class="prose"><p>Muchas ecuaciones no se pueden despejar. La ecuación</p><div class="math-display" id="eq:c01-newton">x^3-2x-5=0\tag{1.3}</div><p>es la que usó Isaac Newton para presentar su método de aproximación (lo publicó John Wallis en 1685), y no hay una fórmula sencilla que dé su raíz. Pero se puede <b>acorralar</b>: encerrarla en un intervalo cada vez más chico.</p><p>Sea <span class="math">f(x)=x^3-2x-5</span>. Como <span class="math">f(2)=-1&lt;0</span> y <span class="math">f(3)=16&gt;0</span>, la curva pasa de estar bajo el eje a estar encima entre <span class="math">2</span> y <span class="math">3</span>. Que en algún punto de ese intervalo valga exactamente cero lo garantiza el teorema de Bolzano, que se demuestra en el <a href="03-continuidad.html">capítulo 3</a>; aquí se usa la idea. Para afinar, se <b>tantea</b> con décimas: <span class="math">f(2{,}0)=-1</span> y <span class="math">f(2{,}1)=0{,}061</span>, así que la raíz está en <span class="math">(2{,}0;\ 2{,}1)</span>. Con centésimas: <span class="math">f(2{,}09)\approx-0{,}0507</span> y <span class="math">f(2{,}10)=0{,}061</span>, así que está en <span class="math">(2{,}09;\ 2{,}10)</span>. Con milésimas: <span class="math">f(2{,}094)\approx-0{,}0062</span> y <span class="math">f(2{,}095)\approx0{,}0050</span>.</p></div><figure class="fig fig-flujo" id="01-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 430" style="min-width:640px" role="img" aria-label="Diagrama de flujo de tantear y acotar. Inicio: un intervalo a, b donde f de a y f de b tienen signos distintos. Paso 1: partir el intervalo en diez pedazos iguales. Paso 2: evaluar f en los puntos de corte. Paso 3: quedarse con el pedazo donde cambia el signo; ese pedazo es el nuevo a, b. Pregunta: ¿el ancho b menos a es menor que la tolerancia? Si no, volver al paso 1. Si sí, entregar el punto medio, con error a lo sumo la mitad del ancho.">
+<defs><marker id="m01-d6-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m01-d6-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="m01-d6-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<rect x="85.0" y="20.0" width="330.0" height="54.0" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="250.0" y="43.0" class="t t-b" text-anchor="middle">Intervalo [a, b] con f(a)·f(b) &lt; 0</text>
+<text x="250.0" y="61.0" class="t t-s t-m" text-anchor="middle">la curva cruza el eje adentro</text>
+<rect x="85.0" y="100.0" width="330.0" height="44.0" rx="8" class="caja"/>
+<text x="250.0" y="127.0" class="t t-b" text-anchor="middle">① Partir [a, b] en 10 pedazos</text>
+<rect x="85.0" y="170.0" width="330.0" height="44.0" rx="8" class="caja"/>
+<text x="250.0" y="197.0" class="t t-b" text-anchor="middle">② Evaluar f en los 11 puntos</text>
+<rect x="85.0" y="240.0" width="330.0" height="54.0" rx="8" class="caja"/>
+<text x="250.0" y="263.0" class="t t-b" text-anchor="middle">③ Quedarse con el pedazo</text>
+<text x="250.0" y="281.0" class="t t-s t-m" text-anchor="middle">donde f cambia de signo: nuevo [a, b]</text>
+<path d="M250 316 L400 352 L250 388 L100 352 Z" class="ln" style="stroke:var(--warm);stroke-width:1.6;fill:var(--warm-soft)"/>
+<text x="250.0" y="357.0" class="t t-b" text-anchor="middle">¿b − a &lt; tolerancia?</text>
+<path d="M250.0 74.0 L250.0 98.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#m01-d6-muted)"/>
+<path d="M250.0 144.0 L250.0 168.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#m01-d6-muted)"/>
+<path d="M250.0 214.0 L250.0 238.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#m01-d6-muted)"/>
+<path d="M250.0 294.0 L250.0 314.0" class="ln" style="stroke:var(--muted);stroke-width:1.4" marker-end="url(#m01-d6-muted)"/>
+<path d="M100 352 L50 352 L50 122 L83.0 122" class="ln" style="stroke:var(--warm);stroke-width:1.6" marker-end="url(#m01-d6-warm)"/>
+<text x="54.0" y="344.0" class="t t-s t-b k-warm">no</text>
+<path d="M400.0 352.0 L470.0 352.0" class="ln" style="stroke:var(--good);stroke-width:1.6" marker-end="url(#m01-d6-good)"/>
+<text x="408.0" y="344.0" class="t t-s t-b k-enl">sí</text>
+<rect x="474.0" y="312.0" width="270.0" height="80.0" rx="8" class="caja" style="fill:var(--good-soft);stroke:var(--good)"/>
+<text x="486.0" y="338.0" class="t t-b">Entregar m = (a + b)/2</text>
+<text x="486.0" y="358.0" class="t t-s t-mono">con |r − m| ≤ (b − a)/2</text>
+<text x="486.0" y="378.0" class="t t-s t-m">una cota sin conocer r</text>
+<rect x="474.0" y="100.0" width="270.0" height="190.0" rx="8" class="caja"/>
+<text x="488.0" y="126.0" class="t t-b">Con f(x) = x³ − 2x − 5</text>
+<text x="488.0" y="152.0" class="t t-s t-mono">[2, 3]</text>
+<text x="598.0" y="152.0" class="t t-s t-mono t-m">f(2) = −1, f(3) = 16</text>
+<text x="488.0" y="174.0" class="t t-s t-mono">[2,0; 2,1]</text>
+<text x="598.0" y="174.0" class="t t-s t-mono t-m">f(2,1) = 0,061</text>
+<text x="488.0" y="196.0" class="t t-s t-mono">[2,09; 2,10]</text>
+<text x="598.0" y="196.0" class="t t-s t-mono t-m">f(2,09) ≈ −0,051</text>
+<text x="488.0" y="218.0" class="t t-s t-mono">[2,094; 2,095]</text>
+<text x="598.0" y="218.0" class="t t-s t-mono t-m">f(2,094) ≈ −0,006</text>
+<text x="488.0" y="246.0" class="t t-s t-m">Una cifra por ronda; la</text>
+<text x="488.0" y="264.0" class="t t-s t-m">bisección parte en 2 (cap. 3)</text>
+</svg></div><figcaption><b>Tantear y acotar, como algoritmo.</b> Un diagrama de flujo: empezar con un intervalo <span class="math">[a,b]</span> donde <span class="math">f(a)</span> y <span class="math">f(b)</span> tienen signos distintos; partirlo en diez pedazos iguales; evaluar <span class="math">f</span> en los puntos de corte; quedarse con el pedazo donde cambia el signo; preguntar si el ancho ya es menor que la tolerancia. Si no, volver a partir; si sí, entregar el punto medio y la cota de error, la mitad del ancho.</figcaption></figure><figure class="fig fig-esquema" id="01-diagrama-7"><div class="lienzo"><svg viewBox="0 0 800 330" style="min-width:700px" role="img" aria-label="Cuatro paneles con la curva x al cubo menos 2x menos 5 cerca de su raíz, cada uno con una ventana diez veces más angosta que la anterior: de 2 a 3, de 2,0 a 2,1, de 2,09 a 2,10 y de 2,094 a 2,095. En cada panel la curva cruza el eje horizontal, el pedazo con cambio de signo está resaltado y es la ventana del panel siguiente. Debajo de cada uno, la aproximación que se conoce: 2, 2,0, 2,09 y 2,094.">
+<defs><clipPath id="m01-d7-clip0"><rect x="30.0" y="50.0" width="160.0" height="170.0"/></clipPath><marker id="m01-d7-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><clipPath id="m01-d7-clip2"><rect x="225.0" y="50.0" width="160.0" height="170.0"/></clipPath><clipPath id="m01-d7-clip3"><rect x="420.0" y="50.0" width="160.0" height="170.0"/></clipPath><clipPath id="m01-d7-clip4"><rect x="615.0" y="50.0" width="160.0" height="170.0"/></clipPath></defs>
+<rect x="20.0" y="20.0" width="180.0" height="250.0" rx="8" class="caja"/>
+<text x="110.0" y="40.0" class="t t-s t-mono t-b" text-anchor="middle">[2; 3]</text>
+<path d="M30.0 135.0 L190.0 135.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<rect x="30.0" y="50.0" width="16.0" height="170.0" style="fill:var(--good-soft);fill-opacity:0.9"/>
+<path d="M30.0 139.6 L31.6 139.2 L33.2 138.7 L34.8 138.2 L36.4 137.7 L38.0 137.2 L39.6 136.7 L41.2 136.2 L42.8 135.7 L44.4 135.2 L46.0 134.7 L47.6 134.2 L49.2 133.7 L50.8 133.1 L52.4 132.6 L54.0 132.1 L55.6 131.5 L57.2 130.9 L58.8 130.4 L60.4 129.8 L62.0 129.2 L63.6 128.7 L65.2 128.1 L66.8 127.5 L68.4 126.9 L70.0 126.3 L71.6 125.7 L73.2 125.0 L74.8 124.4 L76.4 123.8 L78.0 123.1 L79.6 122.5 L81.2 121.8 L82.8 121.2 L84.4 120.5 L86.0 119.9 L87.6 119.2 L89.2 118.5 L90.8 117.8 L92.4 117.1 L94.0 116.4 L95.6 115.7 L97.2 115.0 L98.8 114.3 L100.4 113.5 L102.0 112.8 L103.6 112.1 L105.2 111.3 L106.8 110.5 L108.4 109.8 L110.0 109.0 L111.6 108.2 L113.2 107.5 L114.8 106.7 L116.4 105.9 L118.0 105.1 L119.6 104.2 L121.2 103.4 L122.8 102.6 L124.4 101.8 L126.0 100.9 L127.6 100.1 L129.2 99.2 L130.8 98.4 L132.4 97.5 L134.0 96.6 L135.6 95.7 L137.2 94.8 L138.8 93.9 L140.4 93.0 L142.0 92.1 L143.6 91.2 L145.2 90.3 L146.8 89.3 L148.4 88.4 L150.0 87.4 L151.6 86.5 L153.2 85.5 L154.8 84.5 L156.4 83.5 L158.0 82.6 L159.6 81.6 L161.2 80.6 L162.8 79.5 L164.4 78.5 L166.0 77.5 L167.6 76.5 L169.2 75.4 L170.8 74.4 L172.4 73.3 L174.0 72.2 L175.6 71.1 L177.2 70.1 L178.8 69.0 L180.4 67.9 L182.0 66.8 L183.6 65.6 L185.2 64.5 L186.8 63.4 L188.4 62.2 L190.0 61.1" class="ln" clip-path="url(#m01-d7-clip0)" style="stroke:var(--accent);stroke-width:2.5;fill:none"/>
+<circle cx="45.1" cy="135.0" r="4" style="fill:var(--warm)"/>
+<text x="110.0" y="238.0" class="t t-s t-m" text-anchor="middle">ancho 1</text>
+<text x="110.0" y="258.0" class="t t-s t-mono t-b k-red" text-anchor="middle">r ≈ 2…</text>
+<path d="M202.0 135.0 L213.0 135.0" class="ln" style="stroke:var(--good);stroke-width:1.6" marker-end="url(#m01-d7-good)"/>
+<rect x="215.0" y="20.0" width="180.0" height="250.0" rx="8" class="caja"/>
+<text x="305.0" y="40.0" class="t t-s t-mono t-b" text-anchor="middle">[2,0; 2,1]</text>
+<path d="M225.0 135.0 L385.0 135.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<rect x="369.0" y="50.0" width="16.0" height="170.0" style="fill:var(--good-soft);fill-opacity:0.9"/>
+<path d="M225.0 208.9 L226.6 208.2 L228.2 207.4 L229.8 206.7 L231.4 205.9 L233.0 205.2 L234.6 204.5 L236.2 203.7 L237.8 203.0 L239.4 202.2 L241.0 201.5 L242.6 200.7 L244.2 200.0 L245.8 199.2 L247.4 198.5 L249.0 197.7 L250.6 197.0 L252.2 196.2 L253.8 195.5 L255.4 194.7 L257.0 194.0 L258.6 193.2 L260.2 192.4 L261.8 191.7 L263.4 190.9 L265.0 190.2 L266.6 189.4 L268.2 188.6 L269.8 187.9 L271.4 187.1 L273.0 186.3 L274.6 185.6 L276.2 184.8 L277.8 184.0 L279.4 183.3 L281.0 182.5 L282.6 181.7 L284.2 181.0 L285.8 180.2 L287.4 179.4 L289.0 178.6 L290.6 177.9 L292.2 177.1 L293.8 176.3 L295.4 175.5 L297.0 174.7 L298.6 174.0 L300.2 173.2 L301.8 172.4 L303.4 171.6 L305.0 170.8 L306.6 170.1 L308.2 169.3 L309.8 168.5 L311.4 167.7 L313.0 166.9 L314.6 166.1 L316.2 165.3 L317.8 164.5 L319.4 163.7 L321.0 163.0 L322.6 162.2 L324.2 161.4 L325.8 160.6 L327.4 159.8 L329.0 159.0 L330.6 158.2 L332.2 157.4 L333.8 156.6 L335.4 155.8 L337.0 155.0 L338.6 154.2 L340.2 153.4 L341.8 152.6 L343.4 151.8 L345.0 151.0 L346.6 150.1 L348.2 149.3 L349.8 148.5 L351.4 147.7 L353.0 146.9 L354.6 146.1 L356.2 145.3 L357.8 144.5 L359.4 143.7 L361.0 142.8 L362.6 142.0 L364.2 141.2 L365.8 140.4 L367.4 139.6 L369.0 138.7 L370.6 137.9 L372.2 137.1 L373.8 136.3 L375.4 135.5 L377.0 134.6 L378.6 133.8 L380.2 133.0 L381.8 132.1 L383.4 131.3 L385.0 130.5" class="ln" clip-path="url(#m01-d7-clip2)" style="stroke:var(--accent);stroke-width:2.5;fill:none"/>
+<circle cx="376.3" cy="135.0" r="4" style="fill:var(--warm)"/>
+<text x="305.0" y="238.0" class="t t-s t-m" text-anchor="middle">ancho 0,1</text>
+<text x="305.0" y="258.0" class="t t-s t-mono t-b k-red" text-anchor="middle">r ≈ 2,0…</text>
+<path d="M397.0 135.0 L408.0 135.0" class="ln" style="stroke:var(--good);stroke-width:1.6" marker-end="url(#m01-d7-good)"/>
+<rect x="410.0" y="20.0" width="180.0" height="250.0" rx="8" class="caja"/>
+<text x="500.0" y="40.0" class="t t-s t-mono t-b" text-anchor="middle">[2,09; 2,10]</text>
+<path d="M420.0 135.0 L580.0 135.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<rect x="484.0" y="50.0" width="16.0" height="170.0" style="fill:var(--good-soft);fill-opacity:0.9"/>
+<path d="M420.0 196.4 L421.6 195.1 L423.2 193.7 L424.8 192.4 L426.4 191.0 L428.0 189.7 L429.6 188.3 L431.2 187.0 L432.8 185.6 L434.4 184.3 L436.0 182.9 L437.6 181.6 L439.2 180.2 L440.8 178.9 L442.4 177.5 L444.0 176.2 L445.6 174.9 L447.2 173.5 L448.8 172.2 L450.4 170.8 L452.0 169.5 L453.6 168.1 L455.2 166.8 L456.8 165.4 L458.4 164.1 L460.0 162.7 L461.6 161.4 L463.2 160.0 L464.8 158.7 L466.4 157.3 L468.0 156.0 L469.6 154.6 L471.2 153.3 L472.8 151.9 L474.4 150.6 L476.0 149.2 L477.6 147.9 L479.2 146.5 L480.8 145.2 L482.4 143.8 L484.0 142.5 L485.6 141.1 L487.2 139.8 L488.8 138.4 L490.4 137.0 L492.0 135.7 L493.6 134.3 L495.2 133.0 L496.8 131.6 L498.4 130.3 L500.0 128.9 L501.6 127.6 L503.2 126.2 L504.8 124.9 L506.4 123.5 L508.0 122.2 L509.6 120.8 L511.2 119.5 L512.8 118.1 L514.4 116.7 L516.0 115.4 L517.6 114.0 L519.2 112.7 L520.8 111.3 L522.4 110.0 L524.0 108.6 L525.6 107.3 L527.2 105.9 L528.8 104.6 L530.4 103.2 L532.0 101.8 L533.6 100.5 L535.2 99.1 L536.8 97.8 L538.4 96.4 L540.0 95.1 L541.6 93.7 L543.2 92.3 L544.8 91.0 L546.4 89.6 L548.0 88.3 L549.6 86.9 L551.2 85.6 L552.8 84.2 L554.4 82.8 L556.0 81.5 L557.6 80.1 L559.2 78.8 L560.8 77.4 L562.4 76.0 L564.0 74.7 L565.6 73.3 L567.2 72.0 L568.8 70.6 L570.4 69.2 L572.0 67.9 L573.6 66.5 L575.2 65.2 L576.8 63.8 L578.4 62.4 L580.0 61.1" class="ln" clip-path="url(#m01-d7-clip3)" style="stroke:var(--accent);stroke-width:2.5;fill:none"/>
+<circle cx="492.8" cy="135.0" r="4" style="fill:var(--warm)"/>
+<text x="500.0" y="238.0" class="t t-s t-m" text-anchor="middle">ancho 0,01</text>
+<text x="500.0" y="258.0" class="t t-s t-mono t-b k-red" text-anchor="middle">r ≈ 2,09…</text>
+<path d="M592.0 135.0 L603.0 135.0" class="ln" style="stroke:var(--good);stroke-width:1.6" marker-end="url(#m01-d7-good)"/>
+<rect x="605.0" y="20.0" width="180.0" height="250.0" rx="8" class="caja"/>
+<text x="695.0" y="40.0" class="t t-s t-mono t-b" text-anchor="middle">[2,094; 2,095]</text>
+<path d="M615.0 135.0 L775.0 135.0" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M615.0 208.9 L616.6 207.6 L618.2 206.2 L619.8 204.9 L621.4 203.6 L623.0 202.2 L624.6 200.9 L626.2 199.5 L627.8 198.2 L629.4 196.9 L631.0 195.5 L632.6 194.2 L634.2 192.8 L635.8 191.5 L637.4 190.2 L639.0 188.8 L640.6 187.5 L642.2 186.1 L643.8 184.8 L645.4 183.5 L647.0 182.1 L648.6 180.8 L650.2 179.4 L651.8 178.1 L653.4 176.8 L655.0 175.4 L656.6 174.1 L658.2 172.7 L659.8 171.4 L661.4 170.1 L663.0 168.7 L664.6 167.4 L666.2 166.0 L667.8 164.7 L669.4 163.3 L671.0 162.0 L672.6 160.7 L674.2 159.3 L675.8 158.0 L677.4 156.6 L679.0 155.3 L680.6 154.0 L682.2 152.6 L683.8 151.3 L685.4 149.9 L687.0 148.6 L688.6 147.3 L690.2 145.9 L691.8 144.6 L693.4 143.2 L695.0 141.9 L696.6 140.6 L698.2 139.2 L699.8 137.9 L701.4 136.5 L703.0 135.2 L704.6 133.9 L706.2 132.5 L707.8 131.2 L709.4 129.8 L711.0 128.5 L712.6 127.2 L714.2 125.8 L715.8 124.5 L717.4 123.1 L719.0 121.8 L720.6 120.5 L722.2 119.1 L723.8 117.8 L725.4 116.4 L727.0 115.1 L728.6 113.7 L730.2 112.4 L731.8 111.1 L733.4 109.7 L735.0 108.4 L736.6 107.0 L738.2 105.7 L739.8 104.4 L741.4 103.0 L743.0 101.7 L744.6 100.3 L746.2 99.0 L747.8 97.7 L749.4 96.3 L751.0 95.0 L752.6 93.6 L754.2 92.3 L755.8 90.9 L757.4 89.6 L759.0 88.3 L760.6 86.9 L762.2 85.6 L763.8 84.2 L765.4 82.9 L767.0 81.6 L768.6 80.2 L770.2 78.9 L771.8 77.5 L773.4 76.2 L775.0 74.9" class="ln" clip-path="url(#m01-d7-clip4)" style="stroke:var(--accent);stroke-width:2.5;fill:none"/>
+<circle cx="703.2" cy="135.0" r="4" style="fill:var(--warm)"/>
+<text x="695.0" y="238.0" class="t t-s t-m" text-anchor="middle">ancho 0,001</text>
+<text x="695.0" y="258.0" class="t t-s t-mono t-b k-red" text-anchor="middle">r ≈ 2,094…</text>
+<text x="20.0" y="300.0" class="t t-s t-m">La franja verde es el pedazo donde cambia el signo: la ventana del panel siguiente, diez veces más angosta.</text>
+<text x="20.0" y="318.0" class="t t-s t-m">El punto naranja es la raíz r = 2,0945514…</text>
+</svg></div><figcaption><b>Cuatro acercamientos a la raíz de <span class="math">x^3-2x-5</span>.</b> Cuatro paneles, cada uno una ventana diez veces más angosta que la anterior: <span class="math">[2,3]</span>, <span class="math">[2{,}0;\ 2{,}1]</span>, <span class="math">[2{,}09;\ 2{,}10]</span> y <span class="math">[2{,}094;\ 2{,}095]</span>. En cada uno, la curva cruza el eje, el pedazo con cambio de signo está resaltado y la ventana siguiente se indica con un recuadro. Debajo, la cifra que se gana en cada paso: <span class="math">2</span>, <span class="math">2{,}0</span>, <span class="math">2{,}09</span>, <span class="math">2{,}094</span>.</figcaption></figure><div class="prose"><p>Cada intervalo es una <b>cota</b> (<i>bound</i>) de la raíz <span class="math">r</span>: si <span class="math">r\in(a,b)</span> y se responde con el punto medio <span class="math">m=\tfrac{a+b}2</span>, el error es a lo sumo la mitad del ancho,</p><div class="math-display" id="eq:c01-cota-medio">|r-m|\le\frac{b-a}{2}.\tag{1.4}</div><p>Con <span class="math">(2{,}094;\ 2{,}095)</span> la respuesta <span class="math">2{,}0945</span> tiene un error de a lo sumo <span class="math">0{,}0005</span>. Lo notable es que esto se sabe <b>sin conocer <span class="math">r</span></b>: la cota sale del ancho del intervalo. Esa es la diferencia entre aproximar y adivinar.</p><p>Partir en diez gana una cifra decimal por ronda, pero pide hasta nueve evaluaciones. Partir en dos, que es la <b>bisección</b> (<i>bisection</i>), pide una sola evaluación por ronda y gana una fracción de cifra: después de <span class="math">n</span> mitades el ancho es <span class="math">\tfrac{b-a}{2^n}</span>, y como <span class="math">2^{10}=1024\approx10^3</span>, diez mitades dan unas tres cifras. El <a href="03-continuidad.html">capítulo 3</a> la convierte en un algoritmo con su demostración; el <a href="07-taylor.html">capítulo 7</a> presenta el método de Newton, que gana muchas cifras por paso.</p></div><div class="lab" id="01-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Acorta el intervalo que encierra la raíz de x³ − 2x − 5 y cuenta las cifras correctas en cada paso</h3></div><p class="hint">Empieza en <span class="math">[2,3]</span>. Cada clic en «Partir en dos» se queda con la mitad donde cambia el signo; «Partir en diez» se queda con la décima parte. La ventana se acerca sola al intervalo actual. La tabla anota, en cada paso, el intervalo, su ancho, las cifras que la cota garantiza y las cifras que son correctas de verdad.</p><style>
+[id="01-lab-2"] .c1b-tabla{max-height:15em;overflow:auto;border:1px solid var(--line);border-radius:8px}
+[id="01-lab-2"] .c1b-tabla table{width:100%;border-collapse:collapse;font:.8rem var(--f-mono);font-variant-numeric:tabular-nums}
+[id="01-lab-2"] .c1b-tabla th,[id="01-lab-2"] .c1b-tabla td{padding:4px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+[id="01-lab-2"] .c1b-tabla th{position:sticky;top:0;background:var(--paper);font-family:var(--f-display);font-weight:600}
+[id="01-lab-2"] .c1b-tabla tr:last-child td{color:var(--accent);font-weight:600}
+</style>
+<div class="btns">
+  <button type="button" id="c1b-dos" class="primary">Partir en dos</button>
+  <button type="button" id="c1b-diez">Partir en diez</button>
+  <button type="button" id="c1b-cero">Reiniciar en [2, 3]</button>
+</div>
+<canvas id="c1b-cv" role="img" aria-label="La curva x al cubo menos 2x menos 5 vista en una ventana que se acerca al intervalo actual, con el intervalo sombreado, sus extremos marcados con el signo de f y la raíz verdadera como un punto naranja"></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>f(x) = x³ − 2x − 5</span><span><i style="background:var(--good)"></i>intervalo que encierra la raíz</span><span><i style="background:var(--warm)"></i>la raíz r = 2,0945514815…</span></div>
+<div class="c1b-tabla"><table><thead><tr><th>paso</th><th>intervalo [a, b]</th><th>ancho</th><th>punto medio m</th><th>cifras garantizadas</th><th>cifras correctas</th></tr></thead><tbody id="c1b-tb"></tbody></table></div>
+<div class="readout texto" id="c1b-out" aria-live="polite"></div></div><div class="prose"><p>En el laboratorio se ve algo que conviene decir en voz alta: a veces el punto medio acierta más cifras de las que la cota garantiza, por suerte. La cota es una promesa pesimista y segura; la cifra correcta es un dato que solo se sabe si se conoce la respuesta.</p></div></section>
+<section><h2>Error absoluto, error relativo y cifras significativas</h2><div class="prose"><p>Un error de 1 km en los 320 km del viaje de Sofía es poco; un error de 1 km en la distancia a la panadería de la esquina es enorme. El tamaño de un error solo tiene sentido comparado con el tamaño de lo que se mide.</p></div><div class="enunciado enunciado-definicion" id="c01-errores"><p class="enunciado-t"><b>Definición 1.7</b> <span class="nombre">(error absoluto y relativo)</span></p><p>Si <span class="math">p^*</span> es una aproximación de <span class="math">p</span>, el <b>error absoluto</b> (<i>absolute error</i>) es <span class="math">|p-p^*|</span> y, si <span class="math">p\ne0</span>, el <b>error relativo</b> (<i>relative error</i>) es <span class="math">\dfrac{|p-p^*|}{|p|}</span>, que a menudo se da en porcentaje.</p></div><div class="prose"><p>Un ejemplo: si el odómetro marca 321 km y Sofía recorrió 320, el error absoluto es 1 km y el relativo, <span class="math">\tfrac1{320}\approx0{,}0031</span>, un <span class="math">0{,}31\,\%</span>. Una cinta que mide <span class="math">2{,}01</span> m en una pared de 2 m tiene un error absoluto cien mil veces más chico, <span class="math">0{,}01</span> m, pero un relativo mayor, <span class="math">0{,}5\,\%</span>. Un contraejemplo de que el relativo siempre sirve: si <span class="math">p=0</span>, no está definido, y si <span class="math">p</span> es muy chico, cualquier error lo hace explotar; por eso cerca de cero se usa el absoluto.</p></div><figure class="fig fig-comparacion" id="01-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 340" style="min-width:640px" role="img" aria-label="Arriba, dos reglas. La primera mide el viaje de 320 kilómetros, y la marca del odómetro está 1 kilómetro más allá, en 321. La segunda mide una pared de 2 metros, y la marca de la cinta está 1 centímetro más allá, en 2,01. Abajo, dos barras de error relativo en la misma escala: 0,31 por ciento para el viaje y 0,5 por ciento para la pared. El error absoluto del viaje es cien mil veces mayor, y aun así su error relativo es menor.">
+<text x="40.0" y="32.0" class="t t-b">El viaje (odómetro)</text>
+<path d="M40.0 60.0 L520.0 60.0" class="ln" style="stroke:var(--ink);stroke-width:2"/>
+<path d="M40.0 52.0 L40.0 68.0" class="ln" style="stroke:var(--ink);stroke-width:2"/>
+<path d="M480.0 50.0 L480.0 70.0" class="ln" style="stroke:var(--accent);stroke-width:2.5"/>
+<text x="480.0" y="86.0" class="t t-s t-mono k-red" text-anchor="middle">320 km</text>
+<path d="M506.0 50.0 L506.0 70.0" class="ln" style="stroke:var(--warm);stroke-width:2.5"/>
+<text x="510.0" y="46.0" class="t t-s t-mono k-warm">321 km</text>
+<text x="560.0" y="64.0" class="t t-s t-mono">error absoluto: 1 km</text>
+<text x="40.0" y="122.0" class="t t-b">La pared (cinta)</text>
+<path d="M40.0 150.0 L520.0 150.0" class="ln" style="stroke:var(--ink);stroke-width:2"/>
+<path d="M40.0 142.0 L40.0 158.0" class="ln" style="stroke:var(--ink);stroke-width:2"/>
+<path d="M480.0 140.0 L480.0 160.0" class="ln" style="stroke:var(--accent);stroke-width:2.5"/>
+<text x="480.0" y="176.0" class="t t-s t-mono k-red" text-anchor="middle">2 m</text>
+<path d="M506.0 140.0 L506.0 160.0" class="ln" style="stroke:var(--warm);stroke-width:2.5"/>
+<text x="510.0" y="136.0" class="t t-s t-mono k-warm">2,01 m</text>
+<text x="560.0" y="154.0" class="t t-s t-mono">error absoluto: 0,01 m</text>
+<text x="40.0" y="204.0" class="t t-b">Error relativo, en la misma escala</text>
+<path d="M200.0 220.0 L200.0 300.0" class="ln" style="stroke:var(--grid);stroke-width:1"/>
+<text x="200.0" y="318.0" class="t t-s t-mono t-m" text-anchor="middle">0 %</text>
+<path d="M283.3 220.0 L283.3 300.0" class="ln" style="stroke:var(--grid);stroke-width:1"/>
+<text x="283.3" y="318.0" class="t t-s t-mono t-m" text-anchor="middle">0,1 %</text>
+<path d="M366.7 220.0 L366.7 300.0" class="ln" style="stroke:var(--grid);stroke-width:1"/>
+<text x="366.7" y="318.0" class="t t-s t-mono t-m" text-anchor="middle">0,2 %</text>
+<path d="M450.0 220.0 L450.0 300.0" class="ln" style="stroke:var(--grid);stroke-width:1"/>
+<text x="450.0" y="318.0" class="t t-s t-mono t-m" text-anchor="middle">0,3 %</text>
+<path d="M533.3 220.0 L533.3 300.0" class="ln" style="stroke:var(--grid);stroke-width:1"/>
+<text x="533.3" y="318.0" class="t t-s t-mono t-m" text-anchor="middle">0,4 %</text>
+<path d="M616.7 220.0 L616.7 300.0" class="ln" style="stroke:var(--grid);stroke-width:1"/>
+<text x="616.7" y="318.0" class="t t-s t-mono t-m" text-anchor="middle">0,5 %</text>
+<path d="M700.0 220.0 L700.0 300.0" class="ln" style="stroke:var(--grid);stroke-width:1"/>
+<text x="700.0" y="318.0" class="t t-s t-mono t-m" text-anchor="middle">0,6 %</text>
+<rect x="200.0" y="226.0" width="260.4" height="26.0" rx="3" style="fill:var(--accent)"/>
+<text x="40.0" y="244.0" class="t t-s">viaje 1/320</text>
+<text x="468.4" y="244.0" class="t t-s t-mono t-b k-red">0,31 %</text>
+<rect x="200.0" y="266.0" width="416.7" height="26.0" rx="3" style="fill:var(--warm)"/>
+<text x="40.0" y="284.0" class="t t-s">pared 0,01/2</text>
+<text x="624.7" y="284.0" class="t t-s t-mono t-b k-warm">0,5 %</text>
+</svg></div><figcaption><b>El mismo error, dos tamaños.</b> Arriba, dos reglas: la de 320 km con la marca del odómetro 1 km más allá, y la de 2 m con la marca de la cinta 1 cm más allá. Abajo, dos barras de error relativo en una misma escala: <span class="math">0{,}31\,\%</span> y <span class="math">0{,}5\,\%</span>. El error absoluto del viaje es cien mil veces mayor y, aun así, el relativo es menor.</figcaption></figure><div class="prose"><p>Las <b>cifras significativas</b> (<i>significant figures</i>) dicen cuántos dígitos de una aproximación son de fiar. Se usa la definición de los textos de análisis numérico, como el de Burden y Faires:</p></div><div class="enunciado enunciado-definicion" id="c01-cifras"><p class="enunciado-t"><b>Definición 1.8</b> <span class="nombre">(cifras significativas)</span></p><p><span class="math">p^*</span> aproxima a <span class="math">p\ne0</span> con <span class="math">t</span> <b>cifras significativas</b> si <span class="math">t</span> es el mayor entero no negativo tal que</p><div class="math-display">\frac{|p-p^*|}{|p|}\le5\cdot10^{-t}.</div><p><span class="math">p^*</span> tiene <span class="math">k</span> <b>decimales correctos</b> si <span class="math">|p-p^*|\le0{,}5\cdot10^{-k}</span>.</p></div><div class="prose"><p>Con <span class="math">\pi\approx3{,}14</span>: el error absoluto es <span class="math">0{,}00159</span> y el relativo <span class="math">0{,}000507</span>. Como <span class="math">0{,}000507\le0{,}005</span> pero <span class="math">0{,}000507&gt;0{,}0005</span>, son 3 cifras significativas, y como <span class="math">0{,}00159\le0{,}005</span>, 2 decimales correctos. Con <span class="math">\pi\approx\tfrac{22}{7}=3{,}142857\ldots</span> el relativo es <span class="math">0{,}000402\le0{,}0005</span>: la definición le da 4 cifras significativas, aunque solo coincidan <span class="math">3{,}14</span>. Las definiciones miden el tamaño del error, no cuántos dígitos se copian: <span class="math">2{,}9999</span> aproxima a <span class="math">3</span> con 5 cifras sin compartir ninguna.</p></div><div class="lab" id="01-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Calculadora de errores: escribe un valor exacto y uno aproximado y mira, paso a paso, el error absoluto, el relativo y las cifras significativas</h3></div><p class="hint">Escribe el valor exacto (un número o una expresión como <code>pi</code>, <code>e</code>, <code>sqrt(2)</code> o <code>22/7</code>) y la aproximación. La calculadora muestra el error absoluto, el relativo y su porcentaje, y compara el relativo con la escalera <span class="math">5\cdot10^{-t}</span> para hallar las cifras significativas. La recta de arriba se acerca hasta que se ven los dos valores separados.</p><style>
+[id="01-lab-4"] .c1d-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px 18px}
+[id="01-lab-4"] .c1d-in label{display:grid;gap:4px;font:600 .82rem var(--f-display);color:var(--muted)}
+[id="01-lab-4"] .c1d-in input{font:1rem var(--f-mono);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);min-width:0}
+[id="01-lab-4"] .c1d-pasos{margin:0;padding-left:1.4em;display:grid;gap:3px}
+</style>
+<div class="c1d-in">
+  <label>Valor exacto p<input id="c1d-p" type="text" value="pi" autocomplete="off" spellcheck="false"></label>
+  <label>Aproximación p*<input id="c1d-a" type="text" value="3,14" autocomplete="off" spellcheck="false"></label>
+</div>
+<div class="btns">
+  <button type="button" data-p="pi" data-a="3,14">π ≈ 3,14</button>
+  <button type="button" data-p="pi" data-a="22/7">π ≈ 22/7</button>
+  <button type="button" data-p="sqrt(2)" data-a="1,41">√2 ≈ 1,41</button>
+  <button type="button" data-p="320" data-a="321">320 km ≈ 321</button>
+  <button type="button" data-p="3" data-a="2,9999">3 ≈ 2,9999</button>
+  <button type="button" data-p="0,1+0,2" data-a="0,3">0,1 + 0,2 ≈ 0,3</button>
+</div>
+<p class="hint">Se aceptan números con coma o punto, + − * / ^, paréntesis, pi, e y sqrt(…).</p>
+<canvas id="c1d-cv" role="img" aria-label="Arriba, un tramo de la recta ampliado alrededor del valor exacto, con el valor exacto en azul, la aproximación en naranja y el error absoluto como un segmento entre los dos. Abajo, una escala logarítmica con los escalones 5 por 10 a la menos t y una barra con el error relativo: las cifras significativas son los escalones que la barra no supera."></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>valor exacto p</span><span><i style="background:var(--warm)"></i>aproximación p* y su error</span><span><i style="background:var(--good)"></i>escalones 5·10⁻ᵗ que se cumplen</span></div>
+<div class="readout texto" id="c1d-out" aria-live="polite"></div></div><div class="prose"><p>Las computadoras viven de esto. Un número de <b>coma flotante</b> (<i>floating point</i>) de doble precisión, el tipo <code>float</code> de Python y el normal de NumPy, guarda 53 cifras binarias, unas 15 o 16 decimales: cada operación se redondea con un error relativo de a lo sumo <span class="math">2^{-53}\approx1{,}1\cdot10^{-16}</span>, según la norma <b>IEEE 754</b> (del <i>Institute of Electrical and Electronics Engineers</i>, la asociación de ingenieros que la publica), la que siguen casi todos los procesadores. Por eso en Python <code>0.1 + 0.2</code> da <code>0.30000000000000004</code>: ni <span class="math">0{,}1</span> ni <span class="math">0{,}2</span> tienen una escritura binaria finita, y lo que se suma son sus aproximaciones. El error relativo es diminuto, pero comparar con <code>==</code> falla; se compara con una tolerancia, como hace <code>math.isclose</code>.</p></div></section>
+<section><h2>La desigualdad triangular, la herramienta de todo el curso</h2><div class="prose"><p>Ir de una casa a otra pasando por una tercera nunca es más corto que ir directo. En la recta, esa obviedad se escribe con valores absolutos, y casi todas las demostraciones de los capítulos que siguen la usan al menos una vez.</p></div><div class="enunciado enunciado-teorema" id="c01-triangular"><p class="enunciado-t"><b>Teorema 1.9</b> <span class="nombre">(desigualdad triangular)</span></p><p>Para todos los reales <span class="math">a</span> y <span class="math">b</span>,</p><div class="math-display" id="eq:c01-triangular">|a+b|\le|a|+|b|,\tag{1.5}</div><p>con igualdad si y solo si <span class="math">a</span> y <span class="math">b</span> no tienen signos opuestos, es decir, si <span class="math">ab\ge0</span>.</p></div><div class="prose"><p>La idea: sumar dos números del mismo signo acumula su tamaño; si tienen signos opuestos, uno descuenta al otro.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c01-triangular">Teorema 1.9</a></summary><p>Por la propiedad <span class="math">-|x|\le x\le|x|</span>, se tiene <span class="math">-|a|\le a\le|a|</span> y <span class="math">-|b|\le b\le|b|</span>. Sumando, <span class="math">-(|a|+|b|)\le a+b\le|a|+|b|</span>, que por el <a class="ref" href="#c01-abs-intervalo">Teorema 1.4</a> (con <span class="math">\le</span> en lugar de <span class="math">&lt;</span>, la misma cuenta) es <span class="math">|a+b|\le|a|+|b|</span>. Para la igualdad: si <span class="math">ab\ge0</span>, los dos son <span class="math">\ge0</span> o los dos <span class="math">\le0</span>, y en ambos casos <span class="math">|a+b|=|a|+|b|</span> se comprueba directo. Si <span class="math">ab&lt;0</span>, digamos <span class="math">a&gt;0&gt;b</span>, entonces <span class="math">a+b&lt;a=|a|</span> y <span class="math">-(a+b)&lt;-b=|b|</span>, así que <span class="math">|a+b|&lt;\max(|a|,|b|)\le|a|+|b|</span> y la desigualdad es estricta. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="01-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 340" style="min-width:640px" role="img" aria-label="A la izquierda, dos rectas numéricas. En la primera, una flecha a igual a 2 y luego una flecha b igual a 3 en el mismo sentido, puestas una tras otra: llegan a 5, y el valor absoluto de a más b es igual a valor absoluto de a más valor absoluto de b. En la segunda, la flecha a igual a 4 y luego b igual a menos 3, que retrocede: llegan a 1, y el valor absoluto de a más b, que es 1, es menor que 7. A la derecha, en el plano, un triángulo con lados a, b y a más b: un lado nunca mide más que la suma de los otros dos.">
+<defs><marker id="m01-d9-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m01-d9-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m01-d9-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="m01-d9-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="30.0" y="40.0" class="t t-b">Mismo signo: se acumulan</text>
+<path d="M30.0 90.0 L430.0 90.0" class="ln" style="stroke:var(--muted);stroke-width:1.2" marker-end="url(#m01-d9-muted)" marker-start="url(#m01-d9-muted)"/>
+<path d="M50.0 87.0 L50.0 93.0" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="50.0" y="108.0" class="t t-s t-mono t-m" text-anchor="middle">−1</text>
+<path d="M101.4 87.0 L101.4 93.0" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="101.4" y="108.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<path d="M152.9 87.0 L152.9 93.0" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="152.9" y="108.0" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M204.3 87.0 L204.3 93.0" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="204.3" y="108.0" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<path d="M255.7 87.0 L255.7 93.0" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="255.7" y="108.0" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<path d="M307.1 87.0 L307.1 93.0" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="307.1" y="108.0" class="t t-s t-mono t-m" text-anchor="middle">4</text>
+<path d="M358.6 87.0 L358.6 93.0" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="358.6" y="108.0" class="t t-s t-mono t-m" text-anchor="middle">5</text>
+<path d="M410.0 87.0 L410.0 93.0" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="410.0" y="108.0" class="t t-s t-mono t-m" text-anchor="middle">6</text>
+<path d="M101.4 60.0 L202.3 60.0" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m01-d9-acc)"/>
+<text x="152.9" y="52.0" class="t t-s t-mono t-b k-red" text-anchor="middle">a = 2</text>
+<path d="M204.3 76.0 L356.6 76.0" class="ln" style="stroke:var(--warm);stroke-width:2.2" marker-end="url(#m01-d9-warm)"/>
+<text x="366.6" y="80.0" class="t t-s t-mono t-b k-warm">b = 3</text>
+<circle cx="358.6" cy="90.0" r="5" style="fill:var(--good)"/>
+<text x="30.0" y="132.0" class="t t-s t-mono k-enl">|a + b| = 5 = |a| + |b|</text>
+<text x="30.0" y="190.0" class="t t-b">Signos opuestos: uno descuenta al otro</text>
+<path d="M30.0 240.0 L430.0 240.0" class="ln" style="stroke:var(--muted);stroke-width:1.2" marker-end="url(#m01-d9-muted)" marker-start="url(#m01-d9-muted)"/>
+<path d="M50.0 237.0 L50.0 243.0" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="50.0" y="258.0" class="t t-s t-mono t-m" text-anchor="middle">−1</text>
+<path d="M101.4 237.0 L101.4 243.0" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="101.4" y="258.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<path d="M152.9 237.0 L152.9 243.0" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="152.9" y="258.0" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M204.3 237.0 L204.3 243.0" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="204.3" y="258.0" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<path d="M255.7 237.0 L255.7 243.0" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="255.7" y="258.0" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<path d="M307.1 237.0 L307.1 243.0" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="307.1" y="258.0" class="t t-s t-mono t-m" text-anchor="middle">4</text>
+<path d="M358.6 237.0 L358.6 243.0" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="358.6" y="258.0" class="t t-s t-mono t-m" text-anchor="middle">5</text>
+<path d="M410.0 237.0 L410.0 243.0" class="ln" style="stroke:var(--muted);stroke-width:1"/>
+<text x="410.0" y="258.0" class="t t-s t-mono t-m" text-anchor="middle">6</text>
+<path d="M101.4 210.0 L305.1 210.0" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m01-d9-acc)"/>
+<text x="204.3" y="202.0" class="t t-s t-mono t-b k-red" text-anchor="middle">a = 4</text>
+<path d="M307.1 226.0 L154.9 226.0" class="ln" style="stroke:var(--warm);stroke-width:2.2" marker-end="url(#m01-d9-warm)"/>
+<text x="144.9" y="230.0" class="t t-s t-mono t-b k-warm" text-anchor="end">b = −3</text>
+<circle cx="152.9" cy="240.0" r="5" style="fill:var(--good)"/>
+<text x="30.0" y="282.0" class="t t-s t-mono k-warm">|a + b| = 1 &lt; 7 = |a| + |b|</text>
+<text x="470.0" y="40.0" class="t t-b">En el plano: un triángulo</text>
+<path d="M500.0 290.0 L648.0 250.0" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m01-d9-acc)"/>
+<path d="M650.0 250.0 L710.0 73.0" class="ln" style="stroke:var(--warm);stroke-width:2.2" marker-end="url(#m01-d9-warm)"/>
+<path d="M500.0 290.0 L708.0 72.0" class="ln" style="stroke:var(--good);stroke-width:2.2" marker-end="url(#m01-d9-good)"/>
+<text x="570.0" y="288.0" class="t t-b t-mono k-red">a</text>
+<text x="694.0" y="164.0" class="t t-b t-mono k-warm">b</text>
+<text x="570.0" y="160.0" class="t t-b t-mono k-enl">a + b</text>
+<text x="470.0" y="326.0" class="t t-s t-mono">largo(a + b) ≤ largo(a) + largo(b)</text>
+</svg></div><figcaption><b>Por qué se llama triangular.</b> A la izquierda, en la recta: dos flechas <span class="math">a</span> y <span class="math">b</span> del mismo sentido que se ponen una tras otra, con <span class="math">|a+b|=|a|+|b|</span>; y dos de sentido opuesto, donde la segunda retrocede y <span class="math">|a+b|&lt;|a|+|b|</span>. A la derecha, en el plano: un triángulo con lados <span class="math">\vec a</span>, <span class="math">\vec b</span> y <span class="math">\vec a+\vec b</span>, donde un lado nunca es más largo que la suma de los otros dos.</figcaption></figure><div class="prose"><p>Dos consecuencias se usan tanto como el teorema.</p></div><div class="enunciado enunciado-corolario" id="c01-triangular-cor"><p class="enunciado-t"><b>Corolario 1.10</b> <span class="nombre">(formas de la desigualdad triangular)</span></p><p>Para todos los reales <span class="math">a</span>, <span class="math">b</span> y <span class="math">c</span>: (i) <span class="math">|a-c|\le|a-b|+|b-c|</span>, y (ii) <span class="math">\big||a|-|b|\big|\le|a-b|</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c01-triangular-cor">Corolario 1.10</a></summary><p>(i) Se aplica <a class="ref" href="#eq:c01-triangular">(1.5)</a> a <span class="math">a-c=(a-b)+(b-c)</span>. (ii) Por <a class="ref" href="#eq:c01-triangular">(1.5)</a>, <span class="math">|a|=|(a-b)+b|\le|a-b|+|b|</span>, así que <span class="math">|a|-|b|\le|a-b|</span>. Cambiando los papeles, <span class="math">|b|-|a|\le|b-a|=|a-b|</span>. Las dos juntas dicen que <span class="math">|a|-|b|</span> está entre <span class="math">-|a-b|</span> y <span class="math">|a-b|</span>, que es (ii). <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La forma (i) es la del triángulo: la distancia de <span class="math">a</span> a <span class="math">c</span> no supera el rodeo por <span class="math">b</span>. La forma (ii) dice que los números cercanos tienen valores absolutos cercanos.</p></div><div class="lab" id="01-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Arrastra los puntos a y b en la recta y compara |a + b| con |a| + |b|: mira cuándo la desigualdad triangular se vuelve igualdad</h3></div><p class="hint">Arrastra <span class="math">a</span> y <span class="math">b</span> sobre la recta o usa los deslizadores. Debajo, las dos flechas se ponen una tras otra y se comparan dos barras: <span class="math">|a+b|</span> y <span class="math">|a|+|b|</span>. La lectura dice cuánto se pierde en el rodeo y avisa cuándo hay igualdad. Con la casilla, compara también <span class="math">\big||a|-|b|\big|</span> con <span class="math">|a-b|</span>.</p><div class="ctls">
+  <label class="ctl">a <output id="c1e-a-o"></output><input id="c1e-a" type="range" min="-50" max="50" step="1" value="25"></label>
+  <label class="ctl">b <output id="c1e-b-o"></output><input id="c1e-b" type="range" min="-50" max="50" step="1" value="-15"></label>
+</div>
+<div class="opciones"><label><span><input type="checkbox" id="c1e-rev"> Ver también ||a| − |b|| ≤ |a − b|</span></label></div>
+<canvas id="c1e-cv" role="img" aria-label="Arriba, una recta de menos 10 a 10 con los puntos a y b que se pueden arrastrar. En el medio, la flecha a desde el cero y, a continuación, la flecha b, que llega a a más b. Abajo, barras horizontales que comparan el valor absoluto de a más b con la suma de los valores absolutos; con la casilla, también el valor absoluto de la diferencia de los valores absolutos con el valor absoluto de a menos b." style="touch-action:none;cursor:grab"></canvas>
+<p class="hint">Arrastra los puntos a (azul) y b (naranja) sobre la recta de arriba, o usa los deslizadores.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>a</span><span><i style="background:var(--warm)"></i>b</span><span><i style="background:var(--good)"></i>a + b</span><span><i style="background:var(--muted)"></i>|a| + |b|</span></div>
+<div class="readout texto" id="c1e-out" aria-live="polite"></div></div><div class="prose"><p>En el cálculo la desigualdad triangular trabaja de dos maneras. La primera es <b>repartir un error</b>: si <span class="math">|x-a|&lt;\tfrac\varepsilon2</span> y <span class="math">|y-b|&lt;\tfrac\varepsilon2</span>, entonces</p><div class="math-display" id="eq:c01-repartir">|(x+y)-(a+b)|\le|x-a|+|y-b|&lt;\tfrac\varepsilon2+\tfrac\varepsilon2=\varepsilon .\tag{1.6}</div><p>Es el error de una suma: si cada sumando se aproxima con error menor que la mitad de la tolerancia, la suma queda dentro de la tolerancia. La regla del límite de una suma, en el <a href="02-limites.html">capítulo 2</a>, es exactamente esta cuenta.</p><p>La segunda es <b>acotar un factor</b>. Si <span class="math">|x-2|&lt;1</span>, entonces <span class="math">|x+2|=|(x-2)+4|\le|x-2|+4&lt;5</span>, y por eso</p><div class="math-display" id="eq:c01-acotar-factor">|x^2-4|=|x-2|\,|x+2|&lt;5\,|x-2|.\tag{1.7}</div><p>La diferencia <span class="math">|x^2-4|</span>, que es complicada, queda controlada por <span class="math">|x-2|</span>, que es simple. Con esta cuenta se demuestra en el <a href="02-limites.html">capítulo 2</a> que <span class="math">x^2</span> se acerca a <span class="math">4</span> cuando <span class="math">x</span> se acerca a <span class="math">2</span>.</p></div><figure class="fig fig-mapa" id="01-diagrama-10"><div class="lienzo"><svg viewBox="0 0 760 380" style="min-width:640px" role="img" aria-label="Mapa. En el centro, una caja con valor absoluto de x menos a menor que delta y la desigualdad triangular. Seis flechas salen hacia los capítulos que las usan: capítulo 2, límites, con la definición épsilon delta y la suma de límites; capítulo 3, continuidad, con la bisección y su cota de error; capítulo 4, derivada, con el error de la recta tangente; capítulo 7, Taylor, con la cota del resto; capítulo 8, integral definida, con las sumas superiores e inferiores que encierran el área; y capítulo 12, integrales impropias, con la comparación con una cota.">
+<defs><marker id="m01-d10-acc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<rect x="250.0" y="148.0" width="260.0" height="84.0" rx="8" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="380.0" y="178.0" class="t t-b t-mono" text-anchor="middle">|x − a| &lt; δ</text>
+<text x="380.0" y="200.0" class="t t-b t-mono" text-anchor="middle">|a + b| ≤ |a| + |b|</text>
+<text x="380.0" y="220.0" class="t t-s t-m" text-anchor="middle">este capítulo</text>
+<rect x="20.0" y="30.0" width="220.0" height="58.0" rx="8" class="caja"/>
+<text x="130.0" y="54.0" class="t t-b" text-anchor="middle">Cap. 2 · Límites</text>
+<text x="130.0" y="74.0" class="t t-s t-m" text-anchor="middle">ε-δ y la suma de límites</text>
+<path d="M267.5 148.0 L130.0 91.0" class="ln" style="stroke:var(--accent);stroke-width:1.6" marker-end="url(#m01-d10-acc)"/>
+<rect x="270.0" y="20.0" width="220.0" height="58.0" rx="8" class="caja"/>
+<text x="380.0" y="44.0" class="t t-b" text-anchor="middle">Cap. 3 · Continuidad</text>
+<text x="380.0" y="64.0" class="t t-s t-m" text-anchor="middle">la bisección y su cota</text>
+<path d="M380.0 148.0 L380.0 81.0" class="ln" style="stroke:var(--accent);stroke-width:1.6" marker-end="url(#m01-d10-acc)"/>
+<rect x="520.0" y="30.0" width="220.0" height="58.0" rx="8" class="caja"/>
+<text x="630.0" y="54.0" class="t t-b" text-anchor="middle">Cap. 4 · Derivada</text>
+<text x="630.0" y="74.0" class="t t-s t-m" text-anchor="middle">error de la recta tangente</text>
+<path d="M492.5 148.0 L630.0 91.0" class="ln" style="stroke:var(--accent);stroke-width:1.6" marker-end="url(#m01-d10-acc)"/>
+<rect x="20.0" y="290.0" width="220.0" height="58.0" rx="8" class="caja"/>
+<text x="130.0" y="314.0" class="t t-b" text-anchor="middle">Cap. 7 · Taylor</text>
+<text x="130.0" y="334.0" class="t t-s t-m" text-anchor="middle">la cota del resto</text>
+<path d="M267.5 232.0 L130.0 287.0" class="ln" style="stroke:var(--accent);stroke-width:1.6" marker-end="url(#m01-d10-acc)"/>
+<rect x="270.0" y="300.0" width="220.0" height="58.0" rx="8" class="caja"/>
+<text x="380.0" y="324.0" class="t t-b" text-anchor="middle">Cap. 8 · Integral</text>
+<text x="380.0" y="344.0" class="t t-s t-m" text-anchor="middle">sumas que encierran el área</text>
+<path d="M380.0 232.0 L380.0 297.0" class="ln" style="stroke:var(--accent);stroke-width:1.6" marker-end="url(#m01-d10-acc)"/>
+<rect x="520.0" y="290.0" width="220.0" height="58.0" rx="8" class="caja"/>
+<text x="630.0" y="314.0" class="t t-b" text-anchor="middle">Cap. 12 · Impropias</text>
+<text x="630.0" y="334.0" class="t t-s t-m" text-anchor="middle">comparar con una cota</text>
+<path d="M492.5 232.0 L630.0 287.0" class="ln" style="stroke:var(--accent);stroke-width:1.6" marker-end="url(#m01-d10-acc)"/>
+</svg></div><figcaption><b>Las desigualdades de este capítulo en el resto del curso.</b> En el centro, <span class="math">|x-a|&lt;\delta</span> y la desigualdad triangular. Flechas hacia los capítulos que las usan: límites (la definición <span class="math">\varepsilon</span>-<span class="math">\delta</span> y la suma de límites), continuidad (la bisección y su cota de error), derivada (el error de la recta tangente), Taylor (la cota del resto), integral (sumas superiores e inferiores que encierran el área) e impropias (la comparación con una cota).</figcaption></figure><div class="ml"><b>En la práctica</b><p><b>Tolerancias en el código.</b> Las desigualdades de este capítulo están en todo programa que calcula. <code>math.isclose(a, b, rel_tol=1e-9)</code> de Python y <code>numpy.allclose</code> comparan dos números con un error relativo y uno absoluto, porque <code>==</code> falla con coma flotante. Las pruebas automáticas hacen lo mismo con <code>pytest.approx</code>. Los métodos numéricos de SciPy, como <code>scipy.optimize.brentq</code>, que encierra una raíz como en este capítulo, se detienen cuando el intervalo es más chico que una tolerancia <code>xtol</code>. El GPS del carro de Sofía da su posición con un margen de error de algunos metros, y los planos de fabricación escriben las medidas como «nominal ± tolerancia».</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c01-ejr-1"><p class="enunciado-t"><b>Ejercicio 1.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Resuelve <span class="math">|x+2|&lt;5</span> y escribe la solución como intervalo. ¿Qué distancia describe?</p></div><details class="pista"><summary>Pista</summary><p><span class="math">|x+2|=|x-(-2)|</span> es la distancia de <span class="math">x</span> a <span class="math">-2</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Por <a class="ref" href="#eq:c01-banda">(1.2)</a> con <span class="math">a=-2</span> y <span class="math">r=5</span>: <span class="math">-7&lt;x&lt;3</span>, el intervalo <span class="math">(-7,3)</span>. Son los puntos a menos de 5 del <span class="math">-2</span>.</p></details><div class="ejercicio" id="c01-ejr-2"><p class="enunciado-t"><b>Ejercicio 1.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Calcula el error absoluto, el relativo y las cifras significativas de la aproximación <span class="math">\sqrt2\approx1{,}41</span>. Usa <span class="math">\sqrt2=1{,}41421356\ldots</span></p></div><details class="pista"><summary>Pista</summary><p>Compara el relativo con <span class="math">5\cdot10^{-2}</span>, <span class="math">5\cdot10^{-3}</span> y <span class="math">5\cdot10^{-4}</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Error absoluto: <span class="math">0{,}00421</span>. Relativo: <span class="math">\tfrac{0{,}00421}{1{,}414}\approx0{,}00298</span>. Como <span class="math">0{,}00298\le0{,}005</span> pero <span class="math">&gt;0{,}0005</span>, son 3 cifras significativas.</p></details><div class="ejercicio" id="c01-ejr-3"><p class="enunciado-t"><b>Ejercicio 1.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Resuelve (a) <span class="math">x^2-5x+6\le0</span> y (b) <span class="math">\dfrac{x+1}{x-3}&gt;0</span>.</p></div><details class="pista"><summary>Pista</summary><p>Factoriza (a) y haz una tabla de signos en los dos casos.</p></details><details class="solucion"><summary>Solución</summary><p>(a) <span class="math">x^2-5x+6=(x-2)(x-3)</span>, negativo entre las raíces y cero en ellas: <span class="math">[2,3]</span>. (b) Los puntos críticos son <span class="math">-1</span> y <span class="math">3</span>; el cociente es positivo en <span class="math">(-\infty,-1)</span> y en <span class="math">(3,\infty)</span> y negativo entre ellos. La solución es <span class="math">(-\infty,-1)\cup(3,\infty)</span>.</p></details><div class="ejercicio" id="c01-ejr-4"><p class="enunciado-t"><b>Ejercicio 1.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>¿Durante qué parte del viaje iba Sofía a 90 km/h o más? ¿Cuánto tiempo fue?</p></div><details class="pista"><summary>Pista</summary><p>Plantea <span class="math">120t-30t^2\ge90</span> y divide por <span class="math">-30</span> con cuidado.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">120t-30t^2\ge90\iff t^2-4t+3\le0\iff(t-1)(t-3)\le0\iff t\in[1,3]</span>. Fueron dos horas, de la primera a la tercera.</p></details><div class="ejercicio" id="c01-ejr-5"><p class="enunciado-t"><b>Ejercicio 1.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Resuelve <span class="math">|x-1|+|x+1|&lt;4</span>. Interpreta el resultado con distancias.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">|x-1|+|x+1|</span> es la suma de las distancias de <span class="math">x</span> a <span class="math">1</span> y a <span class="math">-1</span>. Separa los casos <span class="math">x\le-1</span>, <span class="math">-1&lt;x&lt;1</span> y <span class="math">x\ge1</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Si <span class="math">x\ge1</span>: <span class="math">2x&lt;4</span>, es decir <span class="math">x&lt;2</span>. Si <span class="math">-1&lt;x&lt;1</span>: la suma vale <span class="math">2&lt;4</span> siempre. Si <span class="math">x\le-1</span>: <span class="math">-2x&lt;4</span>, es decir <span class="math">x&gt;-2</span>. La solución es <span class="math">(-2,2)</span>: los puntos cuya distancia total a <span class="math">-1</span> y <span class="math">1</span> es menor que 4.</p></details><div class="ejercicio" id="c01-ejr-6"><p class="enunciado-t"><b>Ejercicio 1.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>La ecuación <span class="math">x^3+x-1=0</span> tiene una raíz en <span class="math">[0,1]</span>. Encuéntrala en un intervalo de ancho <span class="math">0{,}01</span> y da una aproximación con su cota de error.</p></div><details class="pista"><summary>Pista</summary><p>Evalúa en <span class="math">0{,}6</span>, <span class="math">0{,}7</span> y luego en <span class="math">0{,}68</span> y <span class="math">0{,}69</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">f(0{,}6)=-0{,}184</span> y <span class="math">f(0{,}7)=0{,}043</span>: la raíz está en <span class="math">(0{,}6;\ 0{,}7)</span>. <span class="math">f(0{,}68)\approx-0{,}0056</span> y <span class="math">f(0{,}69)\approx0{,}0185</span>: está en <span class="math">(0{,}68;\ 0{,}69)</span>. La aproximación <span class="math">0{,}685</span> tiene un error de a lo sumo <span class="math">0{,}005</span> por <a class="ref" href="#eq:c01-cota-medio">(1.4)</a>. (La raíz es <span class="math">0{,}6823\ldots</span>)</p></details><div class="ejercicio" id="c01-ejr-7"><p class="enunciado-t"><b>Ejercicio 1.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que si <span class="math">|x-3|&lt;1</span>, entonces <span class="math">|x^2-9|&lt;7\,|x-3|</span>. Deduce que si <span class="math">|x-3|&lt;\min\!\big(1,\tfrac{\varepsilon}{7}\big)</span>, entonces <span class="math">|x^2-9|&lt;\varepsilon</span>.</p></div><details class="pista"><summary>Pista</summary><p>Imita <a class="ref" href="#eq:c01-acotar-factor">(1.7)</a>: escribe <span class="math">x+3=(x-3)+6</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">|x+3|=|(x-3)+6|\le|x-3|+6&lt;7</span>, así que <span class="math">|x^2-9|=|x-3|\,|x+3|&lt;7\,|x-3|</span>. Si además <span class="math">|x-3|&lt;\tfrac\varepsilon7</span>, entonces <span class="math">|x^2-9|&lt;7\cdot\tfrac\varepsilon7=\varepsilon</span>. Este es el modelo de las demostraciones de límites del <a href="02-limites.html">capítulo 2</a>.</p></details><div class="ejercicio" id="c01-ejr-8"><p class="enunciado-t"><b>Ejercicio 1.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que <span class="math">|a_1+a_2+\dots+a_n|\le|a_1|+|a_2|+\dots+|a_n|</span> para todo <span class="math">n\ge1</span>.</p></div><details class="pista"><summary>Pista</summary><p>Inducción: escribe <span class="math">a_1+\dots+a_{n+1}=(a_1+\dots+a_n)+a_{n+1}</span> y usa <a class="ref" href="#eq:c01-triangular">(1.5)</a>.</p></details><details class="solucion"><summary>Solución</summary><p>Para <span class="math">n=1</span> es una igualdad. Si vale para <span class="math">n</span>, entonces <span class="math">|a_1+\dots+a_{n+1}|\le|a_1+\dots+a_n|+|a_{n+1}|\le|a_1|+\dots+|a_n|+|a_{n+1}|</span>, por la desigualdad triangular y luego la hipótesis. Así el error de una suma de <span class="math">n</span> aproximaciones no supera la suma de los errores.</p></details><div class="ejercicio" id="c01-ejr-9"><p class="enunciado-t"><b>Ejercicio 1.9</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Con la bisección, empezando en un intervalo de ancho 1, ¿cuántas mitades hacen falta para que el punto medio tenga un error garantizado menor que <span class="math">10^{-6}</span>?</p></div><details class="pista"><summary>Pista</summary><p>Después de <span class="math">n</span> mitades el ancho es <span class="math">2^{-n}</span> y la cota del punto medio es la mitad del ancho.</p></details><details class="solucion"><summary>Solución</summary><p>Se pide <span class="math">2^{-n}/2=2^{-(n+1)}&lt;10^{-6}</span>, es decir <span class="math">2^{n+1}&gt;10^6</span>. Como <span class="math">2^{19}=524\,288&lt;10^6&lt;1\,048\,576=2^{20}</span>, hace falta <span class="math">n+1\ge20</span>: 19 mitades.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi tabla de signos</h3></div><div class="code-copia"><pre><code>Te voy a dar una inecuación racional y mi tabla de signos, tramo por tramo. Revisa cada signo, dime si olvidé algún punto crítico (un cero del denominador cuenta) y si decidí bien qué extremos entran en la solución. No me des la respuesta completa: señala solo el primer error y espera mi corrección.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Practica con la desigualdad triangular</h3></div><div class="code-copia"><pre><code>Dame cinco desigualdades del tipo «si $|x-a|&lt;1$ entonces $|p(x)-p(a)|&lt;C\,|x-a|$», con $p$ un polinomio de grado 2 o 3, para que yo encuentre una constante $C$ válida usando la desigualdad triangular. Cuando responda, comprueba mi $C$ y dime si se podía obtener una más chica.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Acotar un error es decir cuán cerca estás sin saber exactamente dónde estás. Una inecuación se resuelve buscando dónde cambia el signo, y <span class="math">|x-a|&lt;r</span> es el intervalo de los puntos a menos de <span class="math">r</span> de <span class="math">a</span>. Una raíz que no se puede despejar se encierra en intervalos cada vez más chicos, y la mitad del ancho es una cota garantizada del error. El error relativo compara el error con el tamaño de lo que se mide, y la desigualdad triangular permite repartir una tolerancia entre varias partes: con ella empiezan los límites.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué se invierte la desigualdad al multiplicar por <span class="math">-1</span>?</summary><p>Porque multiplicar por <span class="math">-1</span> refleja la recta en el cero: lo que estaba a la izquierda pasa a la derecha.</p></details><details><summary>¿Qué conjunto es <span class="math">|x-a|&lt;r</span>, con <span class="math">r&gt;0</span>?</summary><p>El intervalo abierto <span class="math">(a-r,a+r)</span>: los puntos a menos de <span class="math">r</span> de <span class="math">a</span>.</p></details><details><summary>¿Por qué se excluye <span class="math">-2</span> en la solución de <span class="math">\frac{x-1}{x+2}\le0</span>?</summary><p>Porque ahí el denominador se anula y el cociente no existe.</p></details><details><summary>Si la raíz está en <span class="math">(2{,}094;\ 2{,}095)</span>, ¿qué error tiene <span class="math">2{,}0945</span>?</summary><p>A lo sumo <span class="math">0{,}0005</span>, la mitad del ancho.</p></details><details><summary>¿Cuándo conviene el error relativo y cuándo el absoluto?</summary><p>El relativo, para comparar errores de cantidades de tamaños distintos; el absoluto, cerca de cero, donde el relativo no existe o explota.</p></details><details><summary>¿Cuándo vale la igualdad <span class="math">|a+b|=|a|+|b|</span>?</summary><p>Cuando <span class="math">a</span> y <span class="math">b</span> no tienen signos opuestos (<span class="math">ab\ge0</span>).</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Cómo guarda la norma IEEE 754 un número de doble precisión en 64 bits, y qué son el signo, el exponente y la mantisa?<small>Pista: busca «IEEE 754 double precision format».</small></li><li>¿Qué es el épsilon de la máquina y por qué en Python vale <code>2.220446049250313e-16</code>?<small>Pista: busca «machine epsilon» y <code>sys.float_info</code>.</small></li><li>¿Qué es la desigualdad de las medias aritmética y geométrica, y cómo se demuestra con un cuadrado?<small>Pista: busca «AM-GM inequality proof».</small></li><li>¿Por qué el método de Newton converge tan rápido y qué quiere decir «convergencia cuadrática»?<small>Pista: busca «Newton's method quadratic convergence».</small></li><li>¿Qué es una norma en un espacio de vectores y por qué se le exige la desigualdad triangular?<small>Pista: busca «norm vector space triangle inequality».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://docs.sympy.org/latest/modules/solvers/inequalities.html" target="_blank" rel="noopener">SymPy: resolver inecuaciones <small>la documentación de <code>solve_univariate_inequality</code>, en inglés</small></a><a class="vid" href="https://docs.python.org/3/tutorial/floatingpoint.html" target="_blank" rel="noopener">Python: aritmética de coma flotante <small>por qué <code>0.1 + 0.2</code> no da <code>0.3</code>, en inglés</small></a><a class="vid" href="https://www.geogebra.org/calculator" target="_blank" rel="noopener">GeoGebra, calculadora gráfica <small>para dibujar inecuaciones y mirar sus soluciones, gratuita</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Triangle_inequality" target="_blank" rel="noopener">Triangle inequality <small>la desigualdad triangular en la recta, el plano y los espacios métricos, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Approximation_error" target="_blank" rel="noopener">Approximation error <small>error absoluto y relativo con ejemplos, en inglés</small></a><a class="vid" href="https://openstax.org/details/books/calculus-volume-1" target="_blank" rel="noopener">OpenStax, Calculus Volume 1 <small>libro libre de cálculo con un repaso de desigualdades y valor absoluto, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,dot}=window.Lab;
+  const coma=n=>String(Math.round(n*100)/100).replace('.',',').replace('-','−');
+  // centro a, radio r, tipo, cerrado y factor k (|k(x − a)| compara con k·r); texto de la distancia
+  const Q=[
+    {a:3,r:2,t:'dentro',c:false,k:1,d:'|x − 3|',R:'2'},
+    {a:-1,r:3,t:'dentro',c:true,k:1,d:'|x + 1|',R:'3'},
+    {a:2,r:1,t:'fuera',c:false,k:1,d:'|x − 2|',R:'1'},
+    {a:0.5,r:1.5,t:'fuera',c:true,k:2,d:'|2x − 1| = 2·|x − ½|',R:'3'},
+    {a:0,r:4,t:'dentro',c:false,k:1,d:'|x|',R:'4'}
+  ];
+  let visto=false;
+  const q=()=>Q[+$('#c1c-q').value];
+  const P=()=>Math.min(+$('#c1c-p').value,+$('#c1c-q2').value)/2, S=()=>Math.max(+$('#c1c-p').value,+$('#c1c-q2').value)/2;
+  const X0=-6,X1=8;
+  function cumple(x,Q_){const d=Math.abs(x-Q_.a);return Q_.t==='dentro'?(Q_.c?d<=Q_.r+1e-12:d<Q_.r-1e-12):(Q_.c?d>=Q_.r-1e-12:d>Q_.r+1e-12);}
+  const dibujar=canvasWidget($('#c1c-cv'),w=>w<520?0.75:0.42,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const L=18,Rr=w-18,X=v=>L+(v-X0)/(X1-X0)*(Rr-L);
+    const filas=[h*0.2,h*0.52,h*0.8];
+    ctx.font='11px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='top';
+    filas.forEach((y,i)=>{
+      ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(Rr,y);ctx.stroke();
+      for(let k=X0;k<=X1;k++){ctx.beginPath();ctx.moveTo(X(k),y-3);ctx.lineTo(X(k),y+3);ctx.stroke();
+        if(i!==1&&(w>520||k%2===0)){ctx.fillStyle=tok('--muted');ctx.fillText(String(k).replace('-','−'),X(k),y+6);}}
+    });
+    ctx.textAlign='left';ctx.textBaseline='bottom';ctx.font='600 12px '+tok('--f-display');
+    ctx.fillStyle=tok('--accent');ctx.fillText('tu predicción',L,filas[0]-12);
+    ctx.fillStyle=tok('--muted');ctx.fillText('distancia al centro',L,filas[1]-14);
+    ctx.fillStyle=tok('--good');ctx.fillText(visto?'solución verdadera':'solución: pulsa «Comprobar»',L,filas[2]-12);
+    const banda=(y,p,s,tipo,cerr,col)=>{
+      ctx.strokeStyle=col;ctx.lineWidth=7;ctx.beginPath();
+      if(tipo==='dentro'){ctx.moveTo(X(p),y);ctx.lineTo(X(s),y);}else{ctx.moveTo(L,y);ctx.lineTo(X(p),y);ctx.moveTo(X(s),y);ctx.lineTo(Rr,y);}
+      ctx.stroke();
+      [p,s].forEach(v=>{ctx.beginPath();ctx.arc(X(v),y,6,0,7);ctx.fillStyle=cerr?col:tok('--card');ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle=col;ctx.stroke();});
+    };
+    banda(filas[0],P(),S(),$('#c1c-tipo').value,$('#c1c-cerr').value==='si',tok('--accent'));
+    const Q_=q();
+    if(visto)banda(filas[2],Q_.a-Q_.r,Q_.a+Q_.r,Q_.t,Q_.c,tok('--good'));
+    // distancia del punto de prueba al centro
+    const x=+$('#c1c-x').value/10,y=filas[1],col=cumple(x,Q_)?tok('--good'):tok('--warm');
+    ctx.strokeStyle=col;ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(X(Q_.a),y);ctx.lineTo(X(x),y);ctx.stroke();
+    ctx.setLineDash([3,4]);ctx.strokeStyle=tok('--muted');ctx.lineWidth=1;
+    [Q_.a-Q_.r,Q_.a+Q_.r].forEach(v=>{ctx.beginPath();ctx.moveTo(X(v),y-14);ctx.lineTo(X(v),y+14);ctx.stroke();});ctx.setLineDash([]);
+    dot(ctx,X(Q_.a),y,tok('--ink'),4);dot(ctx,X(x),y,col,6);
+  });
+  function leer(){
+    $('#c1c-p-o').textContent=coma(+$('#c1c-p').value/2);$('#c1c-q2-o').textContent=coma(+$('#c1c-q2').value/2);
+    const x=+$('#c1c-x').value/10;$('#c1c-x-o').textContent=coma(x);
+    const Q_=q(),d=Math.abs(x-Q_.a)*Q_.k;
+    let s='<span>Punto de prueba x = '+coma(x)+': '+Q_.d.split(' = ')[0]+' = '+coma(d)+(cumple(x,Q_)?' cumple':' no cumple')+' la condición frente a '+Q_.R+'.</span>';
+    if(Q_.k===2)s+='<span>Aquí la distancia que cuenta es la de x al centro ½, multiplicada por 2.</span>';
+    if(visto){
+      const ok={p:Math.abs(P()-(Q_.a-Q_.r))<1e-9,s:Math.abs(S()-(Q_.a+Q_.r))<1e-9,t:$('#c1c-tipo').value===Q_.t,c:($('#c1c-cerr').value==='si')===Q_.c};
+      const sol=Q_.t==='dentro'?(Q_.c?'[':'(')+coma(Q_.a-Q_.r)+', '+coma(Q_.a+Q_.r)+(Q_.c?']':')'):'(−∞, '+coma(Q_.a-Q_.r)+(Q_.c?']':')')+' ∪ '+(Q_.c?'[':'(')+coma(Q_.a+Q_.r)+', ∞)';
+      if(ok.p&&ok.s&&ok.t&&ok.c)s+='<span class="ok">¡Exacto! La solución es '+sol+': los x cuya distancia al centro '+coma(Q_.a)+' es '+(Q_.t==='dentro'?'menor':'mayor')+' que '+coma(Q_.r)+(Q_.c?' o igual':'')+'.</span>';
+      else{
+        s+='<span class="warn">Todavía no. La solución es '+sol+'.</span>';
+        const fallas=[];if(!ok.p||!ok.s)fallas.push('los extremos son centro ± radio: '+coma(Q_.a)+' ± '+coma(Q_.r));
+        if(!ok.t)fallas.push(Q_.t==='dentro'?'«menor que» pide los puntos cercanos: entre los extremos':'«mayor que» pide los puntos lejanos: fuera de los extremos');
+        if(!ok.c)fallas.push(Q_.c?'con ≤ o ≥ los extremos entran':'con < o > los extremos no entran');
+        s+='<span>'+fallas.join('; ')+'.</span>';
+      }
+    }else s+='<span class="big">Marca tu predicción y pulsa «Comprobar».</span>';
+    $('#c1c-out').innerHTML=s;dibujar();
+  }
+  ['#c1c-p','#c1c-q2','#c1c-x'].forEach(id=>$(id).addEventListener('input',leer));
+  ['#c1c-tipo','#c1c-cerr'].forEach(id=>$(id).addEventListener('change',leer));
+  $('#c1c-q').addEventListener('change',()=>{visto=false;leer();});
+  $('#c1c-ok').addEventListener('click',()=>{visto=true;leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,seg,hexRgb}=window.Lab;
+  const coma=n=>{let s=(Math.round(n*1000)/1000).toString();if(s==='-0')s='0';return s.replace('.',',').replace('-','−');};
+  // cada función: f, ventana, rango de c, valor inicial de c y de r (en unidades de la función)
+  const D={
+    sofia:{f:t=>120*t-30*t*t,x0:0,x1:4,y0:-10,y1:140,cmin:0,cmax:130,cst:1,c:100,rmax:40,r:10,v:'t',dom:'0 ≤ t ≤ 4'},
+    cuad:{f:x=>x*x-x-2,x0:-3,x1:4,y0:-4,y1:8,cmin:-3,cmax:7,cst:0.1,c:0,rmax:4,r:1,v:'x'},
+    cub:{f:x=>x*x*x-3*x,x0:-3,x1:3,y0:-5,y1:5,cmin:-4,cmax:4,cst:0.1,c:0,rmax:3,r:1,v:'x'},
+    abs:{f:x=>Math.abs(2*x-1),x0:-3,x1:4,y0:-1,y1:7,cmin:0,cmax:6,cst:0.1,c:3,rmax:3,r:1,v:'x'},
+    rac:{f:x=>(x-1)/(x+2),x0:-6,x1:4,y0:-6,y1:6,cmin:-5,cmax:5,cst:0.1,c:0,rmax:3,r:0.5,v:'x',polo:-2}
+  };
+  const d=()=>D[$('#c1a-f').value];
+  // los deslizadores van en enteros; se convierten con el paso de cada función
+  const C=()=>+$('#c1a-c').value*d().cst, R=()=>+$('#c1a-r').value*d().cst;
+  function cumple(x){
+    const g=d(),y=g.f(x);if(!isFinite(y)||(g.polo!==undefined&&Math.abs(x-g.polo)<1e-9))return false;
+    const m=$('#c1a-m').value,c=C();
+    return m==='mayor'?y>c:m==='menor'?y<c:Math.abs(y-c)<R();
+  }
+  // tramos donde se cumple, con los extremos afinados por bisección sobre el predicado
+  function tramos(){
+    const g=d(),N=1400,h=(g.x1-g.x0)/N,res=[];let ini=null;
+    const borde=(p,q)=>{let a=p,b=q;const va=cumple(a);for(let k=0;k<50;k++){const m=(a+b)/2;if(cumple(m)===va)a=m;else b=m;}return (a+b)/2;};
+    let prev=cumple(g.x0);if(prev)ini={x:g.x0,borde:true};
+    for(let i=1;i<=N;i++){
+      const x=g.x0+i*h,ok=cumple(x);
+      if(ok&&!prev)ini={x:borde(x-h,x),borde:false};
+      if(!ok&&prev){res.push([ini,{x:borde(x-h,x),borde:false}]);ini=null;}
+      prev=ok;
+    }
+    if(prev&&ini)res.push([ini,{x:g.x1,borde:true}]);
+    return res;
+  }
+  const dibujar=canvasWidget($('#c1a-cv'),Lab.wide,(ctx,w,h)=>{
+    const g=d(),F=frame(ctx,w,h,{x0:g.x0,x1:g.x1,y0:g.y0,y1:g.y1});
+    const c=C(),m=$('#c1a-m').value,[r_,g_,b_]=hexRgb(tok('--warm'));
+    F.clip();
+    if(m==='banda'){ctx.fillStyle='rgba('+r_+','+g_+','+b_+',.14)';ctx.fillRect(F.p.l,F.Y(c+R()),F.pw,F.Y(c-R())-F.Y(c+R()));}
+    ctx.strokeStyle=tok('--warm');ctx.lineWidth=1.6;ctx.setLineDash([6,5]);
+    const lineas=m==='banda'?[c-R(),c+R()]:[c];
+    lineas.forEach(y=>{ctx.beginPath();ctx.moveTo(F.p.l,F.Y(y));ctx.lineTo(F.p.l+F.pw,F.Y(y));ctx.stroke();});
+    ctx.setLineDash([]);ctx.restore();
+    curve(ctx,F,x=>{if(g.polo!==undefined&&Math.abs(x-g.polo)<1e-9)return NaN;return g.f(x);},tok('--accent'),2.2);
+    const T=tramos(),yeje=g.y0<=0&&g.y1>=0?F.Y(0):F.p.t+F.ph;
+    T.forEach(([a,b])=>{
+      seg(ctx,F,g.f,a.x+1e-6,b.x-1e-6,tok('--good'),4.5);
+      ctx.strokeStyle=tok('--good');ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(F.X(a.x),yeje);ctx.lineTo(F.X(b.x),yeje);ctx.stroke();
+      [a,b].forEach(e=>{if(e.borde)return;ctx.beginPath();ctx.arc(F.X(e.x),yeje,5.5,0,7);ctx.fillStyle=tok('--card');ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle=tok('--good');ctx.stroke();});
+    });
+  });
+  function leer(){
+    const g=d(),m=$('#c1a-m').value,c=C(),r=R(),v=g.v;
+    $('#c1a-c-o').textContent=coma(c);$('#c1a-r-o').textContent=coma(r);
+    const T=tramos();
+    const ins=m==='mayor'?'f('+v+') > '+coma(c):m==='menor'?'f('+v+') < '+coma(c):'|f('+v+') − '+coma(c)+'| < '+coma(r)+',  es decir  '+coma(c-r)+' < f('+v+') < '+coma(c+r);
+    let s='<span>Inecuación: '+ins+'</span>';
+    if(!T.length)s+='<span class="warn">Ningún '+v+' de la ventana la cumple: la curva nunca entra en la zona pedida.</span>';
+    else{
+      const txt=T.map(([a,b])=>(a.borde?'[':'(')+coma(a.x)+'; '+coma(b.x)+(b.borde?']':')')).join(' ∪ ');
+      s+='<span class="big">Solución en la ventana: '+txt+'</span>';
+      const borde=T.some(([a,b])=>a.borde||b.borde);
+      if(borde)s+='<span>Un corchete marca el borde de la ventana'+(g.dom?' (el viaje dura '+g.dom+')':'')+': la solución puede seguir más allá.</span>';
+      if(g.polo!==undefined&&T.some(([a,b])=>Math.abs(a.x-g.polo)<1e-3||Math.abs(b.x-g.polo)<1e-3))s+='<span>En x = −2 el cociente no existe: ese extremo nunca entra, aunque la curva se dispare hacia la zona pedida.</span>';
+      if($('#c1a-f').value==='sofia'&&m==='mayor'){const tot=T.reduce((a,[p,q])=>a+q.x-p.x,0);s+='<span>Tiempo total en la zona: '+coma(tot)+' h ≈ '+Math.round(tot*60)+' min.</span>';}
+    }
+    if(m==='banda')s+='<span>La banda es la pregunta del límite: ¿qué '+v+' mandan la curva a menos de r de la altura c?</span>';
+    $('#c1a-out').innerHTML=s;dibujar();
+  }
+  function cambiaFuncion(){
+    const g=d(),sc=$('#c1a-c'),sr=$('#c1a-r');
+    sc.min=Math.round(g.cmin/g.cst);sc.max=Math.round(g.cmax/g.cst);sc.value=Math.round(g.c/g.cst);
+    sr.min=1;sr.max=Math.round(g.rmax/g.cst);sr.value=Math.round(g.r/g.cst);
+    leer();
+  }
+  $('#c1a-f').addEventListener('change',cambiaFuncion);
+  $('#c1a-m').addEventListener('change',leer);
+  $('#c1a-c').addEventListener('input',leer);
+  $('#c1a-r').addEventListener('input',leer);
+  cambiaFuncion();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,dot,hexRgb}=window.Lab;
+  const f=x=>x*x*x-2*x-5, R=2.0945514815423265;
+  let a=2,b=3,hist=[];
+  // escribe un número con tantos decimales como pide el ancho, con coma decimal
+  const dec=w=>Math.min(13,Math.max(1,Math.ceil(-Math.log10(w))+2));
+  const coma=(n,k)=>{let s=n.toFixed(k);if(s.indexOf('.')>=0)s=s.replace(/0+$/,'').replace(/\.$/,'');return s.replace('.',',').replace('-','−');};
+  // cifras significativas (definición del capítulo): el mayor t con error relativo ≤ 5·10^(−t)
+  const cifras=rel=>rel<=0?16:Math.max(0,Math.min(16,Math.floor(Math.log10(5/rel)+1e-12)));
+  function anota(tipo){
+    const m=(a+b)/2,w=b-a,gar=cifras((w/2)/a),ok=cifras(Math.abs(m-R)/R);
+    hist.push({n:hist.length,a,b,w,m,gar,ok,tipo});
+  }
+  function paso(partes){
+    if(b-a<1e-12)return;
+    const h=(b-a)/partes;let fa=f(a);
+    for(let i=1;i<=partes;i++){
+      const x=i===partes?b:a+i*h,fx=f(x);
+      if(fa*fx<=0){const na=a+(i-1)*h;b=x;a=na;break;}
+      fa=fx;
+    }
+    anota(partes);leer();
+  }
+  // ejes propios: las marcas de frame() redondean a dos decimales y aquí la ventana es muy angosta
+  const dibujar=canvasWidget($('#c1b-cv'),w=>w<520?0.8:0.45,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const W=b-a,x0=a-W*0.6,x1=b+W*0.6,m=Math.max(Math.abs(f(x0)),Math.abs(f(x1)))*1.1||1;
+    const p={l:12,r:12,t:12,b:40},pw=w-p.l-p.r,ph=h-p.t-p.b;
+    const X=x=>p.l+(x-x0)/(x1-x0)*pw,Y=y=>p.t+(m-y)/(2*m)*ph;
+    const [r,g,bb]=hexRgb(tok('--good'));
+    ctx.fillStyle='rgba('+r+','+g+','+bb+',.16)';ctx.fillRect(X(a),p.t,X(b)-X(a),ph);
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(p.l,Y(0));ctx.lineTo(p.l+pw,Y(0));ctx.stroke();
+    ctx.strokeStyle=tok('--accent');ctx.lineWidth=2.5;ctx.beginPath();
+    for(let i=0;i<=200;i++){const x=x0+(x1-x0)*i/200,px=X(x),py=Y(f(x));i?ctx.lineTo(px,py):ctx.moveTo(px,py);}ctx.stroke();
+    ctx.strokeStyle=tok('--good');ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(X(a),Y(0));ctx.lineTo(X(b),Y(0));ctx.stroke();
+    const k=dec(W);
+    ctx.font='12px '+tok('--f-mono');ctx.textBaseline='top';
+    [[a,'right'],[b,'left']].forEach(([x,al])=>{
+      const y=f(x);dot(ctx,X(x),Y(y),tok('--good'),5);
+      ctx.strokeStyle=tok('--good');ctx.lineWidth=1;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(X(x),p.t);ctx.lineTo(X(x),p.t+ph+6);ctx.stroke();ctx.setLineDash([]);
+      ctx.fillStyle=tok('--good');ctx.textAlign=al;ctx.fillText((al==='right'?'a = ':'b = ')+coma(x,k),X(x)+(al==='right'?-4:4),p.t+ph+10);
+      ctx.font='600 13px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline=y<0?'top':'bottom';
+      ctx.fillText(y<0?'f < 0':'f > 0',X(x)+(al==='right'?-34:34),Y(y)+(y<0?10:-10));ctx.font='12px '+tok('--f-mono');ctx.textBaseline='top';});
+    dot(ctx,X(R),Y(0),tok('--warm'),5);
+  });
+  function leer(){
+    $('#c1b-tb').innerHTML=hist.map(r=>{const k=dec(r.w);return '<tr><td>'+r.n+(r.tipo?' (÷'+r.tipo+')':'')+'</td><td>['+coma(r.a,k)+'; '+coma(r.b,k)+']</td><td>'+coma(r.w,k)+'</td><td>'+coma(r.m,k+1)+'</td><td>'+r.gar+'</td><td>'+r.ok+'</td></tr>';}).join('');
+    const tb=$('#c1b-tb').parentNode.parentNode;tb.scrollTop=tb.scrollHeight;
+    const u=hist[hist.length-1],k=dec(u.w);
+    const n2=hist.filter(r=>r.tipo===2).length,n10=hist.filter(r=>r.tipo===10).length;
+    let s='<span class="big">La raíz está en ['+coma(a,k)+'; '+coma(b,k)+']; con m = '+coma(u.m,k+1)+' el error es a lo sumo '+coma(u.w/2,k+1)+'.</span>';
+    s+='<span>Cifras garantizadas por la cota: '+u.gar+'. Cifras correctas de verdad (comparando con r): '+u.ok+'.'+(u.ok>u.gar?' El punto medio acertó más de lo prometido: suerte, no garantía.':'')+'</span>';
+    s+='<span>Pasos: '+n2+' mitades y '+n10+' partes en diez. Evaluaciones de f usadas, como mucho: '+(n2+9*n10)+'.</span>';
+    if(u.w<1e-12)s+='<span class="warn">El ancho ya es menor que 10⁻¹²: la coma flotante no da para mucho más.</span>';
+    $('#c1b-out').innerHTML=s;dibujar();
+  }
+  $('#c1b-dos').addEventListener('click',()=>paso(2));
+  $('#c1b-diez').addEventListener('click',()=>paso(10));
+  $('#c1b-cero').addEventListener('click',()=>{a=2;b=3;hist=[];anota(0);leer();});
+  anota(0);leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,dot}=window.Lab;
+  // Lector de expresiones: número, pi, e, sqrt(), + − * / ^ y paréntesis. Devuelve NaN si no entiende.
+  function evaluar(txt){
+    const s=txt.replace(/\s+/g,'').replace(/,/g,'.').replace(/π/g,'pi').replace(/√/g,'sqrt').replace(/−/g,'-').replace(/×/g,'*');
+    let i=0;
+    const ver=()=>s[i],come=c=>{if(s[i]===c){i++;return true;}return false;};
+    function suma(){let v=prod();for(;;){if(come('+'))v+=prod();else if(come('-'))v-=prod();else return v;}}
+    function prod(){let v=pot();for(;;){if(come('*'))v*=pot();else if(come('/'))v/=pot();else return v;}}
+    function pot(){const b=unario();if(come('^'))return Math.pow(b,pot());return b;}
+    function unario(){if(come('-'))return -unario();if(come('+'))return unario();return atomo();}
+    function atomo(){
+      if(come('(')){const v=suma();if(!come(')'))throw 0;return v;}
+      if(s.startsWith('sqrt',i)){i+=4;if(!come('('))throw 0;const v=suma();if(!come(')'))throw 0;return Math.sqrt(v);}
+      if(s.startsWith('pi',i)){i+=2;return Math.PI;}
+      if(ver()==='e'&&!/[0-9]/.test(s[i+1]||'')){i++;return Math.E;}
+      const m=/^[0-9]*\.?[0-9]+(e[-+]?[0-9]+)?/.exec(s.slice(i));if(!m)throw 0;i+=m[0].length;return parseFloat(m[0]);
+    }
+    try{const v=suma();if(i!==s.length)return NaN;return v;}catch(e){return NaN;}
+  }
+  const sup={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'};
+  function cien(x){ // notación científica legible con coma
+    if(x===0)return '0';
+    const e=Math.floor(Math.log10(Math.abs(x)));
+    if(e>=-3&&e<=5)return (+x.toPrecision(4)).toString().replace('.',',').replace('-','−');
+    const m=(x/Math.pow(10,e)).toFixed(2).replace('.',',');
+    return m+'·10'+String(e).split('').map(c=>sup[c]).join('');
+  }
+  const largo=x=>String(x).replace('.',',').replace('-','−');
+  let estado=null;
+  const dibujar=canvasWidget($('#c1d-cv'),w=>w<520?0.8:0.34,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);if(!estado)return;
+    const {p,a,E,rel,t}=estado,L=24,R=w-24;
+    // recta ampliada
+    const y1=h*0.26,ancho=E>0?E*3:Math.max(Math.abs(p)*1e-3,1e-3),x0=p-ancho,x1=p+ancho,X=v=>L+(v-x0)/(x1-x0)*(R-L);
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(L,y1);ctx.lineTo(R,y1);ctx.stroke();
+    ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='left';ctx.textBaseline='top';
+    ctx.fillText('ventana de ancho '+cien(2*ancho),L,y1+30);
+    ctx.strokeStyle=tok('--warm');ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(X(p),y1);ctx.lineTo(X(a),y1);ctx.stroke();
+    dot(ctx,X(p),y1,tok('--accent'),7);dot(ctx,X(a),y1,tok('--warm'),6);
+    ctx.font='600 12px '+tok('--f-display');ctx.textBaseline='bottom';ctx.textAlign='center';
+    ctx.fillStyle=tok('--accent');ctx.fillText('p',X(p),y1-10);ctx.fillStyle=tok('--warm');ctx.fillText('p*',X(a),y1-10);
+    ctx.textBaseline='top';ctx.fillStyle=tok('--warm');ctx.fillText('error '+cien(E),(X(p)+X(a))/2,y1+10);
+    // escalera logarítmica del error relativo
+    const y2=h*0.72,lo=-16,hi=1,LX=v=>L+(v-lo)/(hi-lo)*(R-L);
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(L,y2);ctx.lineTo(R,y2);ctx.stroke();
+    ctx.font='10px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='top';
+    for(let k=1;k<=16;k++){
+      const v=Math.log10(5)-k,ok=rel<=5*Math.pow(10,-k);
+      ctx.strokeStyle=ok?tok('--good'):tok('--grid');ctx.lineWidth=ok?2.5:1.2;
+      ctx.beginPath();ctx.moveTo(LX(v),y2-24);ctx.lineTo(LX(v),y2+4);ctx.stroke();
+      if(w>520||k%2===1){ctx.fillStyle=ok?tok('--good'):tok('--muted');ctx.fillText('t='+k,LX(v),y2+8);}
+    }
+    if(rel>0){const v=Math.max(lo,Math.min(hi,Math.log10(rel)));
+      ctx.fillStyle=tok('--warm');ctx.fillRect(LX(v)-2,y2-38,4,34);
+      ctx.font='600 12px '+tok('--f-display');ctx.textBaseline='bottom';ctx.fillText('relativo '+cien(rel),Math.max(L+50,Math.min(R-50,LX(v))),y2-40);}
+    ctx.font='11px '+tok('--f-display');ctx.fillStyle=tok('--muted');ctx.textAlign='left';ctx.textBaseline='top';
+    ctx.fillText('← errores más chicos   (escala logarítmica)',L,y2+26);
+  });
+  function leer(){
+    const p=evaluar($('#c1d-p').value),a=evaluar($('#c1d-a').value);
+    if(!isFinite(p)||!isFinite(a)){estado=null;$('#c1d-out').innerHTML='<span class="warn">No entiendo '+(!isFinite(p)?'el valor exacto':'la aproximación')+'. Prueba con 3,14 o sqrt(2).</span>';dibujar();return;}
+    const E=Math.abs(p-a);
+    let s='<ol class="c1d-pasos">';
+    s+='<li>p = '+largo(p)+' y p* = '+largo(a)+'.</li>';
+    s+='<li>Error absoluto: |p − p*| = '+cien(E)+'.</li>';
+    if(p===0){estado={p,a,E,rel:0,t:0};s+='<li>Como p = 0, el error relativo no existe: se usa el absoluto.</li></ol>';$('#c1d-out').innerHTML=s;dibujar();return;}
+    const rel=E/Math.abs(p);
+    let t=0;while(t<16&&rel<=5*Math.pow(10,-(t+1)))t++;
+    let k=0;while(k<16&&E<=0.5*Math.pow(10,-(k+1)))k++;
+    const okDec=E<=0.5;
+    s+='<li>Error relativo: '+cien(E)+' / '+cien(Math.abs(p))+' = '+cien(rel)+', es decir '+cien(rel*100)+' %.</li>';
+    s+='<li>Escalera: '+(t>0?'5·10'+String(-t).split('').map(c=>sup[c]).join('')+' = '+cien(5*Math.pow(10,-t))+' ≥ '+cien(rel)+' sí; ':'')+(t<16?'5·10'+String(-(t+1)).split('').map(c=>sup[c]).join('')+' = '+cien(5*Math.pow(10,-(t+1)))+' ≥ '+cien(rel)+' no.':'todos los escalones se cumplen.')+'</li>';
+    s+='</ol>';
+    s+='<span class="big">'+(E===0?'Coinciden exactamente (en coma flotante).':t+' cifra'+(t===1?'':'s')+' significativa'+(t===1?'':'s')+(okDec?' y '+k+' decimal'+(k===1?'':'es')+' correcto'+(k===1?'':'s'):'')+'.')+'</span>';
+    if(E>0&&E<1e-15*Math.max(1,Math.abs(p)))s+='<span>Un error de este tamaño es el redondeo de la coma flotante: 0,1 y 0,2 no tienen escritura binaria finita.</span>';
+    estado={p,a,E,rel,t};$('#c1d-out').innerHTML=s;dibujar();
+  }
+  $('#c1d-p').addEventListener('input',leer);$('#c1d-a').addEventListener('input',leer);
+  document.querySelectorAll('[id="01-lab-4"] [data-p]').forEach(b=>b.addEventListener('click',()=>{$('#c1d-p').value=b.dataset.p;$('#c1d-a').value=b.dataset.a;leer();}));
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,dot,arrow}=window.Lab;
+  const coma=n=>{const r=Math.round(n*10)/10;return (Object.is(r,-0)?'0':String(r)).replace('.',',').replace('-','−');};
+  const A=()=>+$('#c1e-a').value/5, B=()=>+$('#c1e-b').value/5;
+  let geo=null,arr=null;
+  const dibujar=canvasWidget($('#c1e-cv'),w=>w<520?1.0:0.5,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const a=A(),b=B(),rev=$('#c1e-rev').checked;
+    const L=20,R=w-20,X=v=>L+(v+20)/40*(R-L),Xd=v=>L+(v+10)/20*(R-L);
+    geo={Xd,L,R,y:h*0.12};
+    // recta para arrastrar (de −10 a 10)
+    const y0=h*0.12;
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(L,y0);ctx.lineTo(R,y0);ctx.stroke();
+    ctx.font='10px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='top';
+    for(let k=-10;k<=10;k+=2){ctx.beginPath();ctx.moveTo(Xd(k),y0-3);ctx.lineTo(Xd(k),y0+3);ctx.stroke();ctx.fillText(String(k).replace('-','−'),Xd(k),y0+6);}
+    dot(ctx,Xd(a),y0,tok('--accent'),8);dot(ctx,Xd(b),y0,tok('--warm'),8);
+    ctx.font='600 12px '+tok('--f-display');ctx.textBaseline='bottom';
+    ctx.fillStyle=tok('--accent');ctx.fillText('a',Xd(a),y0-10);ctx.fillStyle=tok('--warm');ctx.fillText('b',Xd(b),y0-10);
+    // flechas puestas una tras otra (escala de −20 a 20)
+    const y1=h*0.36;
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(L,y1+18);ctx.lineTo(R,y1+18);ctx.stroke();
+    ctx.font='10px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textBaseline='top';
+    for(let k=-20;k<=20;k+=5){ctx.beginPath();ctx.moveTo(X(k),y1+15);ctx.lineTo(X(k),y1+21);ctx.stroke();ctx.fillText(String(k).replace('-','−'),X(k),y1+24);}
+    if(Math.abs(a)>0.05)arrow(ctx,X(0),y1-12,X(a),y1-12,tok('--accent'),3);
+    if(Math.abs(b)>0.05)arrow(ctx,X(a),y1+2,X(a+b),y1+2,tok('--warm'),3);
+    dot(ctx,X(a+b),y1+18,tok('--good'),6);
+    // barras de comparación
+    const barras=[['|a + b|',Math.abs(a+b),tok('--good')],['|a| + |b|',Math.abs(a)+Math.abs(b),tok('--muted')]];
+    if(rev)barras.push(['||a| − |b||',Math.abs(Math.abs(a)-Math.abs(b)),tok('--good')],['|a − b|',Math.abs(a-b),tok('--muted')]);
+    const yb=h*0.58,hb=rev?Math.min(18,(h*0.4)/5):Math.min(24,(h*0.36)/3),gap=hb*0.5,LB=L+96,RB=R-46,S=v=>LB+v/20*(RB-LB);
+    barras.forEach(([t,v,c],i)=>{
+      const y=yb+i*(hb+gap)+(i>=2?gap:0);
+      ctx.fillStyle=tok('--ink');ctx.font='600 12px '+tok('--f-mono');ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(t,L,y+hb/2);
+      ctx.fillStyle=c;ctx.fillRect(LB,y,S(v)-LB,hb);
+      ctx.fillStyle=tok('--ink');ctx.textAlign='left';ctx.fillText(coma(v),S(v)+6,y+hb/2);
+    });
+  });
+  function leer(){
+    const a=A(),b=B(),s1=Math.abs(a+b),s2=Math.abs(a)+Math.abs(b);
+    $('#c1e-a-o').textContent=coma(a);$('#c1e-b-o').textContent=coma(b);
+    let s='<span>|a + b| = |'+coma(a+b)+'| = '+coma(s1)+'   y   |a| + |b| = '+coma(Math.abs(a))+' + '+coma(Math.abs(b))+' = '+coma(s2)+'.</span>';
+    if(Math.abs(s2-s1)<1e-9)s+='<span class="ok">Igualdad: a y b no tienen signos opuestos (a·b = '+coma(a*b)+' ≥ 0), así que las flechas van en el mismo sentido y se acumulan.</span>';
+    else s+='<span class="big">Desigualdad estricta: se pierden '+coma(s2-s1)+' en el rodeo, porque a·b = '+coma(a*b)+' < 0 y la flecha b retrocede.</span>';
+    if($('#c1e-rev').checked){const r1=Math.abs(Math.abs(a)-Math.abs(b)),r2=Math.abs(a-b);
+      s+='<span>||a| − |b|| = '+coma(r1)+' ≤ |a − b| = '+coma(r2)+(Math.abs(r1-r2)<1e-9?': igualdad, otra vez porque a·b ≥ 0.':'. Números cercanos tienen valores absolutos cercanos, nunca al revés.')+'</span>';}
+    $('#c1e-out').innerHTML=s;dibujar();
+  }
+  const cv=$('#c1e-cv');
+  const pos=ev=>{const r=cv.getBoundingClientRect();return {x:ev.clientX-r.left,y:ev.clientY-r.top};};
+  cv.addEventListener('pointerdown',ev=>{if(!geo)return;const p=pos(ev);const da=Math.abs(p.x-geo.Xd(A())),db=Math.abs(p.x-geo.Xd(B()));
+    if(p.y>geo.y+40)return;arr=da<=db?'#c1e-a':'#c1e-b';cv.setPointerCapture(ev.pointerId);mover(ev);});
+  function mover(ev){if(!arr)return;const p=pos(ev);let v=(p.x-geo.L)/(geo.R-geo.L)*20-10;v=Math.max(-10,Math.min(10,v));$(arr).value=Math.round(v*5);leer();}
+  cv.addEventListener('pointermove',mover);
+  cv.addEventListener('pointerup',()=>{arr=null;});cv.addEventListener('pointercancel',()=>{arr=null;});
+  $('#c1e-a').addEventListener('input',leer);$('#c1e-b').addEventListener('input',leer);$('#c1e-rev').addEventListener('change',leer);
+  leer();
+})();
+</script>
+</body>
+</html>

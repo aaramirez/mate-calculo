@@ -32,13 +32,11 @@ function frame(ctx,w,h,v){
   ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;
   if(y0<=0&&y1>=0){ctx.beginPath();ctx.moveTo(p.l,Y(0));ctx.lineTo(p.l+pw,Y(0));ctx.stroke();}
   if(x0<=0&&x1>=0){ctx.beginPath();ctx.moveTo(X(0),p.t);ctx.lineTo(X(0),p.t+ph);ctx.stroke();}
-  // v.etiqueta: formato de las marcas de los ejes (coma decimal, múltiplos de π…); sin ella, short
-  const et=v.etiqueta||short;
   ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');
   ctx.textAlign='center';ctx.textBaseline='top';
-  for(let x=Math.ceil(x0/sx)*sx;x<=x1+1e-9;x+=sx)ctx.fillText(et(x),X(x),p.t+ph+5);
+  for(let x=Math.ceil(x0/sx)*sx;x<=x1+1e-9;x+=sx)ctx.fillText(short(x),X(x),p.t+ph+5);
   ctx.textAlign='right';ctx.textBaseline='middle';
-  for(let y=Math.ceil(y0/sy)*sy;y<=y1+1e-9;y+=sy)ctx.fillText(et(y),p.l-5,Y(y));
+  for(let y=Math.ceil(y0/sy)*sy;y<=y1+1e-9;y+=sy)ctx.fillText(short(y),p.l-5,Y(y));
   return {X,Y,IX,IY,x0,x1,y0,y1,p,pw,ph,clip(){ctx.save();ctx.beginPath();ctx.rect(p.l,p.t,pw,ph);ctx.clip();}};
 }
 function curve(ctx,F,f,color,lw,dash){
@@ -72,7 +70,7 @@ function ring(ctx,x,y,color,fill){ctx.beginPath();ctx.arc(x,y,6,0,Math.PI*2);ctx
 /* ---------- Navegación entre páginas y avance ---------- */
 // Datos del curso: los escribe el motor al generar el sitio
 const CURSO={"prefijo": "calc-"};
-const PAGES=[["index", "index.html", "", "Inicio", 0, 0], ["temario", "temario.html", "", "Tabla de contenido", 0, "temario"], ["inecuaciones-y-aproximaciones", "01-inecuaciones-y-aproximaciones.html", "01", "Inecuaciones y aproximaciones", 1, 1], ["limites", "02-limites.html", "02", "Límites", 1, 1], ["continuidad", "03-continuidad.html", "03", "Continuidad", 1, 1], ["derivada", "04-derivada.html", "04", "La derivada", 1, 2], ["valor-medio", "05-valor-medio.html", "05", "Teoremas del valor medio", 1, 2], ["graficar-y-optimizar", "06-graficar-y-optimizar.html", "06", "Graficar y optimizar", 1, 2], ["taylor", "07-taylor.html", "07", "Taylor", 1, 2], ["integral-definida", "08-integral-definida.html", "08", "La integral definida", 1, 3], ["teorema-fundamental", "09-teorema-fundamental.html", "09", "Teorema fundamental", 1, 3], ["tecnicas-de-integracion", "10-tecnicas-de-integracion.html", "10", "Técnicas de integración", 1, 3], ["aplicaciones-de-la-integral", "11-aplicaciones-de-la-integral.html", "11", "Aplicaciones de la integral", 1, 4], ["integrales-impropias", "12-integrales-impropias.html", "12", "Integrales impropias", 1, 4]];
+const PAGES=[["index", "index.html", "", "Inicio", 0, 0], ["temario", "temario.html", "", "Tabla de contenido", 0, "temario"], ["inecuaciones-y-aproximaciones", "01-inecuaciones-y-aproximaciones.html", "01", "Inecuaciones y aproximaciones", 0, 1], ["limites", "02-limites.html", "02", "Límites", 0, 1], ["continuidad", "03-continuidad.html", "03", "Continuidad", 0, 1], ["derivada", "04-derivada.html", "04", "La derivada", 0, 2], ["valor-medio", "05-valor-medio.html", "05", "Teoremas del valor medio", 0, 2], ["graficar-y-optimizar", "06-graficar-y-optimizar.html", "06", "Graficar y optimizar", 0, 2], ["taylor", "07-taylor.html", "07", "Taylor", 0, 2], ["integral-definida", "08-integral-definida.html", "08", "La integral definida", 0, 3], ["teorema-fundamental", "09-teorema-fundamental.html", "09", "Teorema fundamental", 0, 3], ["tecnicas-de-integracion", "10-tecnicas-de-integracion.html", "10", "Técnicas de integración", 0, 3], ["aplicaciones-de-la-integral", "11-aplicaciones-de-la-integral.html", "11", "Aplicaciones de la integral", 0, 4], ["integrales-impropias", "12-integrales-impropias.html", "12", "Integrales impropias", 0, 4]];
 const ETAPAS=[["temario", "Tabla de contenido"], [1, "Parte 1 · Acercarse sin llegar"], [2, "Parte 2 · La derivada"], [3, "Parte 3 · La integral"], [4, "Parte 4 · Usar la integral"]];
 const PREF=CURSO.prefijo;
 const store={get(k){try{return localStorage.getItem(k);}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,v);}catch(e){}}};

@@ -1,0 +1,842 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Técnicas de integración · Cálculo en una variable · Cálculo en una variable</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Límites, continuidad, derivada e integral de funciones de una variable real: teoremas del valor medio, Taylor, el teorema fundamental del cálculo, técnicas de integración, aplicaciones e integrales impropias.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="tecnicas-de-integracion">
+<header class="topbar"><a class="brand" href="index.html">Cálculo en <b>una variable</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 10 DE 12</span><h1>Técnicas de integración</h1><p class="lede">Derivar es mecánico: con las reglas del capítulo 4, cualquier fórmula se deriva sin pensar. Integrar no. La regla de Barrow convierte cada integral en una búsqueda de primitiva, y esa búsqueda no tiene receta única: hay que reconocer qué forma tiene el integrando y transformarlo en uno que ya se sabe hacer. Este capítulo reúne las transformaciones clásicas (sustitución, partes, identidades trigonométricas, fracciones simples y la sustitución universal), muestra cómo elegir entre ellas y termina con una sorpresa: hay funciones muy sencillas cuya primitiva existe, pero no se puede escribir con ninguna fórmula elemental.</p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><div class="prose"><p>El <a href="09-teorema-fundamental.html">capítulo 9</a> cambió el problema de calcular un área por el de encontrar una primitiva. Para <span class="math">x^2</span>, <span class="math">\cos x</span> o <span class="math">1/x</span> basta leer al revés la tabla de derivadas. Pero <span class="math">\int x\cos x\,dx</span>, <span class="math">\int\frac{dx}{x^2-1}</span> o <span class="math">\int\sqrt{1-x^2}\,dx</span> no están en ninguna tabla. Cada técnica de este capítulo es una manera de transformar una integral difícil en una de la tabla.</p></div><div class="analogia"><b>Imagínalo así</b><p>Derivar es como mezclar pinturas: con la receta en la mano, cualquiera obtiene el color. Integrar es lo contrario: te dan el color y preguntan qué pinturas se mezclaron. No hay un procedimiento que funcione siempre; hay que reconocer los tonos. Un pintor con experiencia mira un verde y sospecha «azul y amarillo». Quien integra con experiencia mira <span class="math">x\,e^x</span> y sospecha «partes», y mira <span class="math">2x\cos(x^2)</span> y sospecha «sustitución».</p></div><figure class="fig fig-flujo" id="10-diagrama-1"><div class="lienzo"><svg viewBox="0 0 800 478" style="min-width:680px" role="img" aria-label="Árbol de decisión vertical. Una columna de ocho preguntas, cada una con una flecha sí hacia la derecha que lleva a una técnica y un ejemplo, y una flecha no hacia abajo que lleva a la pregunta siguiente: está en la tabla, tabla; compuesta por la derivada de lo de adentro, sustitución; producto de dos tipos distintos, partes; potencias de seno y coseno, identidades y reducción; raíz de a cuadrado más o menos x cuadrado, sustitución trigonométrica; cociente de polinomios, fracciones simples; cociente en seno y coseno, z igual a tangente de x medios; raíz de ax más b, t igual a la raíz. Al final, si nada funciona: puede no ser elemental; se usa una función especial o integración numérica.">
+<defs><marker id="m10-d1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m10-d1-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20.0" y="26.0" class="t t-s t-b k-tra">Un árbol para elegir la técnica de integración</text>
+<rect x="20.0" y="46.0" width="330.0" height="32.0" rx="8" class="caja c-fis"/>
+<text x="185.0" y="67.0" class="t t-s t-b" text-anchor="middle">¿Está en la tabla?</text>
+<path d="M352.0 62.0 L410.0 62.0" class="ln" style="stroke:var(--good);stroke-width:1.6" marker-end="url(#m10-d1-g)"/>
+<text x="381.0" y="57.0" class="t t-xs t-b k-enl" text-anchor="middle">sí</text>
+<rect x="414.0" y="46.0" width="190.0" height="32.0" rx="8" class="caja c-enl"/>
+<text x="509.0" y="67.0" class="t t-s t-b" text-anchor="middle">tabla de primitivas</text>
+<text x="616.0" y="67.0" class="t t-s t-mono t-m">∫ dx/(1+x²) = arctan x</text>
+<path d="M185.0 78.0 L185.0 89.0" class="ln" marker-end="url(#m10-d1-a)"/>
+<text x="192.0" y="88.0" class="t t-xs t-b k-apl">no</text>
+<rect x="20.0" y="90.0" width="330.0" height="32.0" rx="8" class="caja c-fis"/>
+<text x="185.0" y="111.0" class="t t-s t-b" text-anchor="middle">¿Compuesta × derivada de lo de adentro?</text>
+<path d="M352.0 106.0 L410.0 106.0" class="ln" style="stroke:var(--good);stroke-width:1.6" marker-end="url(#m10-d1-g)"/>
+<text x="381.0" y="101.0" class="t t-xs t-b k-enl" text-anchor="middle">sí</text>
+<rect x="414.0" y="90.0" width="190.0" height="32.0" rx="8" class="caja c-enl"/>
+<text x="509.0" y="111.0" class="t t-s t-b" text-anchor="middle">sustitución u = g(x)</text>
+<text x="616.0" y="111.0" class="t t-s t-mono t-m">∫ 2x cos(x²) dx</text>
+<path d="M185.0 122.0 L185.0 133.0" class="ln" marker-end="url(#m10-d1-a)"/>
+<rect x="20.0" y="134.0" width="330.0" height="32.0" rx="8" class="caja c-fis"/>
+<text x="185.0" y="155.0" class="t t-s t-b" text-anchor="middle">¿Producto de dos tipos distintos?</text>
+<path d="M352.0 150.0 L410.0 150.0" class="ln" style="stroke:var(--good);stroke-width:1.6" marker-end="url(#m10-d1-g)"/>
+<text x="381.0" y="145.0" class="t t-xs t-b k-enl" text-anchor="middle">sí</text>
+<rect x="414.0" y="134.0" width="190.0" height="32.0" rx="8" class="caja c-enl"/>
+<text x="509.0" y="155.0" class="t t-s t-b" text-anchor="middle">integración por partes</text>
+<text x="616.0" y="155.0" class="t t-s t-mono t-m">∫ x eˣ dx, ∫ ln x dx</text>
+<path d="M185.0 166.0 L185.0 177.0" class="ln" marker-end="url(#m10-d1-a)"/>
+<rect x="20.0" y="178.0" width="330.0" height="32.0" rx="8" class="caja c-fis"/>
+<text x="185.0" y="199.0" class="t t-s t-b" text-anchor="middle">¿Potencias de seno y coseno?</text>
+<path d="M352.0 194.0 L410.0 194.0" class="ln" style="stroke:var(--good);stroke-width:1.6" marker-end="url(#m10-d1-g)"/>
+<text x="381.0" y="189.0" class="t t-xs t-b k-enl" text-anchor="middle">sí</text>
+<rect x="414.0" y="178.0" width="190.0" height="32.0" rx="8" class="caja c-enl"/>
+<text x="509.0" y="199.0" class="t t-s t-b" text-anchor="middle">identidades y reducción</text>
+<text x="616.0" y="199.0" class="t t-s t-mono t-m">∫ sen³x cos²x dx</text>
+<path d="M185.0 210.0 L185.0 221.0" class="ln" marker-end="url(#m10-d1-a)"/>
+<rect x="20.0" y="222.0" width="330.0" height="32.0" rx="8" class="caja c-fis"/>
+<text x="185.0" y="243.0" class="t t-s t-b" text-anchor="middle">¿Raíz de a² ± x² o x² − a²?</text>
+<path d="M352.0 238.0 L410.0 238.0" class="ln" style="stroke:var(--good);stroke-width:1.6" marker-end="url(#m10-d1-g)"/>
+<text x="381.0" y="233.0" class="t t-xs t-b k-enl" text-anchor="middle">sí</text>
+<rect x="414.0" y="222.0" width="190.0" height="32.0" rx="8" class="caja c-enl"/>
+<text x="509.0" y="243.0" class="t t-s t-b" text-anchor="middle">sustitución trigonométrica</text>
+<text x="616.0" y="243.0" class="t t-s t-mono t-m">∫ √(1 − x²) dx</text>
+<path d="M185.0 254.0 L185.0 265.0" class="ln" marker-end="url(#m10-d1-a)"/>
+<rect x="20.0" y="266.0" width="330.0" height="32.0" rx="8" class="caja c-fis"/>
+<text x="185.0" y="287.0" class="t t-s t-b" text-anchor="middle">¿Cociente de polinomios?</text>
+<path d="M352.0 282.0 L410.0 282.0" class="ln" style="stroke:var(--good);stroke-width:1.6" marker-end="url(#m10-d1-g)"/>
+<text x="381.0" y="277.0" class="t t-xs t-b k-enl" text-anchor="middle">sí</text>
+<rect x="414.0" y="266.0" width="190.0" height="32.0" rx="8" class="caja c-enl"/>
+<text x="509.0" y="287.0" class="t t-s t-b" text-anchor="middle">fracciones simples</text>
+<text x="616.0" y="287.0" class="t t-s t-mono t-m">∫ dx/(x² − 1)</text>
+<path d="M185.0 298.0 L185.0 309.0" class="ln" marker-end="url(#m10-d1-a)"/>
+<rect x="20.0" y="310.0" width="330.0" height="32.0" rx="8" class="caja c-fis"/>
+<text x="185.0" y="331.0" class="t t-s t-b" text-anchor="middle">¿Cociente en sen x y cos x?</text>
+<path d="M352.0 326.0 L410.0 326.0" class="ln" style="stroke:var(--good);stroke-width:1.6" marker-end="url(#m10-d1-g)"/>
+<text x="381.0" y="321.0" class="t t-xs t-b k-enl" text-anchor="middle">sí</text>
+<rect x="414.0" y="310.0" width="190.0" height="32.0" rx="8" class="caja c-enl"/>
+<text x="509.0" y="331.0" class="t t-s t-b" text-anchor="middle">z = tan(x/2)</text>
+<text x="616.0" y="331.0" class="t t-s t-mono t-m">∫ dx/(2 + cos x)</text>
+<path d="M185.0 342.0 L185.0 353.0" class="ln" marker-end="url(#m10-d1-a)"/>
+<rect x="20.0" y="354.0" width="330.0" height="32.0" rx="8" class="caja c-fis"/>
+<text x="185.0" y="375.0" class="t t-s t-b" text-anchor="middle">¿Raíz de ax + b?</text>
+<path d="M352.0 370.0 L410.0 370.0" class="ln" style="stroke:var(--good);stroke-width:1.6" marker-end="url(#m10-d1-g)"/>
+<text x="381.0" y="365.0" class="t t-xs t-b k-enl" text-anchor="middle">sí</text>
+<rect x="414.0" y="354.0" width="190.0" height="32.0" rx="8" class="caja c-enl"/>
+<text x="509.0" y="375.0" class="t t-s t-b" text-anchor="middle">t = la raíz</text>
+<text x="616.0" y="375.0" class="t t-s t-mono t-m">∫ dx/(1 + √x)</text>
+<path d="M185.0 386.0 L185.0 397.0" class="ln" marker-end="url(#m10-d1-a)"/>
+<rect x="20.0" y="398.0" width="584.0" height="44.0" rx="8" class="caja c-apl"/>
+<text x="312.0" y="416.0" class="t t-s t-b" text-anchor="middle">Si nada funciona: quizá la primitiva no es elemental</text>
+<text x="312.0" y="433.0" class="t t-s" text-anchor="middle">función especial (erf, Si) o integración numérica</text>
+</svg></div><figcaption><b>Un árbol para elegir la técnica.</b> Se empieza preguntando si la integral está en la tabla. Si no: ¿aparece una función compuesta junto a la derivada de lo de adentro? Sustitución. ¿Un producto de dos tipos distintos, como polinomio por exponencial? Partes. ¿Potencias de seno y coseno? Identidades. ¿Una raíz de <span class="math">a^2\pm x^2</span>? Sustitución trigonométrica. ¿Un cociente de polinomios? Fracciones simples. ¿Un cociente de senos y cosenos? <span class="math">z=\tan(x/2)</span>. Si nada funciona, puede que la primitiva no sea elemental.</figcaption></figure><div class="lab" id="10-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Árbol de decisión: elige una técnica para cada integral y mira el paso siguiente o el callejón sin salida</h3></div><p class="hint">Elige una de las doce integrales de la lista y prueba una técnica con los botones. Si la técnica sirve, el árbol de la gráfica enciende la rama que tomaste y la lectura muestra el primer paso, la integral transformada y el resultado. Si no sirve, la rama se marca en rosa y la lectura dice por qué esa técnica lleva a un callejón sin salida. El marcador cuenta cuántas integrales resolviste al primer intento.</p><div class="opciones">
+  <label>Integral
+    <select id="c10a-i"></select></label>
+</div>
+<div class="btns" id="c10a-tec" role="group" aria-label="Técnicas"></div>
+<canvas id="c10a-cv" role="img" aria-label="Árbol de decisión. Arriba la pregunta qué forma tiene; debajo cuatro ramas: inmediata, producto o potencias, cociente, raíz u otra; y debajo de cada rama dos técnicas. La técnica elegida se enciende en verde si sirve o en rosa si es un callejón sin salida."></canvas>
+<div class="legend"><span><i style="background:var(--good)"></i>técnica que sirve</span><span><i style="background:var(--c-apl)"></i>callejón sin salida</span><span><i style="background:var(--muted)"></i>sin probar</span></div>
+<div class="readout texto" id="c10a-out" aria-live="polite"></div></div></section>
+<section><h2>Sustitución o cambio de variable</h2><div class="prose"><p>La regla de la cadena dice que <span class="math">\frac{d}{dx}F(g(x))=F'(g(x))\,g'(x)</span>. Leída al revés, dice que una integral con la forma «función compuesta por la derivada de lo de adentro» tiene primitiva inmediata. Es la técnica más usada, y la primera que se prueba.</p></div><div class="enunciado enunciado-teorema" id="c10-sustitucion"><p class="enunciado-t"><b>Teorema 10.1</b> <span class="nombre">(sustitución)</span></p><p>Sea <span class="math">g</span> derivable en un intervalo <span class="math">I</span> y sea <span class="math">F</span> una primitiva de <span class="math">f</span> en un intervalo que contiene a <span class="math">g(I)</span>. Entonces</p><div class="math-display" id="eq:c10-sustitucion">\int f\bigl(g(x)\bigr)\,g'(x)\,dx=F\bigl(g(x)\bigr)+C.\tag{10.1}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-sustitucion">Teorema 10.1</a></summary><p>Por la regla de la cadena del <a href="04-derivada.html">capítulo 4</a>, <span class="math">\frac{d}{dx}F(g(x))=f(g(x))\,g'(x)</span>: <span class="math">F\circ g</span> es una primitiva del integrando, y las demás difieren de ella en una constante. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>En la práctica se usa la notación de Leibniz: se nombra <span class="math">u=g(x)</span>, se escribe <span class="math">du=g'(x)\,dx</span>, se reemplaza todo y, si queda una integral solo en <span class="math">u</span>, la sustitución funcionó. Al final se vuelve a <span class="math">x</span>.</p></div><div class="enunciado enunciado-ejemplo" id="c10-ej-sustitucion"><p class="enunciado-t"><b>Ejemplo 10.2</b> <span class="nombre">(cuatro sustituciones)</span></p><p><b>(a)</b> <span class="math">\int2x\cos(x^2)\,dx</span>: con <span class="math">u=x^2</span>, <span class="math">du=2x\,dx</span>, queda <span class="math">\int\cos u\,du=\operatorname{sen}(x^2)+C</span>. <b>(b)</b> <span class="math">\int\frac{x}{1+x^2}\,dx</span>: con <span class="math">u=1+x^2</span>, <span class="math">du=2x\,dx</span>, queda <span class="math">\frac12\int\frac{du}{u}=\frac12\ln(1+x^2)+C</span>. <b>(c)</b> <span class="math">\int\tan x\,dx=\int\frac{\operatorname{sen}x}{\cos x}\,dx</span>: con <span class="math">u=\cos x</span>, <span class="math">du=-\operatorname{sen}x\,dx</span>, queda <span class="math">-\int\frac{du}u=-\ln|\cos x|+C</span>. <b>(d)</b> <span class="math">\int e^{3x-1}\,dx</span>: con <span class="math">u=3x-1</span>, <span class="math">du=3\,dx</span>, queda <span class="math">\frac13e^{3x-1}+C</span>.</p></div><div class="prose"><p>El caso (d) es una regla que conviene recordar: si <span class="math">F</span> es primitiva de <span class="math">f</span>, entonces <span class="math">\int f(ax+b)\,dx=\frac1aF(ax+b)+C</span> para <span class="math">a\ne0</span>. Un cambio lineal dentro solo agrega el factor <span class="math">1/a</span> afuera.</p><p>La sustitución falla cuando el factor <span class="math">g'(x)</span> no está y no se puede fabricar con una constante. En <span class="math">\int x\,e^{x^2}\,dx</span> el factor <span class="math">x</span> está (salvo un 2) y sale <span class="math">\frac12e^{x^2}+C</span>. En <span class="math">\int e^{x^2}\,dx</span> no está, y ninguna sustitución lo arregla: es una de las integrales de la última sección.</p></div><figure class="fig fig-esquema" id="10-diagrama-2"><div class="lienzo"><svg viewBox="0 0 800 330" style="min-width:680px" role="img" aria-label="Arriba, derivar: seno de x cuadrado pasa, por la regla de la cadena, a coseno de x cuadrado por 2x; una llave marca coseno de x cuadrado como la derivada de afuera evaluada en lo de adentro, y otra marca 2x como la derivada de lo de adentro. Abajo, integrar por sustitución: en la integral de coseno de x cuadrado por 2x dx se reconoce u igual a x cuadrado y du igual a 2x dx; la integral pasa a ser la integral de coseno de u du, que vale seno de u más C, y al volver a x, seno de x cuadrado más C.">
+<defs><marker id="m10-d2-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m10-d2-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20.0" y="26.0" class="t t-s t-b k-tra">La sustitución es la regla de la cadena leída al revés</text>
+<text x="30.0" y="70.0" class="t t-xs t-b k-red">DERIVAR</text>
+<rect x="30.0" y="82.0" width="170.0" height="46.0" rx="8" class="caja c-red"/>
+<text x="115.0" y="111.0" class="t t-mono t-b" text-anchor="middle">sen(x²)</text>
+<path d="M204.0 105.0 L300.0 105.0" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m10-d2-r)"/>
+<text x="252.0" y="96.0" class="t t-s k-red" text-anchor="middle">d/dx</text>
+<rect x="304.0" y="82.0" width="230.0" height="46.0" rx="8" class="caja c-red"/>
+<text x="380.0" y="111.0" class="t t-mono t-b" text-anchor="middle">cos(x²)</text>
+<text x="445.0" y="111.0" class="t t-mono t-b" text-anchor="middle">·</text>
+<text x="490.0" y="111.0" class="t t-mono t-b" text-anchor="middle">2x</text>
+<path d="M330 134 Q330 142 380 142 Q430 142 430 134" class="ln" style="fill:none"/>
+<text x="380.0" y="158.0" class="t t-xs t-m" text-anchor="middle">derivada de afuera,</text>
+<text x="380.0" y="170.0" class="t t-xs t-m" text-anchor="middle">en lo de adentro</text>
+<path d="M465 134 Q465 142 490 142 Q515 142 515 134" class="ln" style="fill:none"/>
+<text x="520.0" y="158.0" class="t t-xs t-m" text-anchor="middle">derivada de</text>
+<text x="520.0" y="170.0" class="t t-xs t-m" text-anchor="middle">lo de adentro</text>
+<text x="30.0" y="206.0" class="t t-xs t-b k-enl">INTEGRAR</text>
+<rect x="30.0" y="218.0" width="190.0" height="46.0" rx="8" class="caja c-enl"/>
+<text x="125.0" y="247.0" class="t t-mono t-b" text-anchor="middle">∫ cos(x²) · 2x dx</text>
+<rect x="250.0" y="218.0" width="130.0" height="46.0" rx="8" class="caja c-enl"/>
+<text x="315.0" y="247.0" class="t t-mono t-b" text-anchor="middle">∫ cos u du</text>
+<rect x="410.0" y="218.0" width="130.0" height="46.0" rx="8" class="caja c-enl"/>
+<text x="475.0" y="247.0" class="t t-mono t-b" text-anchor="middle">sen u + C</text>
+<rect x="570.0" y="218.0" width="190.0" height="46.0" rx="8" class="caja c-enl"/>
+<text x="665.0" y="247.0" class="t t-mono t-b" text-anchor="middle">sen(x²) + C</text>
+<path d="M223.0 241.0 L247.0 241.0" class="ln" style="stroke:var(--good);stroke-width:2" marker-end="url(#m10-d2-g)"/>
+<path d="M383.0 241.0 L407.0 241.0" class="ln" style="stroke:var(--good);stroke-width:2" marker-end="url(#m10-d2-g)"/>
+<path d="M543.0 241.0 L567.0 241.0" class="ln" style="stroke:var(--good);stroke-width:2" marker-end="url(#m10-d2-g)"/>
+<text x="235.0" y="290.0" class="t t-s t-mono k-enl" text-anchor="middle">u = x²</text>
+<text x="235.0" y="306.0" class="t t-s t-mono k-enl" text-anchor="middle">du = 2x dx</text>
+<text x="395.0" y="290.0" class="t t-s k-enl" text-anchor="middle">tabla</text>
+<text x="555.0" y="290.0" class="t t-s k-enl" text-anchor="middle">volver a x</text>
+</svg></div><figcaption><b>La regla de la cadena, de ida y de vuelta.</b> Arriba, derivar: <span class="math">\operatorname{sen}(x^2)</span> pasa a <span class="math">\cos(x^2)\cdot2x</span>, la derivada de afuera evaluada en lo de adentro, por la derivada de lo de adentro. Abajo, integrar por sustitución: en <span class="math">\int\cos(x^2)\cdot2x\,dx</span> se reconoce lo de adentro, <span class="math">u=x^2</span>, y su derivada, <span class="math">du=2x\,dx</span>, y la integral se vuelve <span class="math">\int\cos u\,du</span>.</figcaption></figure></section>
+<section><h2>Integración por partes y fórmulas de reducción para senⁿ x y cosⁿ x</h2><div class="prose"><p>La regla del producto, <span class="math">(uv)'=u'v+uv'</span>, leída al revés, da la segunda técnica. Sirve para productos de funciones de <b>tipos distintos</b>: un polinomio por una exponencial, un logaritmo por una potencia.</p></div><div class="enunciado enunciado-teorema" id="c10-partes"><p class="enunciado-t"><b>Teorema 10.3</b> <span class="nombre">(integración por partes)</span></p><p>Si <span class="math">u</span> y <span class="math">v</span> son derivables en un intervalo y <span class="math">u'v</span> tiene primitiva, entonces</p><div class="math-display" id="eq:c10-partes">\int u\,v'\,dx=u\,v-\int u'\,v\,dx,\tag{10.2}</div><p>que con <span class="math">du=u'\,dx</span> y <span class="math">dv=v'\,dx</span> se escribe <span class="math">\int u\,dv=uv-\int v\,du</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-partes">Teorema 10.3</a></summary><p>Sea <span class="math">H</span> una primitiva de <span class="math">u'v</span>. Entonces <span class="math">(uv-H)'=u'v+uv'-u'v=uv'</span>, así que <span class="math">uv-H</span> es primitiva de <span class="math">uv'</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La fórmula cambia una integral por otra. Funciona cuando la nueva, <span class="math">\int v\,du</span>, es más fácil: hay que elegir como <span class="math">u</span> el factor que se simplifica al derivar, y como <span class="math">dv</span> el que se sabe integrar. Una regla práctica es <b>LIATE</b> (Logarítmicas, Inversas trigonométricas, Algebraicas, Trigonométricas, Exponenciales), propuesta por Herbert Kasube en 1983: se elige como <span class="math">u</span> la función que aparece primero en esa lista.</p></div><figure class="fig fig-esquema" id="10-diagrama-3"><div class="lienzo"><svg viewBox="0 0 800 340" style="min-width:680px" role="img" aria-label="A la izquierda, tres renglones: la regla del producto, uv prima igual a u prima v más u v prima; al integrar los dos lados, uv igual a la integral de u prima v más la integral de u v prima; al despejar, la integral de u v prima igual a uv menos la integral de u prima v, que en la notación de Leibniz es integral de u dv igual a uv menos integral de v du. A la derecha, una escalera de cinco peldaños, LIATE, de arriba abajo: logarítmicas, inversas trigonométricas, algebraicas, trigonométricas y exponenciales; arriba, conviene que sea u porque se simplifica al derivar; abajo, conviene que sea dv porque se integra sin esfuerzo.">
+<defs><marker id="m10-d3-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20.0" y="26.0" class="t t-s t-b k-tra">De la regla del producto a la integración por partes</text>
+<text x="40.0" y="56.0" class="t t-xs t-b t-m">regla del producto</text>
+<rect x="40.0" y="64.0" width="360.0" height="46.0" rx="8" class="caja c-red"/>
+<text x="220.0" y="93.0" class="t t-mono t-b" text-anchor="middle">(uv)′ = u′v + uv′</text>
+<path d="M220.0 112.0 L220.0 134.0" class="ln" marker-end="url(#m10-d3-a)"/>
+<text x="40.0" y="144.0" class="t t-xs t-b t-m">integrar los dos lados</text>
+<rect x="40.0" y="152.0" width="360.0" height="46.0" rx="8" class="caja c-tra"/>
+<text x="220.0" y="181.0" class="t t-mono t-b" text-anchor="middle">uv = ∫ u′v dx + ∫ uv′ dx</text>
+<path d="M220.0 200.0 L220.0 222.0" class="ln" marker-end="url(#m10-d3-a)"/>
+<text x="40.0" y="232.0" class="t t-xs t-b t-m">despejar</text>
+<rect x="40.0" y="240.0" width="360.0" height="46.0" rx="8" class="caja c-enl"/>
+<text x="220.0" y="269.0" class="t t-mono t-b" text-anchor="middle">∫ u dv = uv − ∫ v du</text>
+<rect x="450.0" y="56.0" width="300.0" height="40.0" rx="6" class="caja c-fis"/>
+<text x="468.0" y="82.0" class="t t-b k-fis" text-anchor="middle">L</text>
+<text x="488.0" y="81.0" class="t t-s t-b">logarítmicas</text>
+<text x="730.0" y="81.0" class="t t-s t-mono t-m" text-anchor="end">ln x</text>
+<rect x="472.0" y="106.0" width="278.0" height="40.0" rx="6" class="caja"/>
+<text x="490.0" y="132.0" class="t t-b k-fis" text-anchor="middle">I</text>
+<text x="510.0" y="131.0" class="t t-s t-b">inversas trig.</text>
+<text x="730.0" y="131.0" class="t t-s t-mono t-m" text-anchor="end">arctan x</text>
+<rect x="494.0" y="156.0" width="256.0" height="40.0" rx="6" class="caja"/>
+<text x="512.0" y="182.0" class="t t-b k-fis" text-anchor="middle">A</text>
+<text x="532.0" y="181.0" class="t t-s t-b">algebraicas</text>
+<text x="730.0" y="181.0" class="t t-s t-mono t-m" text-anchor="end">x, x²</text>
+<rect x="516.0" y="206.0" width="234.0" height="40.0" rx="6" class="caja"/>
+<text x="534.0" y="232.0" class="t t-b k-fis" text-anchor="middle">T</text>
+<text x="554.0" y="231.0" class="t t-s t-b">trigonométricas</text>
+<text x="730.0" y="231.0" class="t t-s t-mono t-m" text-anchor="end">sen x</text>
+<rect x="538.0" y="256.0" width="212.0" height="40.0" rx="6" class="caja"/>
+<text x="556.0" y="282.0" class="t t-b k-fis" text-anchor="middle">E</text>
+<text x="576.0" y="281.0" class="t t-s t-b">exponenciales</text>
+<text x="730.0" y="281.0" class="t t-s t-mono t-m" text-anchor="end">eˣ</text>
+<text x="600.0" y="320.0" class="t t-s t-m" text-anchor="middle">↑ elegir como u   ·   ↓ elegir como dv</text>
+</svg></div><figcaption><b>De la regla del producto a la integración por partes.</b> A la izquierda, <span class="math">(uv)'=u'v+uv'</span>; al integrar los dos lados queda <span class="math">uv=\int u'v+\int uv'</span>, y al despejar, la fórmula de partes. A la derecha, la lista LIATE como una escalera: arriba los logaritmos, que conviene derivar; abajo las exponenciales, que se integran sin esfuerzo.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="c10-ej-partes"><p class="enunciado-t"><b>Ejemplo 10.4</b> <span class="nombre">(cuatro integrales por partes)</span></p><p><b>(a)</b> <span class="math">\int x\,e^x\,dx</span>: <span class="math">u=x</span>, <span class="math">dv=e^x\,dx</span>, así que <span class="math">du=dx</span>, <span class="math">v=e^x</span>, y queda <span class="math">x\,e^x-\int e^x\,dx=(x-1)e^x+C</span>. <b>(b)</b> <span class="math">\int\ln x\,dx</span>: <span class="math">u=\ln x</span>, <span class="math">dv=dx</span>, <span class="math">v=x</span>, y queda <span class="math">x\ln x-\int x\cdot\frac1x\,dx=x\ln x-x+C</span>. <b>(c)</b> <span class="math">\int x^2\ln x\,dx</span>: <span class="math">u=\ln x</span>, <span class="math">dv=x^2\,dx</span>, <span class="math">v=x^3/3</span>, y queda <span class="math">\frac{x^3}3\ln x-\int\frac{x^2}{3}\,dx=\frac{x^3}{3}\ln x-\frac{x^3}9+C</span>. <b>(d)</b> <span class="math">I=\int e^x\operatorname{sen}x\,dx</span>. Dos veces por partes, con <span class="math">u</span> trigonométrica: <span class="math">I=e^x\operatorname{sen}x-\int e^x\cos x\,dx=e^x\operatorname{sen}x-e^x\cos x-I</span>. La integral reaparece y se despeja: <span class="math">I=\tfrac12e^x(\operatorname{sen}x-\cos x)+C</span>.</p></div><div class="lab" id="10-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Integración por partes como área: deforma la curva (u, v) y mira el rectángulo u·v repartirse entre ∫u dv y ∫v du</h3></div><p class="hint">La curva va del punto <span class="math">(u(a),v(a))</span> al punto <span class="math">(u(b),v(b))</span> en el plano <span class="math">(u,v)</span>. Mueve los dos controles de forma para deformarla y los extremos para estirarla. El área bajo la curva, hasta el eje <span class="math">u</span> (en azul), es <span class="math">\int v\,du</span>, y el área a su izquierda, hasta el eje <span class="math">v</span> (en verde), es <span class="math">\int u\,dv</span>; juntas llenan la diferencia de rectángulos <span class="math">u(b)v(b)-u(a)v(a)</span>. La lectura suma las dos áreas, calculadas numéricamente, y las compara con <span class="math">\bigl[uv\bigr]_a^b</span>.</p><div class="ctls">
+  <label class="ctl">u(a) <output id="c10c-ua-o"></output>
+    <input id="c10c-ua" type="range" min="0" max="2" step="0.1" value="1"></label>
+  <label class="ctl">v(a) <output id="c10c-va-o"></output>
+    <input id="c10c-va" type="range" min="0" max="2" step="0.1" value="0.8"></label>
+  <label class="ctl">u(b) <output id="c10c-ub-o"></output>
+    <input id="c10c-ub" type="range" min="2.5" max="5" step="0.1" value="4.2"></label>
+  <label class="ctl">v(b) <output id="c10c-vb-o"></output>
+    <input id="c10c-vb" type="range" min="2.5" max="5" step="0.1" value="4"></label>
+  <label class="ctl">Forma 1 (cómo avanza u) <output id="c10c-k1-o"></output>
+    <input id="c10c-k1" type="range" min="-0.9" max="0.9" step="0.05" value="0.7"></label>
+  <label class="ctl">Forma 2 (cómo avanza v) <output id="c10c-k2-o"></output>
+    <input id="c10c-k2" type="range" min="-0.9" max="0.9" step="0.05" value="-0.6"></label>
+</div>
+<canvas id="c10c-cv" role="img" aria-label="Plano con ejes u horizontal y v vertical. Una curva creciente va del punto u de a, v de a al punto u de b, v de b. La región bajo la curva hasta el eje u está en azul y es la integral de v du; la región a su izquierda hasta el eje v está en verde y es la integral de u dv. Un rectángulo gris en la esquina, de lados u de a y v de a, queda fuera de las dos."></canvas>
+<p class="hint">Deforma la curva con «Forma 1» y «Forma 2»: las dos áreas cambian, pero su suma no.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>∫ v du (bajo la curva)</span><span><i style="background:var(--good)"></i>∫ u dv (a la izquierda)</span><span><i style="background:var(--muted)"></i>u(a)·v(a), lo que se resta</span><span><i style="background:var(--warm)"></i>la curva (u(t), v(t))</span></div>
+<div class="readout texto" id="c10c-out" aria-live="polite"></div></div><div class="prose"><p>Las potencias de seno y coseno se integran rebajando el exponente: una integración por partes convierte <span class="math">\int\operatorname{sen}^nx\,dx</span> en una con exponente <span class="math">n-2</span>. Repetida, la cadena baja hasta <span class="math">\int dx</span> o <span class="math">\int\operatorname{sen}x\,dx</span>.</p></div><div class="enunciado enunciado-proposicion" id="c10-reduccion"><p class="enunciado-t"><b>Proposición 10.5</b> <span class="nombre">(fórmulas de reducción)</span></p><p>Para <span class="math">n\ge2</span>, con <span class="math">I_n=\int\operatorname{sen}^nx\,dx</span> y <span class="math">J_n=\int\cos^nx\,dx</span>:</p><div class="math-display" id="eq:c10-reduccion">I_n=-\frac1n\operatorname{sen}^{n-1}x\cos x+\frac{n-1}{n}I_{n-2},\qquad J_n=\frac1n\cos^{n-1}x\operatorname{sen}x+\frac{n-1}{n}J_{n-2}.\tag{10.3}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-reduccion">Proposición 10.5</a></summary><p>Se escribe <span class="math">\operatorname{sen}^nx=\operatorname{sen}^{n-1}x\cdot\operatorname{sen}x</span> y se integra por partes con <span class="math">u=\operatorname{sen}^{n-1}x</span>, <span class="math">dv=\operatorname{sen}x\,dx</span>, de modo que <span class="math">du=(n-1)\operatorname{sen}^{n-2}x\cos x\,dx</span> y <span class="math">v=-\cos x</span>:</p><div class="math-display">I_n=-\operatorname{sen}^{n-1}x\cos x+(n-1)\int\operatorname{sen}^{n-2}x\cos^2x\,dx.</div><p>Con <span class="math">\cos^2x=1-\operatorname{sen}^2x</span>, la última integral es <span class="math">I_{n-2}-I_n</span>. Queda <span class="math">I_n=-\operatorname{sen}^{n-1}x\cos x+(n-1)I_{n-2}-(n-1)I_n</span>, y pasando <span class="math">(n-1)I_n</span> al lado izquierdo, <span class="math">n\,I_n=-\operatorname{sen}^{n-1}x\cos x+(n-1)I_{n-2}</span>. La de <span class="math">J_n</span> es igual, con <span class="math">u=\cos^{n-1}x</span> y <span class="math">dv=\cos x\,dx</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="c10-ej-reduccion"><p class="enunciado-t"><b>Ejemplo 10.6</b> <span class="nombre">(la cuarta potencia del seno)</span></p><p><span class="math">I_4=-\frac14\operatorname{sen}^3x\cos x+\frac34I_2</span> e <span class="math">I_2=-\frac12\operatorname{sen}x\cos x+\frac12x</span>, así que</p><div class="math-display">\int\operatorname{sen}^4x\,dx=\frac{3x}8-\frac14\operatorname{sen}^3x\cos x-\frac38\operatorname{sen}x\cos x+C.</div><p>En el intervalo <span class="math">[0,\pi/2]</span> el término de borde se anula (<span class="math">\operatorname{sen}0=\cos\frac\pi2=0</span>) y la fórmula queda <span class="math">W_n=\frac{n-1}{n}W_{n-2}</span> para <span class="math">W_n=\int_0^{\pi/2}\operatorname{sen}^nx\,dx</span>. Con <span class="math">W_0=\frac\pi2</span>: <span class="math">W_4=\frac34\cdot\frac12\cdot\frac\pi2=\frac{3\pi}{16}</span>. Son las <b>integrales de Wallis</b> (<i>Wallis integrals</i>).</p></div><figure class="fig fig-flujo" id="10-diagrama-4"><div class="lienzo"><svg viewBox="0 0 800 330" style="min-width:680px" role="img" aria-label="Dos cadenas de la fórmula de reducción. Arriba, I5 pasa a I3 con el factor 4 quintos, I3 pasa a I1 con el factor 2 tercios, e I1 es la integral de seno, menos coseno de x. Abajo, I4 pasa a I2 con el factor 3 cuartos, I2 pasa a I0 con el factor un medio, e I0 es la integral de dx, igual a x. Cada flecha deja un término de borde. A la derecha, los valores en el intervalo de 0 a pi medios, donde los bordes se anulan: W5 igual a 4 quintos por 2 tercios por 1, igual a 8 quinceavos; W4 igual a 3 cuartos por un medio por pi medios, igual a 3 pi dieciseisavos.">
+<defs><marker id="m10-d4-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20.0" y="26.0" class="t t-s t-b k-tra">La escalera de la reducción: cada paso baja el exponente en 2</text>
+<rect x="40.0" y="70.0" width="100.0" height="40.0" rx="8" class="caja c-fis"/>
+<text x="90.0" y="96.0" class="t t-mono t-b" text-anchor="middle">I5</text>
+<path d="M142.0 90.0 L198.0 108.0" class="ln" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#m10-d4-a)"/>
+<text x="170.0" y="76.0" class="t t-s t-mono" text-anchor="middle" style="fill:var(--warm)">×4/5</text>
+<text x="170.0" y="122.0" class="t t-xs t-m" text-anchor="middle">+ borde</text>
+<rect x="200.0" y="88.0" width="100.0" height="40.0" rx="8" class="caja c-fis"/>
+<text x="250.0" y="114.0" class="t t-mono t-b" text-anchor="middle">I3</text>
+<path d="M302.0 108.0 L358.0 126.0" class="ln" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#m10-d4-a)"/>
+<text x="330.0" y="94.0" class="t t-s t-mono" text-anchor="middle" style="fill:var(--warm)">×2/3</text>
+<text x="330.0" y="140.0" class="t t-xs t-m" text-anchor="middle">+ borde</text>
+<rect x="360.0" y="106.0" width="100.0" height="40.0" rx="8" class="caja c-enl"/>
+<text x="410.0" y="132.0" class="t t-mono t-b" text-anchor="middle">I1</text>
+<text x="410.0" y="168.0" class="t t-s t-mono k-enl" text-anchor="middle">∫ sen x dx = −cos x</text>
+<rect x="520.0" y="80.0" width="260.0" height="46.0" rx="8" class="caja"/>
+<text x="650.0" y="109.0" class="t t-s t-mono t-b" text-anchor="middle">W₅ = (4/5)(2/3)·1 = 8/15</text>
+<rect x="40.0" y="200.0" width="100.0" height="40.0" rx="8" class="caja c-fis"/>
+<text x="90.0" y="226.0" class="t t-mono t-b" text-anchor="middle">I4</text>
+<path d="M142.0 220.0 L198.0 238.0" class="ln" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#m10-d4-a)"/>
+<text x="170.0" y="206.0" class="t t-s t-mono" text-anchor="middle" style="fill:var(--warm)">×3/4</text>
+<text x="170.0" y="252.0" class="t t-xs t-m" text-anchor="middle">+ borde</text>
+<rect x="200.0" y="218.0" width="100.0" height="40.0" rx="8" class="caja c-fis"/>
+<text x="250.0" y="244.0" class="t t-mono t-b" text-anchor="middle">I2</text>
+<path d="M302.0 238.0 L358.0 256.0" class="ln" style="stroke:var(--warm);stroke-width:1.8" marker-end="url(#m10-d4-a)"/>
+<text x="330.0" y="224.0" class="t t-s t-mono" text-anchor="middle" style="fill:var(--warm)">×1/2</text>
+<text x="330.0" y="270.0" class="t t-xs t-m" text-anchor="middle">+ borde</text>
+<rect x="360.0" y="236.0" width="100.0" height="40.0" rx="8" class="caja c-enl"/>
+<text x="410.0" y="262.0" class="t t-mono t-b" text-anchor="middle">I0</text>
+<text x="410.0" y="298.0" class="t t-s t-mono k-enl" text-anchor="middle">∫ dx = x</text>
+<rect x="520.0" y="210.0" width="260.0" height="46.0" rx="8" class="caja"/>
+<text x="650.0" y="239.0" class="t t-s t-mono t-b" text-anchor="middle">W₄ = (3/4)(1/2)(π/2) = 3π/16</text>
+<text x="650.0" y="304.0" class="t t-s t-m" text-anchor="middle">en [0, π/2] los bordes valen 0</text>
+</svg></div><figcaption><b>La escalera de la reducción.</b> Dos cadenas: <span class="math">I_5\to I_3\to I_1</span>, que termina en <span class="math">\int\operatorname{sen}x\,dx=-\cos x</span>, e <span class="math">I_4\to I_2\to I_0</span>, que termina en <span class="math">\int dx=x</span>. Cada flecha multiplica por <span class="math">\frac{n-1}{n}</span> y deja un término de borde. En <span class="math">[0,\pi/2]</span> los bordes se anulan y solo quedan los factores: <span class="math">W_4=\frac34\cdot\frac12\cdot\frac\pi2</span> y <span class="math">W_5=\frac45\cdot\frac23\cdot1</span>.</figcaption></figure><div class="lab" id="10-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Fórmula de reducción paso a paso: baja el exponente de ∫ senⁿ x dx con cada clic y mira la cadena de integrales hasta una conocida</h3></div><p class="hint">Elige el exponente <span class="math">n</span> entre 1 y 10 y si quieres la integral indefinida o la de Wallis entre <span class="math">0</span> y <span class="math">\pi/2</span>. Cada clic en «Bajar el exponente» aplica la fórmula una vez: la escalera de la gráfica muestra el área de <span class="math">\operatorname{sen}^kx</span> en <span class="math">[0,\pi/2]</span> para cada <span class="math">k</span> visitado, y la lectura escribe la cadena con sus coeficientes. Al llegar a <span class="math">I_0</span> o <span class="math">I_1</span>, la lectura arma la primitiva completa y su valor en <span class="math">[0,\pi/2]</span>.</p><div class="ctls">
+  <label class="ctl">Exponente n <output id="c10d-n-o"></output>
+    <input id="c10d-n" type="range" min="1" max="10" step="1" value="6"></label>
+</div>
+<div class="opciones">
+  <label>Qué integral
+    <select id="c10d-modo"><option value="ind" selected>indefinida: ∫ senⁿx dx</option><option value="wal">de Wallis: ∫ senⁿx dx entre 0 y π/2</option></select></label>
+</div>
+<div class="btns">
+  <button type="button" id="c10d-bajar" class="primary">Bajar el exponente</button>
+  <button type="button" id="c10d-ini">Reiniciar</button>
+</div>
+<canvas id="c10d-cc" role="img" aria-label="Las curvas seno a la k de x entre 0 y pi medios para cada exponente k visitado; la del exponente actual, con su área sombreada. Cuanto mayor el exponente, más se pega la curva al eje salvo cerca de pi medios."></canvas>
+<canvas id="c10d-cb" role="img" aria-label="Escalera de barras: el área de seno a la k entre 0 y pi medios, para k de 0 a 10. Las barras de los exponentes visitados están resaltadas y unidas por flechas de bajada."></canvas>
+<div class="legend"><span><i style="background:var(--accent)"></i>senᵏx del paso actual</span><span><i style="background:var(--muted)"></i>exponentes ya visitados</span><span><i style="background:var(--good)"></i>Wₖ = ∫₀^(π/2) senᵏx dx</span></div>
+<div class="readout texto" id="c10d-out" aria-live="polite"></div></div></section>
+<section><h2>Integrales trigonométricas y sustituciones trigonométricas</h2><div class="prose"><p>Un producto <span class="math">\int\operatorname{sen}^mx\cos^nx\,dx</span> se resuelve con la identidad <span class="math">\operatorname{sen}^2x+\cos^2x=1</span> y una sustitución, según la paridad de los exponentes.</p><ul><li><b>Un exponente impar.</b> Se aparta un factor del impar y el resto se pasa a la otra función. En <span class="math">\int\operatorname{sen}^3x\cos^2x\,dx=\int(1-\cos^2x)\cos^2x\operatorname{sen}x\,dx</span>, con <span class="math">u=\cos x</span> y <span class="math">du=-\operatorname{sen}x\,dx</span>, queda <span class="math">-\int(u^2-u^4)\,du=-\frac{\cos^3x}3+\frac{\cos^5x}5+C</span>.</li><li><b>Los dos pares.</b> Se bajan los exponentes con las fórmulas del ángulo doble, <span class="math">\cos^2x=\frac{1+\cos2x}2</span> y <span class="math">\operatorname{sen}^2x=\frac{1-\cos2x}2</span>. Así, <span class="math">\int\cos^2x\,dx=\frac x2+\frac{\operatorname{sen}2x}4+C</span>.</li></ul><p>Con <span class="math">\tan x</span> y <span class="math">\sec x=1/\cos x</span> las ideas son parecidas, porque <span class="math">(\tan x)'=\sec^2x</span> y <span class="math">1+\tan^2x=\sec^2x</span>. Una que conviene conocer es <span class="math">\int\sec x\,dx=\ln|\sec x+\tan x|+C</span>, que se comprueba derivando.</p><p>La <b>sustitución trigonométrica</b> (<i>trigonometric substitution</i>) va en la dirección contraria: en lugar de quitar las funciones trigonométricas, las introduce. Una raíz <span class="math">\sqrt{a^2-x^2}</span> recuerda al teorema de Pitágoras: si <span class="math">x</span> es un cateto y <span class="math">a</span> la hipotenusa, la raíz es el otro cateto. Con <span class="math">x=a\operatorname{sen}\theta</span>, la raíz se vuelve <span class="math">a\cos\theta</span> y desaparece.</p><div class="tbl"><table><thead><tr><th>Raíz</th><th>Sustitución</th><th>Identidad que la quita</th></tr></thead><tbody><tr><td><span class="math">\sqrt{a^2-x^2}</span></td><td><span class="math">x=a\operatorname{sen}\theta</span>, <span class="math">\theta\in[-\frac\pi2,\frac\pi2]</span></td><td><span class="math">1-\operatorname{sen}^2\theta=\cos^2\theta</span></td></tr><tr><td><span class="math">\sqrt{a^2+x^2}</span></td><td><span class="math">x=a\tan\theta</span>, <span class="math">\theta\in(-\frac\pi2,\frac\pi2)</span></td><td><span class="math">1+\tan^2\theta=\sec^2\theta</span></td></tr><tr><td><span class="math">\sqrt{x^2-a^2}</span></td><td><span class="math">x=a\sec\theta</span>, <span class="math">\theta\in[0,\frac\pi2)</span> si <span class="math">x\ge a</span></td><td><span class="math">\sec^2\theta-1=\tan^2\theta</span></td></tr></tbody></table></div><p>El rango de <span class="math">\theta</span> se elige para que la sustitución sea invertible y la raíz quede con el signo correcto: en <span class="math">[-\pi/2,\pi/2]</span>, <span class="math">\cos\theta\ge0</span>, así que <span class="math">\sqrt{\cos^2\theta}=\cos\theta</span>.</p></div><figure class="fig fig-comparacion" id="10-diagrama-5"><div class="lienzo"><svg viewBox="0 0 820 330" style="min-width:720px" role="img" aria-label="Tres triángulos rectángulos con un ángulo theta. Primero: hipotenusa a, cateto opuesto x, cateto adyacente raíz de a cuadrado menos x cuadrado; sustitución x igual a a seno de theta. Segundo: catetos x opuesto y a adyacente, hipotenusa raíz de a cuadrado más x cuadrado; sustitución x igual a a tangente de theta. Tercero: hipotenusa x, cateto adyacente a, cateto opuesto raíz de x cuadrado menos a cuadrado; sustitución x igual a a secante de theta. Debajo de cada uno, la raíz convertida: a coseno de theta, a secante de theta y a tangente de theta.">
+<text x="20.0" y="26.0" class="t t-s t-b k-tra">Tres raíces, tres triángulos, tres sustituciones</text>
+<text x="120.0" y="58.0" class="t t-mono t-b" text-anchor="middle">√(a² − x²)</text>
+<path d="M40 230 L190 230 L190 100 Z" class="ln" style="fill:var(--c-red-s);stroke:var(--c-red);stroke-width:2"/>
+<rect x="178.0" y="218.0" width="12.0" height="12.0" rx="0" class="" style="fill:none;stroke:var(--ink);stroke-width:1"/>
+<path d="M74 230 A34 34 0 0 0 65.7 207.7" class="ln" style="fill:none;stroke:var(--ink)"/>
+<text x="84.0" y="222.0" class="t t-b">θ</text>
+<text x="105.0" y="155.0" class="t t-s t-mono t-b" text-anchor="end">a</text>
+<text x="198.0" y="169.0" class="t t-s t-mono t-b">x</text>
+<text x="115.0" y="250.0" class="t t-s t-mono t-b" text-anchor="middle">√(a² − x²)</text>
+<rect x="20.0" y="268.0" width="236.0" height="46.0" rx="8" class="caja c-red"/>
+<text x="138.0" y="287.0" class="t t-s t-mono t-b" text-anchor="middle">x = a sen θ</text>
+<text x="138.0" y="305.0" class="t t-s t-mono" text-anchor="middle">√(a² − x²) = a cos θ</text>
+<text x="382.0" y="58.0" class="t t-mono t-b" text-anchor="middle">√(a² + x²)</text>
+<path d="M302 230 L452 230 L452 100 Z" class="ln" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:2"/>
+<rect x="440.0" y="218.0" width="12.0" height="12.0" rx="0" class="" style="fill:none;stroke:var(--ink);stroke-width:1"/>
+<path d="M336 230 A34 34 0 0 0 327.7 207.7" class="ln" style="fill:none;stroke:var(--ink)"/>
+<text x="346.0" y="222.0" class="t t-b">θ</text>
+<text x="367.0" y="155.0" class="t t-s t-mono t-b" text-anchor="end">√(a² + x²)</text>
+<text x="460.0" y="169.0" class="t t-s t-mono t-b">x</text>
+<text x="377.0" y="250.0" class="t t-s t-mono t-b" text-anchor="middle">a</text>
+<rect x="282.0" y="268.0" width="236.0" height="46.0" rx="8" class="caja c-tra"/>
+<text x="400.0" y="287.0" class="t t-s t-mono t-b" text-anchor="middle">x = a tan θ</text>
+<text x="400.0" y="305.0" class="t t-s t-mono" text-anchor="middle">√(a² + x²) = a sec θ</text>
+<text x="644.0" y="58.0" class="t t-mono t-b" text-anchor="middle">√(x² − a²)</text>
+<path d="M564 230 L714 230 L714 100 Z" class="ln" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:2"/>
+<rect x="702.0" y="218.0" width="12.0" height="12.0" rx="0" class="" style="fill:none;stroke:var(--ink);stroke-width:1"/>
+<path d="M598 230 A34 34 0 0 0 589.7 207.7" class="ln" style="fill:none;stroke:var(--ink)"/>
+<text x="608.0" y="222.0" class="t t-b">θ</text>
+<text x="629.0" y="155.0" class="t t-s t-mono t-b" text-anchor="end">x</text>
+<text x="722.0" y="169.0" class="t t-s t-mono t-b">√(x² − a²)</text>
+<text x="639.0" y="250.0" class="t t-s t-mono t-b" text-anchor="middle">a</text>
+<rect x="544.0" y="268.0" width="236.0" height="46.0" rx="8" class="caja c-apl"/>
+<text x="662.0" y="287.0" class="t t-s t-mono t-b" text-anchor="middle">x = a sec θ</text>
+<text x="662.0" y="305.0" class="t t-s t-mono" text-anchor="middle">√(x² − a²) = a tan θ</text>
+</svg></div><figcaption><b>Tres triángulos, tres sustituciones.</b> En el primero, la hipotenusa es <span class="math">a</span>, el cateto opuesto a <span class="math">\theta</span> es <span class="math">x</span> y el adyacente, <span class="math">\sqrt{a^2-x^2}</span>: <span class="math">x=a\operatorname{sen}\theta</span>. En el segundo, los catetos son <span class="math">a</span> y <span class="math">x</span> y la hipotenusa <span class="math">\sqrt{a^2+x^2}</span>: <span class="math">x=a\tan\theta</span>. En el tercero, la hipotenusa es <span class="math">x</span> y un cateto <span class="math">a</span>: <span class="math">x=a\sec\theta</span>. Al final, el triángulo sirve para volver de <span class="math">\theta</span> a <span class="math">x</span>.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="c10-ej-circulo"><p class="enunciado-t"><b>Ejemplo 10.7</b> <span class="nombre">(el área del círculo)</span></p><p><span class="math">\int\sqrt{1-x^2}\,dx</span> con <span class="math">x=\operatorname{sen}\theta</span>, <span class="math">dx=\cos\theta\,d\theta</span>, <span class="math">\theta\in[-\pi/2,\pi/2]</span>:</p><div class="math-display">\int\cos^2\theta\,d\theta=\frac\theta2+\frac{\operatorname{sen}\theta\cos\theta}{2}+C=\frac{\operatorname{arcsen}x+x\sqrt{1-x^2}}{2}+C.</div><p>Con Barrow, <span class="math">\int_0^1\sqrt{1-x^2}\,dx=\frac{\pi/2}{2}=\frac\pi4</span>: un cuarto del área del círculo de radio 1, como debía ser.</p></div><div class="enunciado enunciado-ejemplo" id="c10-ej-tangente"><p class="enunciado-t"><b>Ejemplo 10.8</b> <span class="nombre">(una sustitución con tangente)</span></p><p><span class="math">\int\frac{dx}{(1+x^2)^{3/2}}</span> con <span class="math">x=\tan\theta</span>, <span class="math">dx=\sec^2\theta\,d\theta</span>: como <span class="math">(1+\tan^2\theta)^{3/2}=\sec^3\theta</span>, queda <span class="math">\int\cos\theta\,d\theta=\operatorname{sen}\theta+C</span>. En el triángulo de catetos <span class="math">1</span> y <span class="math">x</span>, <span class="math">\operatorname{sen}\theta=\frac{x}{\sqrt{1+x^2}}</span>, y esa es la primitiva.</p></div><div class="lab" id="10-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Arrastra el ángulo θ en el triángulo rectángulo y mira cómo la sustitución x = sen θ convierte √(1 − x²) en cos θ</h3></div><p class="hint">A la izquierda, un triángulo de hipotenusa 1 dentro del círculo unitario: arrastra el vértice o mueve <span class="math">\theta</span> entre <span class="math">-\pi/2</span> y <span class="math">\pi/2</span>. El cateto opuesto mide <span class="math">x=\operatorname{sen}\theta</span> y el adyacente, <span class="math">\sqrt{1-x^2}=\cos\theta</span>. A la derecha, la curva <span class="math">\sqrt{1-x^2}</span> con el área de <span class="math">0</span> a <span class="math">x</span> sombreada y su valor según la fórmula del ejemplo; las casillas muestran el sector circular y el triángulo que forman esa área. La lectura escribe la sustitución con los números del momento.</p><div class="ctls">
+  <label class="ctl">Ángulo θ (radianes) <output id="c10e-t-o"></output>
+    <input id="c10e-t" type="range" min="-1.57" max="1.57" step="0.01" value="0.7"></label>
+</div>
+<div class="opciones">
+  <label><span><input type="checkbox" id="c10e-sector" checked> mostrar el sector circular (área θ/2)</span></label>
+  <label><span><input type="checkbox" id="c10e-tri" checked> mostrar el triángulo (área x·√(1 − x²)/2)</span></label>
+</div>
+<div class="c10e-par">
+  <canvas id="c10e-ct" role="img" aria-label="Izquierda: el círculo unitario con un triángulo rectángulo de hipotenusa 1, ángulo theta en el origen, cateto vertical x igual a seno de theta en naranja y cateto horizontal raíz de 1 menos x cuadrado igual a coseno de theta en verde. El vértice sobre el círculo se arrastra."></canvas>
+  <canvas id="c10e-cg" role="img" aria-label="Derecha: la curva raíz de 1 menos x cuadrado, un semicírculo, con el área entre 0 y x sombreada. La región se parte en un sector circular de ángulo theta, en morado, y un triángulo de catetos x y raíz de 1 menos x cuadrado, en azul."></canvas>
+</div>
+<p class="hint">Arrastra el vértice del triángulo sobre el círculo de la izquierda, o usa el deslizador. Con θ negativo, x es negativo y el área cambia de signo.</p>
+<div class="legend"><span><i style="background:var(--warm)"></i>x = sen θ</span><span><i style="background:var(--good)"></i>√(1 − x²) = cos θ</span><span><i style="background:var(--c-tra)"></i>sector, θ/2</span><span><i style="background:var(--accent)"></i>triángulo, x√(1 − x²)/2</span></div>
+<div class="readout texto" id="c10e-out" aria-live="polite"></div>
+<style>
+[id="10-lab-5"] .c10e-par{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:560px){[id="10-lab-5"] .c10e-par{grid-template-columns:1fr}}
+</style></div></section>
+<section><h2>Funciones racionales: descomposición en fracciones simples</h2><div class="prose"><p>Toda <b>función racional</b> (<i>rational function</i>), un cociente <span class="math">P(x)/Q(x)</span> de polinomios, tiene primitiva elemental, y hay un algoritmo para encontrarla. Es la única familia grande de la que se puede decir eso sin reservas. La idea: partir el cociente en sumas de <b>fracciones simples</b> (<i>partial fractions</i>), cada una con primitiva conocida.</p><p><b>Paso 1: dividir.</b> Si <span class="math">\operatorname{gr}P\ge\operatorname{gr}Q</span>, la división de polinomios da <span class="math">P/Q=S+R/Q</span> con <span class="math">\operatorname{gr}R&lt;\operatorname{gr}Q</span>. El polinomio <span class="math">S</span> se integra término a término. La división y la factorización están en los capítulos de <a href="https://aaramirez.github.io/mate-funciones/06-polinomios.html" target="_blank" rel="noopener">polinomios</a> y de <a href="https://aaramirez.github.io/mate-funciones/07-funciones-racionales.html" target="_blank" rel="noopener">funciones racionales</a> de Funciones.</p><p><b>Paso 2: factorizar <span class="math">Q</span>.</b> Todo polinomio real se escribe como producto de factores lineales <span class="math">(x-r)</span> y cuadráticos irreducibles <span class="math">(x^2+px+q)</span>, con <span class="math">p^2-4q&lt;0</span>, posiblemente repetidos. Es una consecuencia del teorema fundamental del álgebra.</p><p><b>Paso 3: descomponer.</b> Este teorema de álgebra se enuncia aquí sin demostración; la prueba usa la división de polinomios y la identidad de Bézout.</p></div><div class="enunciado enunciado-teorema" id="c10-fracciones"><p class="enunciado-t"><b>Teorema 10.9</b> <span class="nombre">(descomposición en fracciones simples)</span></p><p>Si <span class="math">\operatorname{gr}R&lt;\operatorname{gr}Q</span>, la fracción <span class="math">R/Q</span> es una suma de términos, uno por cada potencia de cada factor de <span class="math">Q</span>: el factor <span class="math">(x-r)^k</span> aporta <span class="math">\dfrac{A_1}{x-r}+\dfrac{A_2}{(x-r)^2}+\dots+\dfrac{A_k}{(x-r)^k}</span>, y el factor <span class="math">(x^2+px+q)^k</span> aporta <span class="math">\dfrac{B_1x+C_1}{x^2+px+q}+\dots+\dfrac{B_kx+C_k}{(x^2+px+q)^k}</span>, con constantes reales únicas.</p></div><figure class="fig fig-comparacion" id="10-diagrama-6"><div class="lienzo"><svg viewBox="0 0 820 312" style="min-width:720px" role="img" aria-label="Tabla de cuatro filas: el factor del denominador, los términos que aporta y su primitiva. Factor lineal simple x menos r: A sobre x menos r, primitiva A por logaritmo del valor absoluto de x menos r. Factor lineal repetido k veces: A1 sobre x menos r más hasta Ak sobre x menos r a la k, que dan un logaritmo y potencias negativas. Factor cuadrático irreducible: Bx más C sobre el cuadrático, que da un logaritmo más un arcotangente. Cuadrático repetido: un término por cada potencia, que se rebajan con una fórmula de reducción.">
+<text x="20.0" y="26.0" class="t t-s t-b k-tra">Fracciones simples: qué aporta cada factor del denominador</text>
+<text x="120.0" y="60.0" class="t t-b k-red" text-anchor="middle">factor de Q(x)</text>
+<text x="395.0" y="60.0" class="t t-b k-tra" text-anchor="middle">términos que aporta</text>
+<text x="685.0" y="60.0" class="t t-b k-enl" text-anchor="middle">primitiva</text>
+<rect x="20.0" y="72.0" width="200.0" height="46.0" rx="6" class="caja c-red"/>
+<text x="120.0" y="100.0" class="t t-s t-mono t-b" text-anchor="middle">(x − r)</text>
+<rect x="230.0" y="72.0" width="330.0" height="46.0" rx="6" class="caja c-tra"/>
+<text x="395.0" y="100.0" class="t t-s t-mono" text-anchor="middle">A / (x − r)</text>
+<rect x="570.0" y="72.0" width="230.0" height="46.0" rx="6" class="caja c-enl"/>
+<text x="685.0" y="100.0" class="t t-s t-mono" text-anchor="middle">A ln|x − r|</text>
+<rect x="20.0" y="130.0" width="200.0" height="46.0" rx="6" class="caja c-red"/>
+<text x="120.0" y="158.0" class="t t-s t-mono t-b" text-anchor="middle">(x − r)ᵏ</text>
+<rect x="230.0" y="130.0" width="330.0" height="46.0" rx="6" class="caja c-tra"/>
+<text x="395.0" y="158.0" class="t t-s t-mono" text-anchor="middle">A₁/(x − r) + … + Aₖ/(x − r)ᵏ</text>
+<rect x="570.0" y="130.0" width="230.0" height="46.0" rx="6" class="caja c-enl"/>
+<text x="685.0" y="158.0" class="t t-s t-mono" text-anchor="middle">logaritmo y potencias negativas</text>
+<rect x="20.0" y="188.0" width="200.0" height="46.0" rx="6" class="caja c-red"/>
+<text x="120.0" y="216.0" class="t t-s t-mono t-b" text-anchor="middle">x² + px + q,  p² &lt; 4q</text>
+<rect x="230.0" y="188.0" width="330.0" height="46.0" rx="6" class="caja c-tra"/>
+<text x="395.0" y="216.0" class="t t-s t-mono" text-anchor="middle">(Bx + C) / (x² + px + q)</text>
+<rect x="570.0" y="188.0" width="230.0" height="46.0" rx="6" class="caja c-enl"/>
+<text x="685.0" y="216.0" class="t t-s t-mono" text-anchor="middle">logaritmo + arcotangente</text>
+<rect x="20.0" y="246.0" width="200.0" height="46.0" rx="6" class="caja c-red"/>
+<text x="120.0" y="274.0" class="t t-s t-mono t-b" text-anchor="middle">(x² + px + q)ᵏ</text>
+<rect x="230.0" y="246.0" width="330.0" height="46.0" rx="6" class="caja c-tra"/>
+<text x="395.0" y="274.0" class="t t-s t-mono" text-anchor="middle">(B₁x + C₁)/(…) + … + (Bₖx + Cₖ)/(…)ᵏ</text>
+<rect x="570.0" y="246.0" width="230.0" height="46.0" rx="6" class="caja c-enl"/>
+<text x="685.0" y="274.0" class="t t-s t-mono" text-anchor="middle">fórmula de reducción</text>
+</svg></div><figcaption><b>Qué aporta cada factor del denominador.</b> Cuatro filas: un factor lineal simple <span class="math">(x-r)</span> aporta <span class="math">\frac{A}{x-r}</span>, cuya primitiva es <span class="math">A\ln|x-r|</span>; uno repetido <span class="math">(x-r)^k</span> aporta términos hasta <span class="math">\frac{A_k}{(x-r)^k}</span>, que dan potencias negativas; uno cuadrático irreducible aporta <span class="math">\frac{Bx+C}{x^2+px+q}</span>, que da un logaritmo más un arcotangente; y uno cuadrático repetido, términos que se rebajan con una fórmula de reducción.</figcaption></figure><div class="prose"><p><b>Paso 4: integrar cada término.</b> Los dos primeros tipos son inmediatos. Para el cuadrático se completa el cuadrado, <span class="math">x^2+px+q=(x+\frac p2)^2+\beta^2</span>, y se separa el numerador en un múltiplo de la derivada del denominador más una constante: lo primero da un logaritmo y lo segundo, un arcotangente.</p><p>Las constantes se hallan igualando numeradores. Con factores lineales distintos hay un atajo: el <b>método de cubrir</b> (<i>cover-up method</i>), que se atribuye a Oliver Heaviside. Para hallar el coeficiente de <span class="math">\frac{A}{x-r}</span>, se tapa el factor <span class="math">(x-r)</span> en la fracción original y se evalúa lo que queda en <span class="math">x=r</span>.</p></div><figure class="fig fig-flujo" id="10-diagrama-7"><div class="lienzo"><svg viewBox="0 0 800 330" style="min-width:680px" role="img" aria-label="El método de cubrir para 1 sobre x menos 1 por x más 1. Primera fila: se tapa el factor x menos 1 con un recuadro sombreado y se evalúa lo que queda, 1 sobre x más 1, en x igual a 1: da un medio, el coeficiente A. Segunda fila: se tapa x más 1 y se evalúa 1 sobre x menos 1 en x igual a menos 1: da menos un medio, el coeficiente B. Abajo, el resultado: un medio sobre x menos 1 menos un medio sobre x más 1. Una nota: vale para factores lineales no repetidos.">
+<defs><marker id="m10-d7-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20.0" y="26.0" class="t t-s t-b k-tra">El método de cubrir: tapar un factor y evaluar en su raíz</text>
+<rect x="30.0" y="56.0" width="210.0" height="60.0" rx="8" class="caja"/>
+<text x="135.0" y="78.0" class="t t-mono t-b" text-anchor="middle">1</text>
+<path d="M60.0 86.0 L210.0 86.0" class="ln" style="stroke-width:1.5"/>
+<text x="100.0" y="106.0" class="t t-mono t-b" text-anchor="middle">(x − 1)</text>
+<text x="170.0" y="106.0" class="t t-mono t-b" text-anchor="middle">(x + 1)</text>
+<rect x="66.0" y="90.0" width="68.0" height="22.0" rx="4" class="" style="fill:var(--warm);opacity:.45"/>
+<path d="M244.0 86.0 L290.0 86.0" class="ln" marker-end="url(#m10-d7-a)"/>
+<text x="267.0" y="78.0" class="t t-xs t-m" text-anchor="middle">tapar</text>
+<rect x="294.0" y="64.0" width="140.0" height="44.0" rx="8" class="caja c-tra"/>
+<text x="364.0" y="92.0" class="t t-mono" text-anchor="middle">1 / (x + 1)</text>
+<path d="M438.0 86.0 L484.0 86.0" class="ln" marker-end="url(#m10-d7-a)"/>
+<text x="461.0" y="78.0" class="t t-xs t-mono t-m" text-anchor="middle">x = 1</text>
+<rect x="488.0" y="64.0" width="170.0" height="44.0" rx="8" class="caja c-enl"/>
+<text x="573.0" y="92.0" class="t t-s t-mono" text-anchor="middle">1/(1 + 1) = 1/2</text>
+<text x="680.0" y="92.0" class="t t-mono t-b k-enl">A = 1/2</text>
+<rect x="30.0" y="152.0" width="210.0" height="60.0" rx="8" class="caja"/>
+<text x="135.0" y="174.0" class="t t-mono t-b" text-anchor="middle">1</text>
+<path d="M60.0 182.0 L210.0 182.0" class="ln" style="stroke-width:1.5"/>
+<text x="100.0" y="202.0" class="t t-mono t-b" text-anchor="middle">(x − 1)</text>
+<text x="170.0" y="202.0" class="t t-mono t-b" text-anchor="middle">(x + 1)</text>
+<rect x="136.0" y="186.0" width="68.0" height="22.0" rx="4" class="" style="fill:var(--warm);opacity:.45"/>
+<path d="M244.0 182.0 L290.0 182.0" class="ln" marker-end="url(#m10-d7-a)"/>
+<text x="267.0" y="174.0" class="t t-xs t-m" text-anchor="middle">tapar</text>
+<rect x="294.0" y="160.0" width="140.0" height="44.0" rx="8" class="caja c-tra"/>
+<text x="364.0" y="188.0" class="t t-mono" text-anchor="middle">1 / (x − 1)</text>
+<path d="M438.0 182.0 L484.0 182.0" class="ln" marker-end="url(#m10-d7-a)"/>
+<text x="461.0" y="174.0" class="t t-xs t-mono t-m" text-anchor="middle">x = −1</text>
+<rect x="488.0" y="160.0" width="170.0" height="44.0" rx="8" class="caja c-enl"/>
+<text x="573.0" y="188.0" class="t t-s t-mono" text-anchor="middle">1/(−1 − 1) = −1/2</text>
+<text x="680.0" y="188.0" class="t t-mono t-b k-enl">B = −1/2</text>
+<rect x="150.0" y="252.0" width="500.0" height="44.0" rx="8" class="caja c-enl"/>
+<text x="400.0" y="280.0" class="t t-mono t-b" text-anchor="middle">1/((x − 1)(x + 1)) = (1/2)/(x − 1) − (1/2)/(x + 1)</text>
+<text x="400.0" y="318.0" class="t t-s t-m" text-anchor="middle">Vale para factores lineales sin repetir; con un factor repetido se igualan coeficientes.</text>
+</svg></div><figcaption><b>El método de cubrir, paso a paso.</b> Para <span class="math">\frac{1}{(x-1)(x+1)}</span>: se tapa <span class="math">(x-1)</span> con el dedo y se evalúa lo que queda en <span class="math">x=1</span>, <span class="math">\frac{1}{1+1}=\frac12</span>; se tapa <span class="math">(x+1)</span> y se evalúa en <span class="math">x=-1</span>, <span class="math">\frac{1}{-1-1}=-\frac12</span>. Resultado: <span class="math">\frac{1/2}{x-1}-\frac{1/2}{x+1}</span>. El método vale para factores lineales no repetidos; para los demás se igualan coeficientes.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="c10-ej-fracciones"><p class="enunciado-t"><b>Ejemplo 10.10</b> <span class="nombre">(tres descomposiciones)</span></p><p><b>(a) Lineales distintos.</b> Por el método de cubrir, <span class="math">\frac{1}{x^2-1}=\frac{1/2}{x-1}-\frac{1/2}{x+1}</span>, y <span class="math">\int\frac{dx}{x^2-1}=\frac12\ln\left|\frac{x-1}{x+1}\right|+C</span>. <b>(b) Un factor repetido.</b> <span class="math">\frac{1}{x^2(x-1)}=\frac{A}{x}+\frac{B}{x^2}+\frac{C}{x-1}</span> da <span class="math">1=Ax(x-1)+B(x-1)+Cx^2</span>. Con <span class="math">x=0</span>, <span class="math">B=-1</span>; con <span class="math">x=1</span>, <span class="math">C=1</span>; el coeficiente de <span class="math">x^2</span> da <span class="math">A+C=0</span>, así que <span class="math">A=-1</span>. Entonces <span class="math">\int\frac{dx}{x^2(x-1)}=-\ln|x|+\frac1x+\ln|x-1|+C</span>. <b>(c) Un cuadrático.</b> <span class="math">x^2+2x+5=(x+1)^2+4</span> no tiene raíces reales. Como <span class="math">2x+3=(2x+2)+1</span>,</p><div class="math-display">\int\frac{2x+3}{x^2+2x+5}\,dx=\ln(x^2+2x+5)+\frac12\arctan\frac{x+1}{2}+C.</div></div><div class="lab" id="10-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Descompón una fracción racional moviendo sus raíces y mira aparecer las fracciones simples</h3></div><p class="hint">La función es <span class="math">\frac{x+c}{(x-r_1)(x-r_2)(x-r_3)}</span>. Mueve las tres raíces del denominador y el número <span class="math">c</span> del numerador. La curva gruesa es la función; las tres curvas finas son sus fracciones simples <span class="math">\frac{A_i}{x-r_i}</span>, cada una con su asíntota vertical, y la casilla «sumar» dibuja su suma encima de la original. La lectura calcula cada <span class="math">A_i</span> por el método de cubrir y escribe la primitiva. Si dos raíces se juntan, la lectura avisa que aparece un factor repetido.</p><div class="ctls">
+  <label class="ctl">Raíz r₁ <output id="c10b-r1-o"></output>
+    <input id="c10b-r1" type="range" min="-4" max="4" step="0.25" value="-2"></label>
+  <label class="ctl">Raíz r₂ <output id="c10b-r2-o"></output>
+    <input id="c10b-r2" type="range" min="-4" max="4" step="0.25" value="0.5"></label>
+  <label class="ctl">Raíz r₃ <output id="c10b-r3-o"></output>
+    <input id="c10b-r3" type="range" min="-4" max="4" step="0.25" value="3"></label>
+  <label class="ctl">Numerador x + c, con c = <output id="c10b-c-o"></output>
+    <input id="c10b-c" type="range" min="-4" max="4" step="0.25" value="1"></label>
+</div>
+<div class="opciones"><label><span><input type="checkbox" id="c10b-suma" checked> sumar las tres fracciones simples (línea de puntos)</span></label></div>
+<canvas id="c10b-cv" role="img" aria-label="La función racional x más c sobre el producto de x menos r1, x menos r2 y x menos r3, en trazo grueso, con tres asíntotas verticales en las raíces. En trazo fino, las tres fracciones simples A i sobre x menos r i, cada una de un color. La suma de las tres, en línea de puntos, cae exactamente sobre la función."></canvas>
+<p class="hint">Junta dos raíces y mira qué pasa con los coeficientes: el método de cubrir deja de funcionar cuando un factor se repite.</p>
+<div class="legend"><span><i style="background:var(--ink)"></i>la función racional</span><span><i style="background:var(--accent)"></i>A₁/(x − r₁)</span><span><i style="background:var(--good)"></i>A₂/(x − r₂)</span><span><i style="background:var(--c-apl)"></i>A₃/(x − r₃)</span><span><i style="background:var(--warm)"></i>la suma</span></div>
+<div class="readout texto" id="c10b-out" aria-live="polite"></div></div></section>
+<section><h2>La sustitución universal z = tan(x/2)</h2><div class="prose"><p>Cuando el integrando es un cociente de expresiones con <span class="math">\operatorname{sen}x</span> y <span class="math">\cos x</span>, hay una sustitución que siempre lo convierte en una función racional, que el paso anterior sabe integrar. Por eso se llama <b>universal</b>; también <b>sustitución de Weierstrass</b> (<i>Weierstrass substitution</i>).</p></div><div class="enunciado enunciado-proposicion" id="c10-universal"><p class="enunciado-t"><b>Proposición 10.11</b> <span class="nombre">(las fórmulas de la sustitución universal)</span></p><p>Para <span class="math">x\in(-\pi,\pi)</span>, con <span class="math">z=\tan\frac x2</span>:</p><div class="math-display" id="eq:c10-universal">\operatorname{sen}x=\frac{2z}{1+z^2},\qquad\cos x=\frac{1-z^2}{1+z^2},\qquad dx=\frac{2\,dz}{1+z^2}.\tag{10.4}</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-universal">Proposición 10.11</a></summary><p>Por el ángulo doble, <span class="math">\operatorname{sen}x=2\operatorname{sen}\frac x2\cos\frac x2=2\tan\frac x2\cos^2\frac x2</span> y <span class="math">\cos x=\cos^2\frac x2-\operatorname{sen}^2\frac x2=\cos^2\frac x2\bigl(1-\tan^2\frac x2\bigr)</span>. Como <span class="math">\cos^2\frac x2=\frac{1}{1+\tan^2(x/2)}=\frac1{1+z^2}</span>, salen las dos primeras. Para la tercera, <span class="math">x=2\arctan z</span> en <span class="math">(-\pi,\pi)</span>, y <span class="math">\frac{dx}{dz}=\frac{2}{1+z^2}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="10-diagrama-8"><div class="lienzo"><svg viewBox="0 0 800 380" style="min-width:680px" role="img" aria-label="Círculo unitario con centro O. Un punto P en el círculo, de coordenadas coseno de x y seno de x, forma el ángulo x en el centro. La recta que une P con el punto menos 1, 0 del círculo forma con el eje horizontal el ángulo x medios, y corta al eje vertical en la altura z, igual a tangente de x medios. A la derecha, las fórmulas: seno de x igual a 2z sobre 1 más z cuadrado, coseno de x igual a 1 menos z cuadrado sobre 1 más z cuadrado, y dx igual a 2 dz sobre 1 más z cuadrado. Cada z real da un punto del círculo, salvo menos 1, 0.">
+<text x="20.0" y="26.0" class="t t-s t-b k-tra">z = tan(x/2): la pendiente desde (−1, 0) hasta el punto del ángulo x</text>
+<path d="M41.0 205.0 L419.0 205.0" class="ln" style="stroke-width:1.2"/>
+<path d="M230.0 373.0 L230.0 30.0" class="ln" style="stroke-width:1.2"/>
+<circle cx="230.0" cy="205.0" r="140" style="fill:none;stroke:var(--muted);stroke-width:1.6"/>
+<path d="M230.0 205.0 L289.2 78.1" class="ln" style="stroke:var(--ink);stroke-width:2"/>
+<path d="M90.0 205.0 L306.0 67.4" class="ln" style="stroke:var(--accent);stroke-width:2.4"/>
+<path d="M274.8 205.0 A44.8 44.8 0 0 0 248.9 164.4" class="ln" style="fill:none;stroke:var(--c-tra);stroke-width:2"/>
+<text x="280.4" y="186.8" class="t t-b k-tra">x</text>
+<path d="M148.8 205.0 A58.8 58.8 0 0 0 139.6 173.4" class="ln" style="fill:none;stroke:var(--accent);stroke-width:2"/>
+<text x="160.0" y="195.2" class="t t-s t-b k-red">x/2</text>
+<circle cx="289.2" cy="78.1" r="6" style="fill:var(--warm)"/>
+<text x="299.2" y="72.1" class="t t-s t-mono">P = (cos x, sen x)</text>
+<circle cx="90.0" cy="205.0" r="5" style="fill:var(--ink)"/>
+<text x="82.0" y="223.0" class="t t-s t-mono" text-anchor="end">(−1, 0)</text>
+<circle cx="230.0" cy="115.8" r="6" style="fill:var(--accent)"/>
+<text x="222.0" y="107.8" class="t t-s t-mono t-b k-red" text-anchor="end">z = tan(x/2)</text>
+<text x="236.0" y="221.0" class="t t-s t-m">O</text>
+<rect x="470.0" y="90.0" width="310.0" height="210.0" rx="10" class="caja"/>
+<text x="625.0" y="124.0" class="t t-mono t-b" text-anchor="middle">sen x = 2z / (1 + z²)</text>
+<text x="625.0" y="158.0" class="t t-mono t-b" text-anchor="middle">cos x = (1 − z²) / (1 + z²)</text>
+<text x="625.0" y="192.0" class="t t-mono t-b" text-anchor="middle">dx = 2 dz / (1 + z²)</text>
+<text x="625.0" y="230.0" class="t t-s t-m" text-anchor="middle">ángulo inscrito: mitad del central</text>
+<text x="625.0" y="250.0" class="t t-s t-m" text-anchor="middle">cada z real da un punto del círculo,</text>
+<text x="625.0" y="268.0" class="t t-s t-m" text-anchor="middle">salvo (−1, 0), que sería x = π</text>
+</svg></div><figcaption><b>La sustitución universal en el círculo.</b> Un punto <span class="math">(\cos x,\operatorname{sen}x)</span> del círculo unitario forma el ángulo <span class="math">x</span> en el centro. La recta que lo une con <span class="math">(-1,0)</span> forma el ángulo <span class="math">x/2</span> con el eje horizontal (ángulo inscrito), así que su pendiente es <span class="math">z=\tan(x/2)</span>, y corta al eje vertical a la altura <span class="math">z</span>. Cada <span class="math">z</span> real da un punto del círculo, salvo <span class="math">(-1,0)</span>: por eso las coordenadas resultan fracciones de <span class="math">z</span>.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="c10-ej-universal"><p class="enunciado-t"><b>Ejemplo 10.12</b> <span class="nombre">(dos integrales con z = tan(x/2))</span></p><p><b>(a)</b> <span class="math">\int\frac{dx}{1+\cos x}</span>: como <span class="math">1+\cos x=\frac{2}{1+z^2}</span>, queda <span class="math">\int\frac{1+z^2}{2}\cdot\frac{2\,dz}{1+z^2}=\int dz=\tan\frac x2+C</span>. <b>(b)</b> <span class="math">\int\frac{dx}{2+\cos x}</span>: como <span class="math">2+\cos x=\frac{3+z^2}{1+z^2}</span>, queda <span class="math">\int\frac{2\,dz}{3+z^2}=\frac{2}{\sqrt3}\arctan\frac{z}{\sqrt3}+C=\frac{2}{\sqrt3}\arctan\frac{\tan(x/2)}{\sqrt3}+C</span>.</p></div><div class="prose"><p>Hay una trampa en (b). La fórmula vale en <span class="math">(-\pi,\pi)</span>, donde <span class="math">\tan\frac x2</span> es continua. Si se usa con Barrow en <span class="math">[0,2\pi]</span> sale <span class="math">0-0=0</span>, absurdo para una función positiva; el valor correcto es <span class="math">\frac{2\pi}{\sqrt3}\approx3{,}628</span>. En <span class="math">x=\pi</span> la primitiva salta, y una primitiva con un salto no es primitiva en todo el intervalo. Por eso SymPy devuelve esta integral con un término extra, <span class="math">\frac{2\pi}{\sqrt3}\bigl\lfloor\frac{x-\pi}{2\pi}\bigr\rfloor</span>, que compensa los saltos y la hace continua en toda la recta.</p><p>La sustitución es universal pero rara vez es la más corta. Para <span class="math">\int\operatorname{sen}x\cos x\,dx</span> funciona, pero <span class="math">u=\operatorname{sen}x</span> resuelve lo mismo en una línea. Se usa cuando las identidades no alcanzan.</p></div></section>
+<section><h2>Algunas funciones irracionales</h2><div class="prose"><p>Las raíces se quitan con una sustitución que las vuelve variables. Si el integrando es racional en <span class="math">x</span> y en <span class="math">\sqrt[n]{ax+b}</span>, el cambio <span class="math">t=\sqrt[n]{ax+b}</span> deja una función racional en <span class="math">t</span>.</p></div><div class="enunciado enunciado-ejemplo" id="c10-ej-irracional"><p class="enunciado-t"><b>Ejemplo 10.13</b> <span class="nombre">(dos raíces que desaparecen)</span></p><p><b>(a)</b> <span class="math">\int\frac{dx}{1+\sqrt x}</span>: con <span class="math">t=\sqrt x</span>, <span class="math">x=t^2</span>, <span class="math">dx=2t\,dt</span>, queda <span class="math">\int\frac{2t}{1+t}\,dt=\int\Bigl(2-\frac{2}{1+t}\Bigr)dt=2\sqrt x-2\ln(1+\sqrt x)+C</span>. <b>(b)</b> <span class="math">\int x\sqrt{x+1}\,dx</span>: con <span class="math">t=\sqrt{x+1}</span>, <span class="math">x=t^2-1</span>, <span class="math">dx=2t\,dt</span>, queda <span class="math">\int(t^2-1)\,t\cdot2t\,dt=\frac25t^5-\frac23t^3+C=\frac25(x+1)^{5/2}-\frac23(x+1)^{3/2}+C</span>.</p></div><div class="prose"><p>Con raíces de un polinomio de grado 2, <span class="math">\sqrt{ax^2+bx+c}</span>, se completa el cuadrado y se llega a una de las tres formas de la sustitución trigonométrica. Por ejemplo, <span class="math">\sqrt{x^2+2x+5}=\sqrt{(x+1)^2+4}</span> pide <span class="math">x+1=2\tan\theta</span>. Con grado 3 o más la historia cambia: <span class="math">\int\sqrt{1+x^3}\,dx</span> ya no tiene primitiva elemental.</p><p>Pafnuti Chebyshev resolvió en 1853 el caso de los <b>binomios diferenciales</b> (<i>binomial differentials</i>), <span class="math">\int x^m(a+bx^n)^p\,dx</span> con <span class="math">m</span>, <span class="math">n</span> y <span class="math">p</span> racionales: la primitiva es elemental exactamente cuando <span class="math">p</span>, <span class="math">\frac{m+1}{n}</span> o <span class="math">\frac{m+1}{n}+p</span> es un entero. Así, <span class="math">\int x^3\sqrt{1+x^4}\,dx</span> es elemental (<span class="math">\frac{3+1}{4}=1</span>) y vale <span class="math">\frac16(1+x^4)^{3/2}+C</span>, mientras <span class="math">\int\sqrt{1+x^3}\,dx</span> no (<span class="math">p=\frac12</span>, <span class="math">\frac13</span> y <span class="math">\frac56</span> no son enteros). Es el primer anuncio de la sección siguiente: hay primitivas que existen pero no se pueden escribir.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Cinco primitivas a mano, verificadas con SymPy</h3></div><p>Resuelve a mano, con las técnicas del capítulo, <span class="math">\int x\cos x\,dx</span> (partes), <span class="math">\int\operatorname{sen}x\cos x\,dx</span> (sustitución con <span class="math">u=\cos x</span>), <span class="math">\int\frac{dx}{x^2(x-1)}</span> (fracciones simples), <span class="math">\int\sqrt{1-x^2}\,dx</span> (trigonométrica) e <span class="math">\int x\sqrt{x+1}\,dx</span> (irracional). Después compáralas con SymPy. Si ya tienes la carpeta <code>calculo</code> del <a href="09-teorema-fundamental.html">capítulo 9</a>, entra y activa su entorno; si no, créala:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>mkdir $HOME\calculo</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd $HOME\calculo</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install sympy numpy scipy matplotlib</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>mkdir -p ~/calculo</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd ~/calculo</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install sympy numpy scipy matplotlib</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>tecnicas.py</code> dentro de <code>calculo</code>. Si tus primitivas tienen otra forma, cámbialas en la lista <code>casos</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Verifica con SymPy cinco primitivas hechas a mano.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python tecnicas.py</span>
+<span class="ln">"""</span>
+<span class="ln">import sympy as sp</span>
+<span class="ln"></span>
+<span class="ln">x = sp.symbols("x", positive=True)  # x &gt; 0 evita valores absolutos en los logaritmos</span>
+<span class="ln"></span>
+<span class="ln"># (nombre, integrando, tu primitiva hecha a mano)</span>
+<span class="ln">casos = [</span>
+<span class="ln">    ("partes",       x*sp.cos(x),        x*sp.sin(x) + sp.cos(x)),</span>
+<span class="ln">    ("sustitución",  sp.sin(x)*sp.cos(x), -sp.cos(x)**2/2),</span>
+<span class="ln">    ("fracciones",   1/(x**2*(x - 1)),   -sp.log(x) + 1/x + sp.log(x - 1)),</span>
+<span class="ln">    ("trigonométrica", sp.sqrt(1 - x**2), (x*sp.sqrt(1 - x**2) + sp.asin(x))/2),</span>
+<span class="ln">    ("irracional",   x*sp.sqrt(x + 1),   2*(x + 1)**sp.Rational(5, 2)/5 - 2*(x + 1)**sp.Rational(3, 2)/3),</span>
+<span class="ln">]</span>
+<span class="ln"></span>
+<span class="ln">for nombre, f, mia in casos:</span>
+<span class="ln">    deriva_bien = sp.simplify(sp.diff(mia, x) - f) == 0</span>
+<span class="ln">    de_sympy = sp.integrate(f, x)</span>
+<span class="ln">    diferencia = sp.simplify(mia - de_sympy)</span>
+<span class="ln">    print(f"{nombre}:")</span>
+<span class="ln">    print("   SymPy da      ", de_sympy)</span>
+<span class="ln">    print("   derivar la tuya devuelve f:", deriva_bien)</span>
+<span class="ln">    print("   tuya - SymPy =", diferencia)</span>
+<span class="ln"></span>
+<span class="ln"># Y una que no tiene primitiva elemental: el algoritmo de Risch lo demuestra</span>
+<span class="ln">r = sp.integrate(sp.exp(-x**2), x, risch=True)</span>
+<span class="ln">print("Risch con e^(-x^2):", r, "   no elemental:", type(r).__name__ == "NonElementaryIntegral")</span>
+<span class="ln">print("Sin risch=True:    ", sp.integrate(sp.exp(-x**2), x))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 30 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python tecnicas.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 tecnicas.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">partes:</span>
+<span class="ln">   SymPy da       x*sin(x) + cos(x)</span>
+<span class="ln">   derivar la tuya devuelve f: True</span>
+<span class="ln">   tuya - SymPy = 0</span>
+<span class="ln">sustitución:</span>
+<span class="ln">   SymPy da       sin(x)**2/2</span>
+<span class="ln">   derivar la tuya devuelve f: True</span>
+<span class="ln">   tuya - SymPy = -1/2</span>
+<span class="ln">fracciones:</span>
+<span class="ln">   SymPy da       -log(x) + log(x - 1) + 1/x</span>
+<span class="ln">   derivar la tuya devuelve f: True</span>
+<span class="ln">   tuya - SymPy = 0</span>
+<span class="ln">trigonométrica:</span>
+<span class="ln">   SymPy da       x*sqrt(1 - x**2)/2 + asin(x)/2</span>
+<span class="ln">   derivar la tuya devuelve f: True</span>
+<span class="ln">   tuya - SymPy = 0</span>
+<span class="ln">irracional:</span>
+<span class="ln">   SymPy da       2*x**2*sqrt(x + 1)/5 + 2*x*sqrt(x + 1)/15 - 4*sqrt(x + 1)/15</span>
+<span class="ln">   derivar la tuya devuelve f: True</span>
+<span class="ln">   tuya - SymPy = 0</span>
+<span class="ln">Risch con e^(-x^2): Integral(exp(-x**2), x)    no elemental: True</span>
+<span class="ln">Sin risch=True:     sqrt(pi)*erf(x)/2</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 22 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> las cinco primitivas derivan bien, pero en la sustitución SymPy da <span class="math">\frac{\operatorname{sen}^2x}{2}</span> y la tuya <span class="math">-\frac{\cos^2x}{2}</span>: difieren en la constante <span class="math">-\frac12</span>, porque <span class="math">\operatorname{sen}^2x+\cos^2x=1</span>. Las dos son correctas. En la irracional, SymPy escribe otra forma que, simplificada, es la misma función. Derivar es la verificación que vale siempre. La última línea es la sección siguiente: con <code>risch=True</code> SymPy <b>demuestra</b> que <span class="math">e^{-x^2}</span> no tiene primitiva elemental, y sin esa opción la expresa con la función especial <code>erf</code>.</p></div></section>
+<section><h2>Primitivas que no son elementales: e^(−x²) y sen x / x</h2><div class="prose"><p>Las <b>funciones elementales</b> (<i>elementary functions</i>) son las que se arman con polinomios, exponenciales, logaritmos, funciones trigonométricas y sus inversas, y raíces, usando sumas, productos, cocientes y composiciones. Su derivada siempre es elemental. Su primitiva, no siempre.</p><p>La función <span class="math">e^{-x^2}</span> es continua en toda la recta, así que el <a href="09-teorema-fundamental.html">capítulo 9</a> garantiza que tiene primitiva: <span class="math">\int_0^xe^{-t^2}\,dt</span>. Lo que no existe es una fórmula elemental para ella. Joseph Liouville lo demostró en la década de 1830, con una teoría que muestra qué forma tendría que tener una primitiva elemental, si existiera, y prueba que en este caso no puede tenerla. Lo mismo pasa con <span class="math">\frac{\operatorname{sen}x}{x}</span>, <span class="math">\operatorname{sen}(x^2)</span>, <span class="math">\frac1{\ln x}</span>, <span class="math">\frac{e^x}{x}</span> y <span class="math">\sqrt{1-k^2\operatorname{sen}^2x}</span> (con <span class="math">0&lt;k&lt;1</span>). La demostración usa álgebra diferencial y no se hace en este curso.</p><p>Que no tengan fórmula no las vuelve inútiles: se les pone nombre y se estudian como funciones nuevas. Las dos del título son la <b>función error</b> (<i>error function</i>) y el <b>seno integral</b> (<i>sine integral</i>):</p><div class="math-display" id="eq:c10-especiales">\operatorname{erf}(x)=\frac{2}{\sqrt\pi}\int_0^xe^{-t^2}\,dt,\qquad\operatorname{Si}(x)=\int_0^x\frac{\operatorname{sen}t}{t}\,dt.\tag{10.5}</div><p>(En <span class="math">\operatorname{Si}</span>, el integrando vale <span class="math">1</span> en <span class="math">t=0</span>, su límite del <a href="02-limites.html">capítulo 2</a>.) Por el teorema fundamental, <span class="math">\operatorname{erf}'(x)=\frac{2}{\sqrt\pi}e^{-x^2}</span> y <span class="math">\operatorname{Si}'(x)=\frac{\operatorname{sen}x}{x}</span>. Sus valores se calculan con series o con integración numérica: <span class="math">\operatorname{erf}(1)\approx0{,}8427</span> y <span class="math">\operatorname{Si}(\pi)\approx1{,}8519</span>. Cuando <span class="math">x\to\infty</span>, <span class="math">\operatorname{erf}(x)\to1</span> y <span class="math">\operatorname{Si}(x)\to\frac\pi2</span>; son integrales impropias del <a href="12-integrales-impropias.html">capítulo 12</a>. El factor <span class="math">\frac2{\sqrt\pi}</span> hace que <span class="math">\operatorname{erf}</span> tienda a <span class="math">1</span>, y por eso la función error describe la campana de Gauss de <a href="https://aaramirez.github.io/mate-probabilidad/temario.html" target="_blank" rel="noopener">Probabilidad</a>.</p></div><figure class="fig fig-comparacion" id="10-diagrama-9"><div class="lienzo"><svg viewBox="0 0 820 360" style="min-width:720px" role="img" aria-label="Dos paneles. A la izquierda, la campana e a la menos x cuadrado entre menos 3 y 3, en azul, y su primitiva raíz de pi sobre 2 por erf de x, en verde, una curva en forma de S que pasa por el origen y se acerca a más y menos 0,886, marcadas con líneas de puntos. A la derecha, seno de x sobre x entre 0 y 15, en azul, que vale 1 en 0 y oscila con amplitud decreciente, y su primitiva Si de x, en verde, que sube hasta 1,852 en x igual a pi y oscila alrededor de pi medios, marcada con línea de puntos.">
+<text x="20.0" y="26.0" class="t t-s t-b k-tra">Primitivas que existen pero no son elementales</text>
+<path d="M50.0 98.7 L380.0 98.7" class="ln ln-d"/>
+<path d="M50.0 287.3 L380.0 287.3" class="ln ln-d"/>
+<path d="M50.0 193.0 L380.0 193.0" class="ln" style="stroke-width:1.1"/>
+<path d="M215.0 60.0 L215.0 310.0" class="ln" style="stroke-width:1.1"/>
+<path d="M111.9 190.0 L111.9 196.0" class="ln"/>
+<text x="111.9" y="208.0" class="t t-s t-mono t-m" text-anchor="middle">−2</text>
+<path d="M163.4 190.0 L163.4 196.0" class="ln"/>
+<text x="163.4" y="208.0" class="t t-s t-mono t-m" text-anchor="middle">−1</text>
+<path d="M266.6 190.0 L266.6 196.0" class="ln"/>
+<text x="266.6" y="208.0" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M318.1 190.0 L318.1 196.0" class="ln"/>
+<text x="318.1" y="208.0" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<path d="M369.7 190.0 L369.7 196.0" class="ln"/>
+<text x="369.7" y="208.0" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<path d="M212.0 299.4 L218.0 299.4" class="ln"/>
+<text x="209.0" y="303.4" class="t t-s t-mono t-m" text-anchor="end">−1</text>
+<path d="M212.0 246.2 L218.0 246.2" class="ln"/>
+<text x="209.0" y="250.2" class="t t-s t-mono t-m" text-anchor="end">−0,5</text>
+<path d="M212.0 139.8 L218.0 139.8" class="ln"/>
+<text x="209.0" y="143.8" class="t t-s t-mono t-m" text-anchor="end">0,5</text>
+<path d="M212.0 86.6 L218.0 86.6" class="ln"/>
+<text x="209.0" y="90.6" class="t t-s t-mono t-m" text-anchor="end">1</text>
+<text x="380.0" y="187.0" class="t t-s t-m" text-anchor="end">x</text>
+<path d="M50.0 193.0 L51.6 193.0 L53.3 193.0 L55.0 193.0 L56.6 193.0 L58.3 193.0 L59.9 193.0 L61.6 193.0 L63.2 193.0 L64.9 193.0 L66.5 193.0 L68.1 192.9 L69.8 192.9 L71.4 192.9 L73.1 192.9 L74.8 192.9 L76.4 192.9 L78.0 192.9 L79.7 192.9 L81.4 192.9 L83.0 192.8 L84.7 192.8 L86.3 192.8 L88.0 192.7 L89.6 192.7 L91.2 192.6 L92.9 192.6 L94.5 192.5 L96.2 192.5 L97.8 192.4 L99.5 192.3 L101.2 192.2 L102.8 192.0 L104.5 191.9 L106.1 191.7 L107.8 191.6 L109.4 191.4 L111.1 191.2 L112.7 190.9 L114.4 190.6 L116.0 190.3 L117.7 190.0 L119.3 189.6 L120.9 189.2 L122.6 188.7 L124.2 188.2 L125.9 187.6 L127.5 187.0 L129.2 186.3 L130.8 185.6 L132.5 184.8 L134.2 183.9 L135.8 182.9 L137.4 181.9 L139.1 180.8 L140.8 179.6 L142.4 178.3 L144.1 177.0 L145.7 175.5 L147.3 174.0 L149.0 172.3 L150.6 170.6 L152.3 168.7 L153.9 166.8 L155.6 164.8 L157.2 162.6 L158.9 160.4 L160.6 158.1 L162.2 155.7 L163.9 153.2 L165.5 150.7 L167.2 148.0 L168.8 145.3 L170.5 142.6 L172.1 139.7 L173.8 136.9 L175.4 134.0 L177.0 131.1 L178.7 128.2 L180.3 125.3 L182.0 122.3 L183.6 119.5 L185.3 116.6 L186.9 113.8 L188.6 111.1 L190.2 108.5 L191.9 105.9 L193.6 103.5 L195.2 101.2 L196.8 99.0 L198.5 97.0 L200.1 95.1 L201.8 93.3 L203.5 91.8 L205.1 90.4 L206.8 89.3 L208.4 88.3 L210.1 87.6 L211.7 87.0 L213.3 86.7 L215.0 86.6 L216.7 86.7 L218.3 87.0 L220.0 87.6 L221.6 88.3 L223.2 89.3 L224.9 90.4 L226.6 91.8 L228.2 93.3 L229.8 95.1 L231.5 97.0 L233.2 99.0 L234.8 101.2 L236.4 103.5 L238.1 105.9 L239.7 108.5 L241.4 111.1 L243.0 113.8 L244.7 116.6 L246.3 119.5 L248.0 122.3 L249.7 125.3 L251.3 128.2 L252.9 131.1 L254.6 134.0 L256.2 136.9 L257.9 139.7 L259.6 142.6 L261.2 145.3 L262.9 148.0 L264.5 150.7 L266.1 153.2 L267.8 155.7 L269.5 158.1 L271.1 160.4 L272.8 162.6 L274.4 164.8 L276.1 166.8 L277.7 168.7 L279.4 170.6 L281.0 172.3 L282.7 174.0 L284.3 175.5 L286.0 177.0 L287.6 178.3 L289.2 179.6 L290.9 180.8 L292.6 181.9 L294.2 182.9 L295.8 183.9 L297.5 184.8 L299.2 185.6 L300.8 186.3 L302.4 187.0 L304.1 187.6 L305.8 188.2 L307.4 188.7 L309.0 189.2 L310.7 189.6 L312.3 190.0 L314.0 190.3 L315.6 190.6 L317.3 190.9 L318.9 191.2 L320.6 191.4 L322.2 191.6 L323.9 191.7 L325.5 191.9 L327.2 192.0 L328.8 192.2 L330.5 192.3 L332.1 192.4 L333.8 192.5 L335.4 192.5 L337.1 192.6 L338.7 192.6 L340.4 192.7 L342.0 192.7 L343.7 192.8 L345.4 192.8 L347.0 192.8 L348.7 192.9 L350.3 192.9 L351.9 192.9 L353.6 192.9 L355.2 192.9 L356.9 192.9 L358.5 192.9 L360.2 192.9 L361.9 192.9 L363.5 193.0 L365.1 193.0 L366.8 193.0 L368.4 193.0 L370.1 193.0 L371.8 193.0 L373.4 193.0 L375.1 193.0 L376.7 193.0 L378.4 193.0 L380.0 193.0" class="ln" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<path d="M50.0 287.3 L51.6 287.3 L53.3 287.3 L55.0 287.3 L56.6 287.3 L58.3 287.3 L59.9 287.3 L61.6 287.3 L63.2 287.3 L64.9 287.3 L66.5 287.3 L68.1 287.3 L69.8 287.3 L71.4 287.3 L73.1 287.2 L74.8 287.2 L76.4 287.2 L78.0 287.2 L79.7 287.2 L81.4 287.2 L83.0 287.2 L84.7 287.2 L86.3 287.2 L88.0 287.2 L89.6 287.2 L91.2 287.2 L92.9 287.2 L94.5 287.2 L96.2 287.2 L97.8 287.1 L99.5 287.1 L101.2 287.1 L102.8 287.1 L104.5 287.0 L106.1 287.0 L107.8 287.0 L109.4 286.9 L111.1 286.8 L112.7 286.8 L114.4 286.7 L116.0 286.6 L117.7 286.5 L119.3 286.4 L120.9 286.3 L122.6 286.2 L124.2 286.1 L125.9 285.9 L127.5 285.7 L129.2 285.5 L130.8 285.3 L132.5 285.0 L134.2 284.8 L135.8 284.4 L137.4 284.1 L139.1 283.7 L140.8 283.3 L142.4 282.9 L144.1 282.4 L145.7 281.9 L147.3 281.3 L149.0 280.6 L150.6 279.9 L152.3 279.2 L153.9 278.4 L155.6 277.5 L157.2 276.6 L158.9 275.6 L160.6 274.5 L162.2 273.3 L163.9 272.1 L165.5 270.8 L167.2 269.4 L168.8 267.9 L170.5 266.4 L172.1 264.7 L173.8 262.9 L175.4 261.1 L177.0 259.2 L178.7 257.1 L180.3 255.0 L182.0 252.8 L183.6 250.5 L185.3 248.1 L186.9 245.6 L188.6 243.0 L190.2 240.4 L191.9 237.6 L193.6 234.8 L195.2 231.9 L196.8 228.9 L198.5 225.9 L200.1 222.8 L201.8 219.6 L203.5 216.4 L205.1 213.2 L206.8 209.9 L208.4 206.5 L210.1 203.2 L211.7 199.8 L213.3 196.4 L215.0 193.0 L216.7 189.6 L218.3 186.2 L220.0 182.8 L221.6 179.4 L223.2 176.1 L224.9 172.8 L226.6 169.5 L228.2 166.3 L229.8 163.2 L231.5 160.1 L233.2 157.0 L234.8 154.0 L236.4 151.1 L238.1 148.3 L239.7 145.6 L241.4 142.9 L243.0 140.3 L244.7 137.9 L246.3 135.5 L248.0 133.2 L249.7 130.9 L251.3 128.8 L252.9 126.8 L254.6 124.9 L256.2 123.0 L257.9 121.3 L259.6 119.6 L261.2 118.0 L262.9 116.6 L264.5 115.2 L266.1 113.8 L267.8 112.6 L269.5 111.5 L271.1 110.4 L272.8 109.4 L274.4 108.4 L276.1 107.6 L277.7 106.8 L279.4 106.0 L281.0 105.3 L282.7 104.7 L284.3 104.1 L286.0 103.6 L287.6 103.1 L289.2 102.6 L290.9 102.2 L292.6 101.9 L294.2 101.5 L295.8 101.2 L297.5 100.9 L299.2 100.7 L300.8 100.5 L302.4 100.3 L304.1 100.1 L305.8 99.9 L307.4 99.8 L309.0 99.6 L310.7 99.5 L312.3 99.4 L314.0 99.3 L315.6 99.2 L317.3 99.2 L318.9 99.1 L320.6 99.1 L322.2 99.0 L323.9 99.0 L325.5 98.9 L327.2 98.9 L328.8 98.9 L330.5 98.8 L332.1 98.8 L333.8 98.8 L335.4 98.8 L337.1 98.8 L338.7 98.8 L340.4 98.8 L342.0 98.7 L343.7 98.7 L345.4 98.7 L347.0 98.7 L348.7 98.7 L350.3 98.7 L351.9 98.7 L353.6 98.7 L355.2 98.7 L356.9 98.7 L358.5 98.7 L360.2 98.7 L361.9 98.7 L363.5 98.7 L365.1 98.7 L366.8 98.7 L368.4 98.7 L370.1 98.7 L371.8 98.7 L373.4 98.7 L375.1 98.7 L376.7 98.7 L378.4 98.7 L380.0 98.7" class="ln" style="stroke:var(--good);stroke-width:2.6;fill:none"/>
+<text x="163.4" y="129.1" class="t t-s t-mono t-b k-red" text-anchor="end">e^(−x²)</text>
+<text x="377.4" y="122.8" class="t t-s t-mono t-b k-enl" text-anchor="end">(√π/2) erf(x) → 0,886</text>
+<text x="55.2" y="303.3" class="t t-xs t-mono t-m">−0,886</text>
+<path d="M451.2 109.9 L800.0 109.9" class="ln ln-d"/>
+<path d="M440.0 273.5 L800.0 273.5" class="ln" style="stroke-width:1.1"/>
+<path d="M451.2 60.0 L451.2 310.0" class="ln" style="stroke-width:1.1"/>
+<path d="M521.9 270.5 L521.9 276.5" class="ln"/>
+<text x="521.9" y="288.5" class="t t-s t-mono t-m" text-anchor="middle">π</text>
+<path d="M592.6 270.5 L592.6 276.5" class="ln"/>
+<text x="592.6" y="288.5" class="t t-s t-mono t-m" text-anchor="middle">2π</text>
+<path d="M663.3 270.5 L663.3 276.5" class="ln"/>
+<text x="663.3" y="288.5" class="t t-s t-mono t-m" text-anchor="middle">3π</text>
+<path d="M734.0 270.5 L734.0 276.5" class="ln"/>
+<text x="734.0" y="288.5" class="t t-s t-mono t-m" text-anchor="middle">4π</text>
+<path d="M448.2 221.5 L454.2 221.5" class="ln"/>
+<text x="445.2" y="225.5" class="t t-s t-mono t-m" text-anchor="end">0,5</text>
+<path d="M448.2 169.4 L454.2 169.4" class="ln"/>
+<text x="445.2" y="173.4" class="t t-s t-mono t-m" text-anchor="end">1</text>
+<path d="M448.2 117.3 L454.2 117.3" class="ln"/>
+<text x="445.2" y="121.3" class="t t-s t-mono t-m" text-anchor="end">1,5</text>
+<path d="M448.2 65.2 L454.2 65.2" class="ln"/>
+<text x="445.2" y="69.2" class="t t-s t-mono t-m" text-anchor="end">2</text>
+<text x="800.0" y="267.5" class="t t-s t-m" text-anchor="end">x</text>
+<path d="M451.2 169.4 L452.4 169.4 L453.6 169.6 L454.7 169.8 L455.9 170.1 L457.1 170.5 L458.2 171.0 L459.4 171.6 L460.6 172.3 L461.7 173.1 L462.9 173.9 L464.0 174.9 L465.2 175.9 L466.4 177.0 L467.5 178.2 L468.7 179.5 L469.9 180.8 L471.0 182.3 L472.2 183.8 L473.3 185.3 L474.5 186.9 L475.7 188.6 L476.8 190.4 L478.0 192.2 L479.1 194.1 L480.3 196.0 L481.5 198.0 L482.6 200.0 L483.8 202.1 L485.0 204.2 L486.1 206.4 L487.3 208.5 L488.4 210.8 L489.6 213.0 L490.8 215.3 L491.9 217.6 L493.1 219.9 L494.3 222.2 L495.4 224.5 L496.6 226.9 L497.8 229.2 L498.9 231.6 L500.1 233.9 L501.2 236.2 L502.4 238.6 L503.6 240.9 L504.7 243.2 L505.9 245.5 L507.1 247.7 L508.2 250.0 L509.4 252.2 L510.5 254.4 L511.7 256.5 L512.9 258.6 L514.0 260.7 L515.2 262.7 L516.4 264.7 L517.5 266.6 L518.7 268.5 L519.8 270.4 L521.0 272.1 L522.2 273.9 L523.3 275.5 L524.5 277.2 L525.6 278.7 L526.8 280.2 L528.0 281.6 L529.1 283.0 L530.3 284.3 L531.5 285.5 L532.6 286.7 L533.8 287.8 L535.0 288.8 L536.1 289.8 L537.3 290.7 L538.4 291.5 L539.6 292.3 L540.8 293.0 L541.9 293.6 L543.1 294.2 L544.2 294.6 L545.4 295.1 L546.6 295.4 L547.7 295.7 L548.9 295.9 L550.1 296.1 L551.2 296.1 L552.4 296.2 L553.5 296.1 L554.7 296.0 L555.9 295.9 L557.0 295.7 L558.2 295.4 L559.4 295.1 L560.5 294.8 L561.7 294.4 L562.9 293.9 L564.0 293.4 L565.2 292.9 L566.3 292.3 L567.5 291.7 L568.7 291.0 L569.8 290.3 L571.0 289.6 L572.1 288.8 L573.3 288.1 L574.5 287.3 L575.6 286.5 L576.8 285.6 L578.0 284.8 L579.1 283.9 L580.3 283.0 L581.5 282.1 L582.6 281.2 L583.8 280.3 L584.9 279.4 L586.1 278.5 L587.3 277.6 L588.4 276.7 L589.6 275.8 L590.8 274.9 L591.9 274.1 L593.1 273.2 L594.2 272.4 L595.4 271.5 L596.6 270.7 L597.7 269.9 L598.9 269.2 L600.0 268.4 L601.2 267.7 L602.4 267.0 L603.5 266.4 L604.7 265.7 L605.9 265.1 L607.0 264.6 L608.2 264.0 L609.4 263.5 L610.5 263.0 L611.7 262.6 L612.8 262.2 L614.0 261.8 L615.2 261.5 L616.3 261.2 L617.5 260.9 L618.6 260.7 L619.8 260.5 L621.0 260.4 L622.1 260.3 L623.3 260.2 L624.5 260.2 L625.6 260.2 L626.8 260.2 L628.0 260.3 L629.1 260.4 L630.3 260.5 L631.4 260.7 L632.6 260.9 L633.8 261.1 L634.9 261.4 L636.1 261.7 L637.2 262.0 L638.4 262.3 L639.6 262.7 L640.7 263.1 L641.9 263.5 L643.1 264.0 L644.2 264.4 L645.4 264.9 L646.5 265.4 L647.7 265.9 L648.9 266.4 L650.0 267.0 L651.2 267.5 L652.4 268.1 L653.5 268.7 L654.7 269.2 L655.9 269.8 L657.0 270.4 L658.2 271.0 L659.3 271.6 L660.5 272.1 L661.7 272.7 L662.8 273.3 L664.0 273.9 L665.1 274.4 L666.3 275.0 L667.5 275.5 L668.6 276.1 L669.8 276.6 L671.0 277.1 L672.1 277.6 L673.3 278.1 L674.5 278.5 L675.6 279.0 L676.8 279.4 L677.9 279.8 L679.1 280.2 L680.3 280.5 L681.4 280.9 L682.6 281.2 L683.8 281.5 L684.9 281.8 L686.1 282.0 L687.2 282.2 L688.4 282.4 L689.6 282.6 L690.7 282.7 L691.9 282.8 L693.0 282.9 L694.2 283.0 L695.4 283.0 L696.5 283.1 L697.7 283.0 L698.9 283.0 L700.0 282.9 L701.2 282.9 L702.4 282.7 L703.5 282.6 L704.7 282.5 L705.8 282.3 L707.0 282.1 L708.2 281.9 L709.3 281.6 L710.5 281.4 L711.7 281.1 L712.8 280.8 L714.0 280.5 L715.1 280.1 L716.3 279.8 L717.5 279.4 L718.6 279.1 L719.8 278.7 L721.0 278.3 L722.1 277.9 L723.3 277.5 L724.4 277.1 L725.6 276.7 L726.8 276.2 L727.9 275.8 L729.1 275.4 L730.2 274.9 L731.4 274.5 L732.6 274.1 L733.7 273.6 L734.9 273.2 L736.1 272.8 L737.2 272.4 L738.4 272.0 L739.5 271.6 L740.7 271.2 L741.9 270.8 L743.0 270.4 L744.2 270.0 L745.4 269.7 L746.5 269.3 L747.7 269.0 L748.9 268.7 L750.0 268.4 L751.2 268.1 L752.3 267.9 L753.5 267.6 L754.7 267.4 L755.8 267.2 L757.0 267.0 L758.2 266.8 L759.3 266.7 L760.5 266.5 L761.6 266.4 L762.8 266.3 L764.0 266.3 L765.1 266.2 L766.3 266.2 L767.5 266.2 L768.6 266.2 L769.8 266.2 L770.9 266.2 L772.1 266.3 L773.3 266.4 L774.4 266.5 L775.6 266.6 L776.8 266.7 L777.9 266.9 L779.1 267.1 L780.2 267.2 L781.4 267.4 L782.6 267.7 L783.7 267.9 L784.9 268.1 L786.0 268.4 L787.2 268.7 L788.4 268.9 L789.5 269.2 L790.7 269.5 L791.9 269.8 L793.0 270.1 L794.2 270.5 L795.3 270.8 L796.5 271.1 L797.7 271.5 L798.8 271.8 L800.0 272.2" class="ln" style="stroke:var(--accent);stroke-width:2.4;fill:none"/>
+<path d="M451.2 273.5 L452.4 268.2 L453.6 262.8 L454.7 257.4 L455.9 252.1 L457.1 246.7 L458.2 241.4 L459.4 236.1 L460.6 230.9 L461.7 225.7 L462.9 220.5 L464.0 215.4 L465.2 210.3 L466.4 205.3 L467.5 200.4 L468.7 195.5 L469.9 190.6 L471.0 185.9 L472.2 181.2 L473.3 176.6 L474.5 172.1 L475.7 167.7 L476.8 163.3 L478.0 159.1 L479.1 154.9 L480.3 150.9 L481.5 146.9 L482.6 143.1 L483.8 139.3 L485.0 135.7 L486.1 132.1 L487.3 128.7 L488.4 125.4 L489.6 122.2 L490.8 119.2 L491.9 116.2 L493.1 113.4 L494.3 110.7 L495.4 108.1 L496.6 105.6 L497.8 103.3 L498.9 101.0 L500.1 98.9 L501.2 96.9 L502.4 95.1 L503.6 93.3 L504.7 91.7 L505.9 90.2 L507.1 88.8 L508.2 87.5 L509.4 86.4 L510.5 85.3 L511.7 84.4 L512.9 83.5 L514.0 82.8 L515.2 82.2 L516.4 81.7 L517.5 81.3 L518.7 81.0 L519.8 80.8 L521.0 80.7 L522.2 80.6 L523.3 80.7 L524.5 80.8 L525.6 81.1 L526.8 81.4 L528.0 81.8 L529.1 82.2 L530.3 82.7 L531.5 83.3 L532.6 84.0 L533.8 84.7 L535.0 85.4 L536.1 86.3 L537.3 87.1 L538.4 88.0 L539.6 89.0 L540.8 90.0 L541.9 91.0 L543.1 92.0 L544.2 93.1 L545.4 94.2 L546.6 95.3 L547.7 96.5 L548.9 97.6 L550.1 98.8 L551.2 100.0 L552.4 101.1 L553.5 102.3 L554.7 103.5 L555.9 104.6 L557.0 105.8 L558.2 106.9 L559.4 108.0 L560.5 109.1 L561.7 110.2 L562.9 111.3 L564.0 112.3 L565.2 113.3 L566.3 114.3 L567.5 115.3 L568.7 116.2 L569.8 117.1 L571.0 117.9 L572.1 118.7 L573.3 119.5 L574.5 120.2 L575.6 120.9 L576.8 121.6 L578.0 122.2 L579.1 122.7 L580.3 123.2 L581.5 123.7 L582.6 124.1 L583.8 124.5 L584.9 124.8 L586.1 125.1 L587.3 125.3 L588.4 125.5 L589.6 125.7 L590.8 125.8 L591.9 125.8 L593.1 125.8 L594.2 125.8 L595.4 125.7 L596.6 125.6 L597.7 125.4 L598.9 125.2 L600.0 125.0 L601.2 124.7 L602.4 124.4 L603.5 124.0 L604.7 123.6 L605.9 123.2 L607.0 122.7 L608.2 122.3 L609.4 121.8 L610.5 121.2 L611.7 120.7 L612.8 120.1 L614.0 119.5 L615.2 118.9 L616.3 118.3 L617.5 117.6 L618.6 117.0 L619.8 116.3 L621.0 115.6 L622.1 114.9 L623.3 114.2 L624.5 113.6 L625.6 112.9 L626.8 112.2 L628.0 111.5 L629.1 110.8 L630.3 110.1 L631.4 109.5 L632.6 108.8 L633.8 108.1 L634.9 107.5 L636.1 106.9 L637.2 106.3 L638.4 105.7 L639.6 105.1 L640.7 104.6 L641.9 104.1 L643.1 103.6 L644.2 103.1 L645.4 102.6 L646.5 102.2 L647.7 101.8 L648.9 101.4 L650.0 101.0 L651.2 100.7 L652.4 100.4 L653.5 100.1 L654.7 99.9 L655.9 99.7 L657.0 99.5 L658.2 99.4 L659.3 99.3 L660.5 99.2 L661.7 99.1 L662.8 99.1 L664.0 99.1 L665.1 99.1 L666.3 99.2 L667.5 99.3 L668.6 99.4 L669.8 99.5 L671.0 99.7 L672.1 99.9 L673.3 100.1 L674.5 100.4 L675.6 100.6 L676.8 100.9 L677.9 101.2 L679.1 101.6 L680.3 101.9 L681.4 102.3 L682.6 102.7 L683.8 103.1 L684.9 103.5 L686.1 103.9 L687.2 104.4 L688.4 104.8 L689.6 105.3 L690.7 105.8 L691.9 106.2 L693.0 106.7 L694.2 107.2 L695.4 107.7 L696.5 108.2 L697.7 108.7 L698.9 109.2 L700.0 109.7 L701.2 110.2 L702.4 110.6 L703.5 111.1 L704.7 111.6 L705.8 112.0 L707.0 112.5 L708.2 112.9 L709.3 113.3 L710.5 113.7 L711.7 114.1 L712.8 114.5 L714.0 114.9 L715.1 115.2 L716.3 115.6 L717.5 115.9 L718.6 116.2 L719.8 116.5 L721.0 116.7 L722.1 116.9 L723.3 117.2 L724.4 117.4 L725.6 117.5 L726.8 117.7 L727.9 117.8 L729.1 117.9 L730.2 118.0 L731.4 118.1 L732.6 118.1 L733.7 118.1 L734.9 118.1 L736.1 118.1 L737.2 118.0 L738.4 118.0 L739.5 117.9 L740.7 117.7 L741.9 117.6 L743.0 117.5 L744.2 117.3 L745.4 117.1 L746.5 116.9 L747.7 116.7 L748.9 116.4 L750.0 116.2 L751.2 115.9 L752.3 115.6 L753.5 115.3 L754.7 115.0 L755.8 114.7 L757.0 114.3 L758.2 114.0 L759.3 113.6 L760.5 113.3 L761.6 112.9 L762.8 112.6 L764.0 112.2 L765.1 111.8 L766.3 111.4 L767.5 111.0 L768.6 110.7 L769.8 110.3 L770.9 109.9 L772.1 109.5 L773.3 109.2 L774.4 108.8 L775.6 108.4 L776.8 108.1 L777.9 107.7 L779.1 107.4 L780.2 107.0 L781.4 106.7 L782.6 106.4 L783.7 106.1 L784.9 105.8 L786.0 105.6 L787.2 105.3 L788.4 105.1 L789.5 104.8 L790.7 104.6 L791.9 104.4 L793.0 104.2 L794.2 104.1 L795.3 103.9 L796.5 103.8 L797.7 103.7 L798.8 103.6 L800.0 103.5" class="ln" style="stroke:var(--good);stroke-width:2.6;fill:none"/>
+<circle cx="521.9" cy="80.6" r="5" style="fill:var(--good)"/>
+<text x="529.9" y="72.6" class="t t-s t-mono t-b k-enl">Si(π) ≈ 1,852</text>
+<text x="653.8" y="127.9" class="t t-s t-mono t-m">π/2</text>
+<text x="478.2" y="174.6" class="t t-s t-mono t-b k-red">sen x / x</text>
+<text x="215.0" y="344.0" class="t t-s t-m" text-anchor="middle">∫ e^(−x²) dx: sin fórmula elemental</text>
+<text x="620.0" y="344.0" class="t t-s t-m" text-anchor="middle">∫ (sen x / x) dx: sin fórmula elemental</text>
+</svg></div><figcaption><b>Dos funciones sin primitiva elemental y sus primitivas.</b> A la izquierda, la campana <span class="math">e^{-x^2}</span> y su primitiva <span class="math">\frac{\sqrt\pi}2\operatorname{erf}(x)</span>, una curva en forma de S que se acerca a <span class="math">\pm\frac{\sqrt\pi}{2}\approx\pm0{,}886</span>. A la derecha, <span class="math">\frac{\operatorname{sen}x}{x}</span> y su primitiva <span class="math">\operatorname{Si}(x)</span>, que sube hasta <span class="math">\operatorname{Si}(\pi)\approx1{,}852</span> y oscila alrededor de <span class="math">\frac\pi2</span>. Las primitivas existen y se dibujan; lo que falta es una fórmula elemental.</figcaption></figure><div class="prose"><p>¿Cómo sabe una computadora si una primitiva es elemental? En 1969 Robert Risch publicó un <b>algoritmo de decisión</b> (<i>decision procedure</i>): para una función elemental, encuentra una primitiva elemental o demuestra que no existe. El algoritmo completo es muy difícil de programar, y los <b>sistemas de álgebra computacional</b> (<i>computer algebra systems</i>, CAS) como SymPy, Mathematica o Maple implementan partes de él, combinadas con tablas, patrones como los de este capítulo y la reescritura con funciones especiales.</p></div><figure class="fig fig-flujo" id="10-diagrama-10"><div class="lienzo"><svg viewBox="0 0 800 400" style="min-width:680px" role="img" aria-label="Diagrama de flujo de un sistema de álgebra computacional. Primero, lo rápido: polinomios, la tabla y patrones de sustitución y partes; si funciona, primitiva. Si no, algoritmos: fracciones simples para funciones racionales y el algoritmo de Risch para elementales. Risch termina de dos maneras: con una primitiva elemental o con una prueba de que no existe. Si no existe, se busca una función especial, como erf, Si o funciones G de Meijer. Si tampoco, la integral queda sin resolver y se recurre a la integración numérica, por ejemplo quad.">
+<defs><marker id="m10-d10-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m10-d10-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20.0" y="26.0" class="t t-s t-b k-tra">Cómo integra un sistema de álgebra computacional</text>
+<rect x="40.0" y="50.0" width="300.0" height="56.0" rx="8" class="caja c-red"/>
+<text x="190.0" y="74.0" class="t t-b" text-anchor="middle">1. Lo rápido</text>
+<text x="190.0" y="94.0" class="t t-s" text-anchor="middle">polinomios, tabla, patrones</text>
+<rect x="40.0" y="140.0" width="300.0" height="56.0" rx="8" class="caja c-tra"/>
+<text x="190.0" y="164.0" class="t t-b" text-anchor="middle">2. Algoritmos</text>
+<text x="190.0" y="184.0" class="t t-s" text-anchor="middle">fracciones simples, Risch</text>
+<rect x="40.0" y="230.0" width="300.0" height="56.0" rx="8" class="caja c-fis"/>
+<text x="190.0" y="254.0" class="t t-b" text-anchor="middle">3. Funciones especiales</text>
+<text x="190.0" y="274.0" class="t t-s" text-anchor="middle">erf, Si, G de Meijer</text>
+<rect x="40.0" y="320.0" width="300.0" height="56.0" rx="8" class="caja c-apl"/>
+<text x="190.0" y="344.0" class="t t-b" text-anchor="middle">4. Sin forma cerrada</text>
+<text x="190.0" y="364.0" class="t t-s" text-anchor="middle">integración numérica (quad)</text>
+<path d="M190.0 108.0 L190.0 136.0" class="ln" marker-end="url(#m10-d10-a)"/>
+<text x="198.0" y="126.0" class="t t-xs t-b k-apl">no</text>
+<path d="M190.0 198.0 L190.0 226.0" class="ln" marker-end="url(#m10-d10-a)"/>
+<text x="198.0" y="216.0" class="t t-xs t-b k-apl">no</text>
+<path d="M190.0 288.0 L190.0 316.0" class="ln" marker-end="url(#m10-d10-a)"/>
+<text x="198.0" y="306.0" class="t t-xs t-b k-apl">no</text>
+<rect x="520.0" y="50.0" width="240.0" height="56.0" rx="8" class="caja c-enl"/>
+<text x="640.0" y="74.0" class="t t-b" text-anchor="middle">primitiva elemental</text>
+<text x="640.0" y="94.0" class="t t-s t-mono" text-anchor="middle">x eˣ → (x − 1)eˣ</text>
+<rect x="520.0" y="160.0" width="240.0" height="56.0" rx="8" class="caja"/>
+<text x="640.0" y="184.0" class="t t-b" text-anchor="middle">prueba: no es elemental</text>
+<text x="640.0" y="204.0" class="t t-s t-mono" text-anchor="middle">NonElementaryIntegral</text>
+<rect x="520.0" y="250.0" width="240.0" height="56.0" rx="8" class="caja c-enl"/>
+<text x="640.0" y="274.0" class="t t-b" text-anchor="middle">con función especial</text>
+<text x="640.0" y="294.0" class="t t-s t-mono" text-anchor="middle">(√π/2)·erf(x)</text>
+<path d="M342.0 78.0 L516.0 78.0" class="ln" style="stroke:var(--good);stroke-width:1.6" marker-end="url(#m10-d10-g)"/>
+<text x="430.0" y="70.0" class="t t-xs t-b k-enl" text-anchor="middle">sí</text>
+<path d="M342.0 160.0 L516.0 78.0" class="ln" style="stroke:var(--good);stroke-width:1.6" marker-end="url(#m10-d10-g)"/>
+<path d="M342.0 178.0 L516.0 188.0" class="ln" marker-end="url(#m10-d10-a)"/>
+<text x="430.0" y="196.0" class="t t-xs t-m" text-anchor="middle">Risch: no existe</text>
+<path d="M342.0 258.0 L516.0 278.0" class="ln" style="stroke:var(--good);stroke-width:1.6" marker-end="url(#m10-d10-g)"/>
+<text x="430.0" y="258.0" class="t t-xs t-b k-enl" text-anchor="middle">sí</text>
+</svg></div><figcaption><b>Cómo integra un sistema de álgebra computacional.</b> Primero prueba lo rápido: polinomios, la tabla y patrones de sustitución y partes. Si falla, aplica algoritmos: el de fracciones simples para racionales y el de Risch para elementales. Risch termina con una primitiva elemental o con una prueba de que no hay ninguna. En ese caso el sistema busca una función especial (<span class="math">\operatorname{erf}</span>, <span class="math">\operatorname{Si}</span>, funciones de Meijer G). Si tampoco, devuelve la integral sin resolver, y queda la integración numérica.</figcaption></figure><div class="ml"><b>En la práctica</b><p><b>Integrales sin fórmula en la carretera y en los datos.</b> Las autopistas no pasan de una recta a una curva circular de golpe: entre las dos ponen una <b>clotoide</b> o espiral de Euler (<i>clothoid</i>), una curva cuya curvatura crece en proporción a la distancia recorrida, para que el volante gire de manera gradual. Sus coordenadas son las <b>integrales de Fresnel</b> <span class="math">\int_0^s\cos(t^2)\,dt</span> y <span class="math">\int_0^s\operatorname{sen}(t^2)\,dt</span>, que no son elementales; los programas de diseño vial las calculan numéricamente. La función <span class="math">\operatorname{erf}</span> está en cada biblioteca de cálculo (<code>math.erf</code> en Python, <code>scipy.special.erf</code>, la función <code>FUN.ERROR</code> de Excel en español) porque da las probabilidades de la distribución normal, y <code>scipy.special.sici</code> calcula el seno integral, que aparece en el procesamiento de señales.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c10-ejr-1"><p class="enunciado-t"><b>Ejercicio 10.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Calcula por sustitución: <span class="math">\int x^2(x^3+1)^5\,dx</span> y <span class="math">\int\frac{\cos x}{1+\operatorname{sen}x}\,dx</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">u=x^3+1</span> en la primera; <span class="math">u=1+\operatorname{sen}x</span> en la segunda.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\frac13\int u^5\,du=\frac{(x^3+1)^6}{18}+C</span>. <span class="math">\int\frac{du}{u}=\ln|1+\operatorname{sen}x|+C</span>.</p></details><div class="ejercicio" id="c10-ejr-2"><p class="enunciado-t"><b>Ejercicio 10.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Calcula por partes: <span class="math">\int x\,e^{-x}\,dx</span> y <span class="math">\int\arctan x\,dx</span>.</p></div><details class="pista"><summary>Pista</summary><p>En la segunda, <span class="math">u=\arctan x</span> y <span class="math">dv=dx</span>; la integral que queda se hace por sustitución.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\int x\,e^{-x}\,dx=-x\,e^{-x}-e^{-x}+C=-(x+1)e^{-x}+C</span>. <span class="math">\int\arctan x\,dx=x\arctan x-\int\frac{x}{1+x^2}\,dx=x\arctan x-\frac12\ln(1+x^2)+C</span>.</p></details><div class="ejercicio" id="c10-ejr-3"><p class="enunciado-t"><b>Ejercicio 10.3</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Descompón en fracciones simples e integra: <span class="math">\int\frac{x+5}{(x-1)(x+2)}\,dx</span>.</p></div><details class="pista"><summary>Pista</summary><p>Método de cubrir en <span class="math">x=1</span> y en <span class="math">x=-2</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">A=\frac{1+5}{1+2}=2</span> y <span class="math">B=\frac{-2+5}{-2-1}=-1</span>. La integral es <span class="math">2\ln|x-1|-\ln|x+2|+C</span>.</p></details><div class="ejercicio" id="c10-ejr-4"><p class="enunciado-t"><b>Ejercicio 10.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Calcula <span class="math">\int\cos^3x\,dx</span> y <span class="math">\int_0^{\pi/2}\cos^5x\,dx</span>.</p></div><details class="pista"><summary>Pista</summary><p>Exponente impar: <span class="math">\cos^3x=(1-\operatorname{sen}^2x)\cos x</span>. Para la segunda, la fórmula de Wallis vale igual con coseno.</p></details><details class="solucion"><summary>Solución</summary><p>Con <span class="math">u=\operatorname{sen}x</span>: <span class="math">\int\cos^3x\,dx=\operatorname{sen}x-\frac{\operatorname{sen}^3x}3+C</span>. Con la reducción en <span class="math">[0,\pi/2]</span>: <span class="math">\frac45\cdot\frac23\cdot1=\frac{8}{15}</span>.</p></details><div class="ejercicio" id="c10-ejr-5"><p class="enunciado-t"><b>Ejercicio 10.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Calcula <span class="math">\int\frac{dx}{x^2\sqrt{4-x^2}}</span> con una sustitución trigonométrica.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">x=2\operatorname{sen}\theta</span>. Queda <span class="math">\frac14\int\csc^2\theta\,d\theta</span>, con <span class="math">\csc\theta=1/\operatorname{sen}\theta</span> y primitiva <span class="math">-\cot\theta</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">dx=2\cos\theta\,d\theta</span> y <span class="math">x^2\sqrt{4-x^2}=4\operatorname{sen}^2\theta\cdot2\cos\theta</span>, así que la integral es <span class="math">\frac14\int\frac{d\theta}{\operatorname{sen}^2\theta}=-\frac14\cot\theta+C</span>. En el triángulo de hipotenusa <span class="math">2</span> y cateto opuesto <span class="math">x</span>, <span class="math">\cot\theta=\frac{\sqrt{4-x^2}}{x}</span>: el resultado es <span class="math">-\frac{\sqrt{4-x^2}}{4x}+C</span>.</p></details><div class="ejercicio" id="c10-ejr-6"><p class="enunciado-t"><b>Ejercicio 10.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Calcula <span class="math">\int\frac{dx}{x^2+4x+13}</span> y <span class="math">\int\frac{x^3}{x^2+1}\,dx</span>.</p></div><details class="pista"><summary>Pista</summary><p>En la primera, completa el cuadrado. En la segunda, divide primero.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">x^2+4x+13=(x+2)^2+9</span>, así que <span class="math">\int=\frac13\arctan\frac{x+2}{3}+C</span>. Y <span class="math">\frac{x^3}{x^2+1}=x-\frac{x}{x^2+1}</span>, de modo que <span class="math">\int=\frac{x^2}2-\frac12\ln(x^2+1)+C</span>.</p></details><div class="ejercicio" id="c10-ejr-7"><p class="enunciado-t"><b>Ejercicio 10.7</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Calcula <span class="math">\int\frac{dx}{1+\operatorname{sen}x}</span> con la sustitución universal.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">1+\operatorname{sen}x=\frac{(1+z)^2}{1+z^2}</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\int\frac{1+z^2}{(1+z)^2}\cdot\frac{2\,dz}{1+z^2}=\int\frac{2\,dz}{(1+z)^2}=-\frac{2}{1+z}+C=-\frac{2}{1+\tan(x/2)}+C</span>, en cada intervalo donde <span class="math">\tan(x/2)\ne-1</span>.</p></details><div class="ejercicio" id="c10-ejr-8"><p class="enunciado-t"><b>Ejercicio 10.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra la fórmula de reducción <span class="math">\int x^ne^x\,dx=x^ne^x-n\int x^{n-1}e^x\,dx</span> y úsala para calcular <span class="math">\int_0^1x^3e^x\,dx</span>.</p></div><details class="pista"><summary>Pista</summary><p>Partes con <span class="math">u=x^n</span>. En <span class="math">[0,1]</span>, llama <span class="math">K_n=\int_0^1x^ne^x\,dx</span>; entonces <span class="math">K_n=e-nK_{n-1}</span> y <span class="math">K_0=e-1</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Con <span class="math">u=x^n</span> y <span class="math">dv=e^x\,dx</span> sale la fórmula. <span class="math">K_0=e-1</span>, <span class="math">K_1=e-K_0=1</span>, <span class="math">K_2=e-2</span>, <span class="math">K_3=e-3(e-2)=6-2e\approx0{,}563</span>.</p></details><div class="ejercicio" id="c10-ejr-9"><p class="enunciado-t"><b>Ejercicio 10.9</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Usa el teorema de Chebyshev para decidir si son elementales <span class="math">\int\sqrt{1+x^2}\,dx</span>, <span class="math">\int x\sqrt[3]{1+x^3}\,dx</span> y <span class="math">\int\frac{dx}{\sqrt{1+x^4}}</span>.</p></div><details class="pista"><summary>Pista</summary><p>Escribe cada una como <span class="math">\int x^m(a+bx^n)^p\,dx</span> y prueba los tres números <span class="math">p</span>, <span class="math">\frac{m+1}{n}</span> y <span class="math">\frac{m+1}{n}+p</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\sqrt{1+x^2}</span>: <span class="math">m=0</span>, <span class="math">n=2</span>, <span class="math">p=\frac12</span>; <span class="math">\frac{m+1}n+p=1</span> es entero: elemental (es <span class="math">\frac12\bigl(x\sqrt{1+x^2}+\operatorname{arcsenh}x\bigr)</span>). <span class="math">x\sqrt[3]{1+x^3}</span>: <span class="math">m=1</span>, <span class="math">n=3</span>, <span class="math">p=\frac13</span>; los tres números son <span class="math">\frac13</span>, <span class="math">\frac23</span> y <span class="math">1</span>: elemental. <span class="math">\frac{1}{\sqrt{1+x^4}}</span>: <span class="math">m=0</span>, <span class="math">n=4</span>, <span class="math">p=-\frac12</span>; los números son <span class="math">-\frac12</span>, <span class="math">\frac14</span> y <span class="math">-\frac14</span>: no es elemental (es una integral elíptica).</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Elegir la técnica</h3></div><div class="code-copia"><pre><code>Dame diez integrales indefinidas mezcladas, sin decirme la técnica. Para cada una te diré qué técnica usaría y el primer paso. No me resuelvas nada: dime si la elección es buena, si hay una más corta, y espera a que termine antes de mostrar la solución.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisar mis fracciones simples</h3></div><div class="code-copia"><pre><code>Voy a descomponer en fracciones simples tres funciones racionales que elijas, con un factor repetido y un cuadrático irreducible entre ellas. Revisa mis constantes sustituyendo valores de x, dime cuál está mal y por qué, y no me des la descomposición completa hasta que la corrija.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Integrar es reconocer la forma: cada técnica transforma la integral en una que ya se sabe hacer. La sustitución deshace la regla de la cadena y la integración por partes, la del producto. Las identidades trigonométricas bajan exponentes; las sustituciones trigonométricas quitan raíces de <span class="math">a^2\pm x^2</span>; las fracciones simples resuelven cualquier función racional, y la sustitución <span class="math">z=\tan(x/2)</span> lleva a ellas cualquier cociente de senos y cosenos. Derivar el resultado es la verificación que siempre vale. Y hay funciones continuas, como <span class="math">e^{-x^2}</span> y <span class="math">\frac{\operatorname{sen}x}{x}</span>, cuya primitiva existe pero no es elemental: se les da nombre y se calculan.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué técnica conviene para <span class="math">\int x^2e^{x^3}\,dx</span>?</summary><p>Sustitución con <span class="math">u=x^3</span>: el factor <span class="math">x^2</span> es, salvo un 3, la derivada de lo de adentro.</p></details><details><summary>¿Cuál es la fórmula de integración por partes?</summary><p><span class="math">\int u\,dv=uv-\int v\,du</span>.</p></details><details><summary>¿Qué sustitución quita la raíz en <span class="math">\sqrt{9-x^2}</span>?</summary><p><span class="math">x=3\operatorname{sen}\theta</span>, que la convierte en <span class="math">3\cos\theta</span>.</p></details><details><summary>¿Qué términos aporta el factor <span class="math">(x+2)^2</span> en una descomposición en fracciones simples?</summary><p><span class="math">\frac{A}{x+2}+\frac{B}{(x+2)^2}</span>.</p></details><details><summary>Si tu primitiva y la de SymPy son distintas, ¿cómo sabes si las dos están bien?</summary><p>Derivando las dos; o comprobando que su diferencia es constante.</p></details><details><summary>¿Por qué <span class="math">\int e^{-x^2}\,dx</span> «no se puede hacer», si <span class="math">e^{-x^2}</span> es continua?</summary><p>Su primitiva existe por el teorema fundamental, pero no es elemental: no se escribe con un número finito de funciones elementales.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué dice el teorema de Liouville sobre la integración en términos finitos, y qué forma debe tener una primitiva elemental?<small>Pista: busca «Liouville's theorem differential algebra elementary antiderivative».</small></li><li>¿Qué es la integral elíptica y por qué se llama así, si no da el área de una elipse?<small>Pista: busca «elliptic integral arc length of ellipse».</small></li><li>¿Cómo se obtiene el producto de Wallis para <span class="math">\pi</span> a partir de las integrales <span class="math">\int_0^{\pi/2}\operatorname{sen}^nx\,dx</span>?<small>Pista: busca «Wallis product derivation integrals».</small></li><li>¿Qué son las funciones G de Meijer y por qué las usan los sistemas de álgebra computacional para integrar?<small>Pista: busca «Meijer G-function symbolic integration».</small></li><li>¿Qué son las sustituciones de Euler para <span class="math">\sqrt{ax^2+bx+c}</span>?<small>Pista: busca «Euler substitution integration».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://tutorial.math.lamar.edu/Classes/CalcII/IntTechIntro.aspx" target="_blank" rel="noopener">Integration techniques <small>las técnicas del capítulo con muchos ejemplos resueltos, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Partial_fraction_decomposition" target="_blank" rel="noopener">Partial fraction decomposition <small>el teorema, el método de cubrir y su historia, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Tangent_half-angle_substitution" target="_blank" rel="noopener">Tangent half-angle substitution <small>la sustitución universal y su geometría, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Risch_algorithm" target="_blank" rel="noopener">Risch algorithm <small>el algoritmo de decisión y sus implementaciones, en inglés</small></a><a class="vid" href="https://docs.sympy.org/latest/modules/integrals/integrals.html" target="_blank" rel="noopener">SymPy, Integrals <small>la documentación de <code>integrate</code> y sus estrategias, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Error_function" target="_blank" rel="noopener">Error function <small>la función error, sus propiedades y sus usos, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget}=window.Lab;
+  const TEC=[
+    ['tabla','Tabla'],['sust','Sustitución'],['partes','Partes'],['trig','Trigonométrica'],
+    ['fracc','Fracciones simples'],['univ','z = tan(x/2)'],['raiz','Quitar la raíz'],['noelem','No es elemental']];
+  const CORTO={tabla:'tabla',sust:'sust.',partes:'partes',trig:'trig.',fracc:'fracc.',univ:'tan(x/2)',raiz:'raíz',noelem:'no elem.'};
+  const GRUPOS=[['¿Inmediata?',['tabla','sust']],['¿Producto o potencias?',['partes','trig']],['¿Cociente?',['fracc','univ']],['¿Raíz u otra?',['raiz','noelem']]];
+  const POR={
+    tabla:'No está en la tabla de primitivas inmediatas.',
+    sust:'No aparece una función compuesta acompañada de la derivada de lo de adentro.',
+    partes:'Al derivar un factor e integrar el otro, la integral nueva no es más fácil.',
+    trig:'No hay potencias de seno y coseno ni una raíz de la forma a² ± x².',
+    fracc:'No es un cociente de polinomios.',
+    univ:'No es un cociente de expresiones en seno y coseno.',
+    raiz:'No hay una raíz de un polinomio de grado 1 que convenga volver variable.',
+    noelem:'Sí tiene primitiva elemental: prueba otra técnica.'};
+  const INT=[
+    {t:'∫ 2x cos(x²) dx',ok:{sust:'u = x², du = 2x dx: queda ∫ cos u du = sen(x²) + C.'},no:{partes:'Con u = 2x y dv = cos(x²) dx habría que integrar cos(x²), que no es elemental.'}},
+    {t:'∫ x eˣ dx',ok:{partes:'u = x, dv = eˣ dx: x eˣ − ∫ eˣ dx = (x − 1)eˣ + C.'},no:{sust:'Con u = x queda la misma integral; con u = eˣ sobra un factor x = ln u.'}},
+    {t:'∫ dx/(x² − 1)',ok:{fracc:'1/(x² − 1) = ½/(x − 1) − ½/(x + 1): queda ½ ln|(x − 1)/(x + 1)| + C.'},no:{tabla:'Se parece a 1/(1 + x²), pero con el signo cambiado no es un arcotangente.'}},
+    {t:'∫ √(1 − x²) dx',ok:{trig:'x = sen θ, dx = cos θ dθ: ∫ cos²θ dθ = (arcsen x + x√(1 − x²))/2 + C.'},no:{sust:'Con u = 1 − x² falta el factor x: du = −2x dx.'}},
+    {t:'∫ sen³x dx',ok:{trig:'sen³x = (1 − cos²x) sen x y u = cos x: −cos x + cos³x/3 + C.',partes:'La fórmula de reducción (una integración por partes) baja a ∫ sen x dx: −⅓ sen²x cos x − ⅔ cos x + C.'},no:{}},
+    {t:'∫ ln x dx',ok:{partes:'u = ln x, dv = dx: x ln x − ∫ dx = x ln x − x + C.'},no:{tabla:'ln x es la primitiva de 1/x, no al revés: su primitiva no está en la tabla.'}},
+    {t:'∫ dx/(2 + cos x)',ok:{univ:'z = tan(x/2): ∫ 2 dz/(3 + z²) = (2/√3) arctan(tan(x/2)/√3) + C, en (−π, π).'},no:{sust:'Con u = cos x falta el factor −sen x en el numerador.'}},
+    {t:'∫ dx/(1 + √x)',ok:{raiz:'t = √x, dx = 2t dt: ∫ 2t/(1 + t) dt = 2√x − 2 ln(1 + √x) + C.'},no:{}},
+    {t:'∫ dx/(1 + x²)',ok:{tabla:'Está en la tabla: arctan x + C.'},no:{trig:'x = tan θ funciona, pero da un rodeo: llega a ∫ dθ = arctan x. La tabla es más corta.',fracc:'1 + x² no tiene raíces reales: ya es una fracción simple, y su primitiva es la de la tabla.'}},
+    {t:'∫ eˣ sen x dx',ok:{partes:'Dos veces por partes reaparece la integral: I = ½ eˣ(sen x − cos x) + C.'},no:{}},
+    {t:'∫ (2x + 3)/(x² + 2x + 5) dx',ok:{fracc:'Factor cuadrático irreducible: (2x + 2) + 1 da ln(x² + 2x + 5) + ½ arctan((x + 1)/2) + C.'},no:{sust:'u = x² + 2x + 5 resuelve solo la parte 2x + 2; el 1 que sobra pide completar el cuadrado.'}},
+    {t:'∫ e^(−x²) dx',ok:{noelem:'Correcto: existe la primitiva ∫₀ˣ e^(−t²) dt = (√π/2) erf(x), pero no es elemental (Liouville).'},no:{sust:'Con u = −x² falta el factor x.',partes:'Cualquier elección deja otra integral igual o peor.'}}
+  ];
+  const sel=$('#c10a-i');INT.forEach((it,i)=>{const o=document.createElement('option');o.value=i;o.textContent=(i+1)+'. '+it.t;sel.appendChild(o);});
+  const caja=$('#c10a-tec');TEC.forEach(([k,n])=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.dataset.k=k;b.setAttribute('aria-pressed','false');caja.appendChild(b);});
+  const estado=INT.map(()=>({prob:{},primero:null}));
+  let ultima=null;
+  const dib=canvasWidget($('#c10a-cv'),w=>w<520?.78:.42,(ctx,w,h)=>{
+    const i=+sel.value,E=estado[i];ctx.clearRect(0,0,w,h);
+    const font=w<520?11:13,col=w/4;
+    const caja=(x,y,ww,hh,txt,est)=>{
+      ctx.lineWidth=est?2.4:1.2;ctx.strokeStyle=est==='ok'?tok('--good'):est==='no'?tok('--c-apl'):tok('--line');
+      ctx.fillStyle=est==='ok'?tok('--good-soft'):est==='no'?tok('--warm-soft'):tok('--card');
+      ctx.beginPath();if(ctx.roundRect)ctx.roundRect(x-ww/2,y-hh/2,ww,hh,7);else ctx.rect(x-ww/2,y-hh/2,ww,hh);ctx.fill();ctx.stroke();
+      ctx.fillStyle=tok('--ink');ctx.font='600 '+font+'px '+tok('--f-display');ctx.textAlign='center';ctx.textBaseline='middle';
+      const partes=txt.split('\n');partes.forEach((p,j)=>ctx.fillText(p,x,y+(j-(partes.length-1)/2)*(font+2)));};
+    const yR=h*.12,yG=h*.42,yL1=h*.68,yL2=h*.88,bw=col*.86;
+    const linea=(x0,y0,x1,y1,est)=>{ctx.strokeStyle=est==='ok'?tok('--good'):est==='no'?tok('--c-apl'):tok('--line');ctx.lineWidth=est?2.6:1.2;ctx.beginPath();ctx.moveTo(x0,y0);ctx.lineTo(x1,y1);ctx.stroke();};
+    GRUPOS.forEach(([g,ks],j)=>{const cx=col*(j+.5);
+      const eg=ks.map(k=>E.prob[k]).find(v=>v==='ok')||ks.map(k=>E.prob[k]).find(v=>v);
+      linea(w/2,yR+14,cx,yG-18,eg);
+      linea(cx,yG+18,cx,yL1-13,E.prob[ks[0]]);
+      linea(cx,yL1+13,cx,yL2-13,E.prob[ks[1]]);
+    });
+    caja(w/2,yR,Math.min(w*.6,280),28,'¿Qué forma tiene la integral?',null);
+    GRUPOS.forEach(([g,ks],j)=>{const cx=col*(j+.5);
+      const words=g.split(' '),mitad=Math.ceil(words.length/2),txt=w<640?words.slice(0,mitad).join(' ')+'\n'+words.slice(mitad).join(' '):g;
+      caja(cx,yG,bw,w<640?38:30,txt,null);
+      caja(cx,yL1,bw*.8,26,CORTO[ks[0]],E.prob[ks[0]]);caja(cx,yL2,bw*.8,26,CORTO[ks[1]],E.prob[ks[1]]);});
+  });
+  function leer(){
+    const i=+sel.value,it=INT[i],E=estado[i];
+    caja.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',ultima&&ultima.i===i&&ultima.k===b.dataset.k?'true':'false'));
+    let r='<span class="big">'+it.t+'</span>';
+    if(!ultima||ultima.i!==i)r+='<span>Elige una técnica con los botones.</span>';
+    else{const k=ultima.k,nom=TEC.find(t=>t[0]===k)[1];
+      if(it.ok[k])r+='<span class="ok">'+nom+': sirve.</span><span>'+it.ok[k]+'</span>';
+      else r+='<span class="warn">'+nom+': callejón sin salida.</span><span>'+(it.no[k]||POR[k])+'</span>';}
+    const probadas=estado.filter(e=>e.primero!==null).length,aciertos=estado.filter(e=>e.primero===true).length;
+    r+='<span>Resueltas al primer intento: '+aciertos+' de '+probadas+' integrales probadas (hay '+INT.length+').</span>';
+    $('#c10a-out').innerHTML=r;dib();
+  }
+  caja.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;const i=+sel.value,k=b.dataset.k,E=estado[i];
+    const bien=!!INT[i].ok[k];E.prob[k]=bien?'ok':'no';if(E.primero===null)E.primero=bien;ultima={i,k};leer();});
+  sel.addEventListener('change',()=>{ultima=null;leer();});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,label}=window.Lab;
+  const dec=(v,d)=>{const r=(Math.round(v*Math.pow(10,d))/Math.pow(10,d));return (Object.is(r,-0)?0:r).toFixed(d).replace('.',',').replace('-','−');};
+  const g=id=>+$(id).value;
+  const P=()=>({ua:g('#c10c-ua'),va:g('#c10c-va'),ub:g('#c10c-ub'),vb:g('#c10c-vb'),k1:g('#c10c-k1'),k2:g('#c10c-k2')});
+  const phi=(s,k)=>s+k*s*(1-s),dphi=(s,k)=>1+k*(1-2*s);
+  const U=(p,s)=>p.ua+(p.ub-p.ua)*phi(s,p.k1),V=(p,s)=>p.va+(p.vb-p.va)*phi(s,p.k2);
+  const dib=canvasWidget($('#c10c-cv'),w=>w<520?.9:.6,(ctx,w,h)=>{
+    const p=P();const F=frame(ctx,w,h,{x0:-0.3,x1:5.6,y0:-0.3,y1:5.6,sx:1,sy:1});
+    const n=200,pts=[];for(let i=0;i<=n;i++){const s=i/n;pts.push([U(p,s),V(p,s)]);}
+    F.clip();
+    ctx.globalAlpha=.3;ctx.fillStyle=tok('--accent');ctx.beginPath();ctx.moveTo(F.X(p.ua),F.Y(0));pts.forEach(([u,v])=>ctx.lineTo(F.X(u),F.Y(v)));ctx.lineTo(F.X(p.ub),F.Y(0));ctx.closePath();ctx.fill();
+    ctx.fillStyle=tok('--good');ctx.beginPath();ctx.moveTo(F.X(0),F.Y(p.va));pts.forEach(([u,v])=>ctx.lineTo(F.X(u),F.Y(v)));ctx.lineTo(F.X(0),F.Y(p.vb));ctx.closePath();ctx.fill();
+    ctx.fillStyle=tok('--muted');ctx.globalAlpha=.22;ctx.fillRect(F.X(0),F.Y(p.va),F.X(p.ua)-F.X(0),F.Y(0)-F.Y(p.va));ctx.globalAlpha=1;
+    ctx.strokeStyle=tok('--muted');ctx.setLineDash([4,4]);ctx.lineWidth=1.2;ctx.strokeRect(F.X(0),F.Y(p.vb),F.X(p.ub)-F.X(0),F.Y(0)-F.Y(p.vb));ctx.setLineDash([]);
+    ctx.strokeStyle=tok('--warm');ctx.lineWidth=3;ctx.beginPath();pts.forEach(([u,v],i)=>i?ctx.lineTo(F.X(u),F.Y(v)):ctx.moveTo(F.X(u),F.Y(v)));ctx.stroke();ctx.restore();
+    dot(ctx,F.X(p.ua),F.Y(p.va),tok('--warm'),6);dot(ctx,F.X(p.ub),F.Y(p.vb),tok('--warm'),6);
+    label(ctx,'t = a',F.X(p.ua)+8,F.Y(p.va)+12,tok('--warm'));label(ctx,'t = b',F.X(p.ub)-8,F.Y(p.vb)-12,tok('--warm'),'right');
+    label(ctx,'u',F.X(5.45),F.Y(0)-10,tok('--muted'));label(ctx,'v',F.X(0)+8,F.Y(5.45),tok('--muted'));
+  });
+  function leer(){
+    const p=P();
+    [['ua',1],['va',1],['ub',1],['vb',1],['k1',2],['k2',2]].forEach(([k,d])=>$('#c10c-'+k+'-o').textContent=dec(p[k],d));
+    const n=4000;let Ivdu=0,Iudv=0;
+    for(let i=0;i<n;i++){const s=(i+.5)/n,ds=1/n;
+      Ivdu+=V(p,s)*(p.ub-p.ua)*dphi(s,p.k1)*ds;Iudv+=U(p,s)*(p.vb-p.va)*dphi(s,p.k2)*ds;}
+    const borde=p.ub*p.vb-p.ua*p.va;
+    let r='<span class="big">∫ u dv + ∫ v du = '+dec(Iudv,4)+' + '+dec(Ivdu,4)+' = '+dec(Iudv+Ivdu,4)+'</span>';
+    r+='<span>[uv] de a a b = u(b)v(b) − u(a)v(a) = '+dec(p.ub,1)+'·'+dec(p.vb,1)+' − '+dec(p.ua,1)+'·'+dec(p.va,1)+' = '+dec(borde,4)+'</span>';
+    r+=Math.abs(Iudv+Ivdu-borde)<1e-3?'<span class="ok">Coinciden: ∫ u dv = [uv] − ∫ v du. La curva reparte el rectángulo grande, menos el pequeño, entre las dos áreas.</span>':'<span class="warn">Diferencia: '+dec(Iudv+Ivdu-borde,5)+'</span>';
+    r+='<span>Si ∫ v du (azul) es fácil de calcular, la fórmula de partes da ∫ u dv (verde) sin calcularla directamente.</span>';
+    $('#c10c-out').innerHTML=r;dib();
+  }
+  ['ua','va','ub','vb','k1','k2'].forEach(k=>$('#c10c-'+k).addEventListener('input',leer));
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,label}=window.Lab;
+  const dec=(v,d)=>{const r=(Math.round(v*Math.pow(10,d))/Math.pow(10,d));return (Object.is(r,-0)?0:r).toFixed(d).replace('.',',').replace('-','−');};
+  const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b];}return a||1;};
+  const fr=(p,q)=>{const g=gcd(p,q);p/=g;q/=g;if(q<0){p=-p;q=-q;}return {p,q};};
+  const mul=(a,b)=>fr(a.p*b.p,a.q*b.q);
+  const fs=f=>f.q===1?String(f.p).replace('-','−'):(f.p<0?'−':'')+Math.abs(f.p)+'/'+f.q;
+  const W=k=>{let w=k%2===0?Math.PI/2:1;for(let j=(k%2===0?2:3);j<=k;j+=2)w*=(j-1)/j;return w;};
+  let k=+$('#c10d-n').value;
+  const n=()=>+$('#c10d-n').value;
+  const visitados=()=>{const v=[];for(let j=n();j>=k;j-=2)v.push(j);return v;};
+  const dibC=canvasWidget($('#c10d-cc'),w=>w<520?.6:.34,(ctx,w,h)=>{
+    const F=frame(ctx,w,h,{x0:-0.05,x1:Math.PI/2+0.05,y0:-0.08,y1:1.12,sx:0.25,sy:0.25});
+    visitados().forEach(j=>{if(j!==k)curve(ctx,F,x=>x<0||x>Math.PI/2?NaN:Math.pow(Math.sin(x),j),tok('--muted'),1.3);});
+    F.clip();ctx.globalAlpha=.28;ctx.fillStyle=tok('--accent');ctx.beginPath();ctx.moveTo(F.X(0),F.Y(0));
+    for(let i=0;i<=200;i++){const x=Math.PI/2*i/200;ctx.lineTo(F.X(x),F.Y(Math.pow(Math.sin(x),k)));}
+    ctx.lineTo(F.X(Math.PI/2),F.Y(0));ctx.closePath();ctx.fill();ctx.globalAlpha=1;ctx.restore();
+    curve(ctx,F,x=>x<0||x>Math.PI/2?NaN:Math.pow(Math.sin(x),k),tok('--accent'),2.8);
+    label(ctx,'sen'+(k===0?'^0':k===1?'':'^'+k)+' x',F.X(0.05),F.Y(1.04),tok('--accent'));
+  });
+  const dibB=canvasWidget($('#c10d-cb'),w=>w<520?.55:.3,(ctx,w,h)=>{
+    const F=frame(ctx,w,h,{x0:-0.7,x1:10.7,y0:-0.05,y1:1.75,sx:1,sy:0.25});
+    const vs=visitados(),bw=(F.X(1)-F.X(0))*.6;
+    for(let j=0;j<=10;j++){const on=vs.includes(j);ctx.globalAlpha=on?.85:.25;ctx.fillStyle=j===k?tok('--accent'):tok('--good');
+      ctx.fillRect(F.X(j)-bw/2,F.Y(W(j)),bw,F.Y(0)-F.Y(W(j)));}
+    ctx.globalAlpha=1;
+    ctx.strokeStyle=tok('--warm');ctx.lineWidth=2;
+    for(let i=0;i<vs.length-1;i++){const a=vs[i],b=vs[i+1];ctx.beginPath();ctx.moveTo(F.X(a),F.Y(W(a))-6);ctx.quadraticCurveTo(F.X((a+b)/2),F.Y(Math.max(W(a),W(b)))-28,F.X(b),F.Y(W(b))-6);ctx.stroke();}
+  });
+  function leer(){
+    $('#c10d-n-o').textContent=n();
+    const N=n(),wal=$('#c10d-modo').value==='wal';
+    let s='<span class="big">'+(wal?'W':'I')+'<sub>'+N+'</sub>'+(k<N?' → … → '+(wal?'W':'I')+'<sub>'+k+'</sub>':'')+'</span>';
+    const pasos=[];for(let j=N;j>k;j-=2)pasos.push(j);
+    pasos.forEach(j=>{s+=wal?'<span>W<sub>'+j+'</sub> = ('+(j-1)+'/'+j+')·W<sub>'+(j-2)+'</sub>: el término de borde vale 0 en 0 y en π/2.</span>'
+      :'<span>I<sub>'+j+'</sub> = −(1/'+j+')·sen'+(j-1===1?' ':'^'+(j-1)+' ')+'x·cos x + ('+(j-1)+'/'+j+')·I<sub>'+(j-2)+'</sub></span>';});
+    if(k<=1){
+      let coef=fr(1,1);const terms=[];
+      for(let j=N;j>=2;j-=2){terms.push({c:mul(coef,fr(-1,j)),p:j-1});coef=mul(coef,fr(j-1,j));}
+      if(wal){const v=coef.p/coef.q*(k===0?Math.PI/2:1);
+        s+='<span class="ok">Llegaste a W<sub>'+k+'</sub> = '+(k===0?'π/2':'1')+'. Entonces W<sub>'+N+'</sub> = '+fs(coef)+(k===0?'·π/2':'')+' ≈ '+dec(v,6)+'.</span>';}
+      else{
+        let t=terms.map((T,i)=>{const sg=T.c.p<0?(i?' − ':'−'):(i?' + ':'');const a=fs(fr(Math.abs(T.c.p),T.c.q));return sg+(a==='1'?'':a+'·')+'sen'+(T.p===1?' ':'^'+T.p+' ')+'x·cos x';}).join('');
+        const base=k===0?(coef.p===coef.q?'x':fs(coef)+'·x'):(coef.p===coef.q?'−cos x':'−'+fs(coef)+'·cos x');
+        t+=(t?(k===0?' + ':' '):'')+(k===1&&t?base.replace(/^−/,'− '):base);
+        s+='<span class="ok">Llegaste a I<sub>'+k+'</sub> = '+(k===0?'∫ dx = x':'∫ sen x dx = −cos x')+'. La primitiva completa:</span><span>∫ sen'+(N===1?' ':'^'+N+' ')+'x dx = '+t+' + C</span>';
+        s+='<span>Entre 0 y π/2 vale '+dec(W(N),6)+'.</span>';}
+    }else s+='<span>Pulsa «Bajar el exponente»: falta llegar a I<sub>0</sub> o I<sub>1</sub>.</span>';
+    $('#c10d-out').innerHTML=s;$('#c10d-bajar').disabled=k<=1;dibC();dibB();
+  }
+  $('#c10d-bajar').addEventListener('click',()=>{if(k>1)k-=2;leer();});
+  $('#c10d-ini').addEventListener('click',()=>{k=n();leer();});
+  $('#c10d-n').addEventListener('input',()=>{k=n();leer();});
+  $('#c10d-modo').addEventListener('change',leer);
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,dot,label}=window.Lab;
+  const dec=(v,d)=>{const r=(Math.round(v*Math.pow(10,d))/Math.pow(10,d));return (Object.is(r,-0)?0:r).toFixed(d).replace('.',',').replace('-','−');};
+  const T=()=>+$('#c10e-t').value;
+  let Ft=null;
+  const dibT=canvasWidget($('#c10e-ct'),.95,(ctx,w,h)=>{
+    const t=T(),c=Math.cos(t),s=Math.sin(t);
+    const F=frame(ctx,w,h,{x0:-1.25,x1:1.25,equal:true,cy:0,sx:.5,sy:.5});Ft=F;
+    F.clip();ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(F.X(0),F.Y(0),F.X(1)-F.X(0),0,Math.PI*2);ctx.stroke();
+    ctx.globalAlpha=.15;ctx.fillStyle=tok('--accent');ctx.beginPath();ctx.moveTo(F.X(0),F.Y(0));ctx.lineTo(F.X(c),F.Y(0));ctx.lineTo(F.X(c),F.Y(s));ctx.closePath();ctx.fill();ctx.globalAlpha=1;
+    ctx.lineWidth=3;ctx.strokeStyle=tok('--ink');ctx.beginPath();ctx.moveTo(F.X(0),F.Y(0));ctx.lineTo(F.X(c),F.Y(s));ctx.stroke();
+    ctx.strokeStyle=tok('--good');ctx.beginPath();ctx.moveTo(F.X(0),F.Y(0));ctx.lineTo(F.X(c),F.Y(0));ctx.stroke();
+    ctx.strokeStyle=tok('--warm');ctx.beginPath();ctx.moveTo(F.X(c),F.Y(0));ctx.lineTo(F.X(c),F.Y(s));ctx.stroke();
+    const q=8,sg=s>=0?1:-1;ctx.strokeStyle=tok('--ink');ctx.lineWidth=1;ctx.strokeRect(F.X(c)-q,sg>0?F.Y(0)-q:F.Y(0),q,q);
+    ctx.strokeStyle=tok('--c-tra');ctx.lineWidth=2;ctx.beginPath();ctx.arc(F.X(0),F.Y(0),22,0,-t,t>0);ctx.stroke();ctx.restore();
+    dot(ctx,F.X(c),F.Y(s),tok('--warm'),7);
+    label(ctx,'1',F.X(c/2)-12,F.Y(s/2)-8*sg,tok('--ink'),'right');
+    label(ctx,'θ',F.X(0)+26,F.Y(0)-12*sg,tok('--c-tra'));
+    label(ctx,'x',F.X(c)+8,F.Y(s/2),tok('--warm'));
+    label(ctx,'√(1−x²)',F.X(c/2),F.Y(0)+14*sg,tok('--good'),'center');
+  });
+  const dibG=canvasWidget($('#c10e-cg'),.95,(ctx,w,h)=>{
+    const t=T(),x=Math.sin(t),y=Math.cos(t);
+    const F=frame(ctx,w,h,{x0:-1.15,x1:1.15,equal:true,cy:0.45,sx:.5,sy:.5});
+    F.clip();
+    if($('#c10e-sector').checked){ctx.globalAlpha=.3;ctx.fillStyle=tok('--c-tra');ctx.beginPath();ctx.moveTo(F.X(0),F.Y(0));
+      const a0=Math.PI/2,a1=Math.PI/2-t;for(let i=0;i<=60;i++){const a=a0+(a1-a0)*i/60;ctx.lineTo(F.X(Math.cos(a)),F.Y(Math.sin(a)));}ctx.closePath();ctx.fill();ctx.globalAlpha=1;}
+    if($('#c10e-tri').checked){ctx.globalAlpha=.3;ctx.fillStyle=tok('--accent');ctx.beginPath();ctx.moveTo(F.X(0),F.Y(0));ctx.lineTo(F.X(x),F.Y(0));ctx.lineTo(F.X(x),F.Y(y));ctx.closePath();ctx.fill();ctx.globalAlpha=1;}
+    if(!$('#c10e-sector').checked&&!$('#c10e-tri').checked){ctx.globalAlpha=.3;ctx.fillStyle=tok('--good');ctx.beginPath();ctx.moveTo(F.X(0),F.Y(0));
+      for(let i=0;i<=80;i++){const u=x*i/80;ctx.lineTo(F.X(u),F.Y(Math.sqrt(1-u*u)));}ctx.lineTo(F.X(x),F.Y(0));ctx.closePath();ctx.fill();ctx.globalAlpha=1;}
+    ctx.strokeStyle=tok('--ink');ctx.lineWidth=1.2;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(F.X(0),F.Y(0));ctx.lineTo(F.X(x),F.Y(y));ctx.stroke();ctx.setLineDash([]);
+    ctx.restore();
+    curve(ctx,F,u=>Math.abs(u)<=1?Math.sqrt(1-u*u):NaN,tok('--ink'),2.6);
+    dot(ctx,F.X(x),F.Y(y),tok('--warm'),6);dot(ctx,F.X(x),F.Y(0),tok('--warm'),5);
+    label(ctx,'y = √(1 − x²)',F.X(-1.1),F.Y(1.12),tok('--ink'));
+  });
+  function leer(){
+    const t=T(),x=Math.sin(t),r=Math.sqrt(1-x*x);$('#c10e-t-o').textContent=dec(t,2);
+    const area=(Math.asin(x)+x*r)/2;
+    let s='<span class="big">θ = '+dec(t,2)+' rad → x = sen θ = '+dec(x,4)+'</span>';
+    s+='<span>La raíz: √(1 − x²) = √(1 − '+dec(x*x,4)+') = '+dec(r,4)+' = cos θ. Con θ entre −π/2 y π/2, cos θ ≥ 0 y la raíz no pierde el signo.</span>';
+    s+='<span>dx = cos θ dθ, así que ∫ √(1 − x²) dx = ∫ cos θ · cos θ dθ = ∫ cos²θ dθ.</span>';
+    s+='<span class="ok">∫₀ˣ √(1 − t²) dt = θ/2 + sen θ cos θ/2 = '+dec(t/2,4)+' + '+dec(x*r/2,4).replace(/^−(.*)/,'($&)')+' = '+dec(area,4)+'</span>';
+    s+='<span>Sector de ángulo θ: θ/2 = '+dec(t/2,4)+'. Triángulo de catetos x y √(1 − x²): '+dec(x*r/2,4)+'.'+(Math.abs(t)>1.5?' Con θ cerca de π/2, el área se acerca a π/4 ≈ 0,7854, un cuarto de círculo.':'')+'</span>';
+    $('#c10e-out').innerHTML=s;dibT();dibG();
+  }
+  $('#c10e-t').addEventListener('input',leer);['#c10e-sector','#c10e-tri'].forEach(id=>$(id).addEventListener('change',leer));
+  const cv=$('#c10e-ct');let arr=false;cv.style.touchAction='none';
+  const mover=ev=>{if(!Ft)return;const r=cv.getBoundingClientRect();const u=Ft.IX(ev.clientX-r.left),v=Ft.IY(ev.clientY-r.top);
+    let a=Math.atan2(v,u);if(u<0)a=v>=0?1.57:-1.57;a=Math.max(-1.57,Math.min(1.57,Math.round(a*100)/100));$('#c10e-t').value=a;leer();};
+  cv.addEventListener('pointerdown',ev=>{arr=true;cv.setPointerCapture(ev.pointerId);mover(ev);});
+  cv.addEventListener('pointermove',ev=>{if(arr)mover(ev);});
+  cv.addEventListener('pointerup',()=>{arr=false;});cv.addEventListener('pointercancel',()=>{arr=false;});
+  leer();
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve}=window.Lab;
+  const dec=(v,d)=>{const r=(Math.round(v*Math.pow(10,d))/Math.pow(10,d));return (Object.is(r,-0)?0:r).toFixed(d).replace('.',',').replace('-','−');};
+  const g=id=>+$(id).value;
+  const R=()=>[g('#c10b-r1'),g('#c10b-r2'),g('#c10b-r3')],C=()=>g('#c10b-c');
+  const coefs=(r,c)=>r.map((ri,i)=>{let d=1;r.forEach((rj,j)=>{if(j!==i)d*=ri-rj;});return (ri+c)/d;});
+  const rep=r=>r[0]===r[1]||r[0]===r[2]||r[1]===r[2];
+  const dib=canvasWidget($('#c10b-cv'),w=>w<520?.85:.55,(ctx,w,h)=>{
+    const r=R(),c=C();const F=frame(ctx,w,h,{x0:-5,x1:5,y0:-4,y1:4,sx:1,sy:1});
+    F.clip();ctx.strokeStyle=tok('--muted');ctx.setLineDash([3,4]);ctx.lineWidth=1;
+    r.forEach(ri=>{ctx.beginPath();ctx.moveTo(F.X(ri),F.Y(-4));ctx.lineTo(F.X(ri),F.Y(4));ctx.stroke();});ctx.setLineDash([]);ctx.restore();
+    const f=x=>(x+c)/((x-r[0])*(x-r[1])*(x-r[2]));
+    if(!rep(r)){const A=coefs(r,c),cols=[tok('--accent'),tok('--good'),tok('--c-apl')];
+      A.forEach((a,i)=>curve(ctx,F,x=>a/(x-r[i]),cols[i],1.6));
+      curve(ctx,F,f,tok('--ink'),3.2);
+      if($('#c10b-suma').checked)curve(ctx,F,x=>A.reduce((s,a,i)=>s+a/(x-r[i]),0),tok('--warm'),2,[3,5]);}
+    else curve(ctx,F,f,tok('--ink'),3.2);
+  });
+  function leer(){
+    const r=R(),c=C();
+    ['1','2','3'].forEach((k,i)=>$('#c10b-r'+k+'-o').textContent=dec(r[i],2));$('#c10b-c-o').textContent=dec(c,2);
+    const fac=x=>x===0?'x':'(x '+(x>0?'− '+dec(x,2):'+ '+dec(-x,2))+')';
+    let s='<span class="big">f(x) = (x '+(c>=0?'+ ':'− ')+dec(Math.abs(c),2)+') / ['+r.map(fac).join('·')+']</span>';
+    if(rep(r)){s+='<span class="warn">Dos raíces coinciden: el denominador tiene un factor repetido (x − r)². El método de cubrir ya no alcanza: la descomposición necesita un término A/(x − r) y otro B/(x − r)², y los coeficientes se hallan igualando numeradores.</span>';}
+    else{
+      const A=coefs(r,c);
+      A.forEach((a,i)=>{const otros=r.filter((_,j)=>j!==i);
+        s+='<span>A'+(i+1)+': se tapa '+fac(r[i])+' y se evalúa en x = '+dec(r[i],2)+': ('+dec(r[i],2)+' '+(c>=0?'+ ':'− ')+dec(Math.abs(c),2)+') / ['+otros.map(o=>'('+dec(r[i],2)+' − '+dec(o,2).replace(/^−(.*)/,'($&)')+')').join('·')+'] = '+dec(a,4)+'</span>';});
+      const t=A.map((a,i)=>(i?(a<0?' − ':' + '):(a<0?'−':''))+dec(Math.abs(a),4)+' ln|'+fac(r[i]).replace(/[()]/g,'')+'|').join('');
+      s+='<span class="ok">∫ f(x) dx = '+t+' + C</span>';
+      const mn=Math.min(Math.abs(r[0]-r[1]),Math.abs(r[0]-r[2]),Math.abs(r[1]-r[2]));
+      if(mn<=0.5)s+='<span>Dos raíces están muy cerca: los coeficientes crecen mucho y casi se cancelan. Es el aviso de que se acerca un factor repetido.</span>';
+      if(r.some(ri=>ri===-c))s+='<span>El numerador se anula en una raíz del denominador: ese coeficiente vale 0 y el factor se simplifica.</span>';
+    }
+    $('#c10b-out').innerHTML=s;dib();
+  }
+  ['#c10b-r1','#c10b-r2','#c10b-r3','#c10b-c'].forEach(id=>$(id).addEventListener('input',leer));$('#c10b-suma').addEventListener('change',leer);
+  leer();
+})();
+</script>
+</body>
+</html>

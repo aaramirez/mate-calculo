@@ -1,0 +1,947 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Teoremas del valor medio · Cálculo en una variable · Cálculo en una variable</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Límites, continuidad, derivada e integral de funciones de una variable real: teoremas del valor medio, Taylor, el teorema fundamental del cálculo, técnicas de integración, aplicaciones e integrales impropias.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="valor-medio">
+<header class="topbar"><a class="brand" href="index.html">Cálculo en <b>una variable</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 05 DE 12</span><h1>Los teoremas del valor medio y la regla de L'Hôpital</h1><p class="lede">Sofía recorrió 320 km en 4 horas: su velocidad media fue de 80 km/h. ¿Hubo un instante en que el velocímetro marcó exactamente 80? El sentido común dice que sí, y el teorema del valor medio lo demuestra para cualquier función derivable. Ese puente entre lo que pasa en un intervalo y lo que pasa en un punto sostiene casi todo lo que sigue: que derivada nula significa función constante, que derivada positiva significa función creciente, las desigualdades con derivadas y la regla de L'Hôpital para los límites indeterminados.</p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Teorema de Rolle, con demostración</h2><div class="prose"><p>Lanza una pelota hacia arriba y atrápala a la misma altura de la que salió. En algún momento del vuelo dejó de subir y empezó a bajar, y en ese instante su velocidad vertical fue cero. No hace falta saber nada de la pelota (cuánto pesa, con qué fuerza la lanzaste) para afirmarlo: basta que salga y llegue a la misma altura sin saltos. Ese es el teorema de Rolle.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en una caminata por un cerro que empieza y termina en el mismo pueblo, a la misma altura. Si el camino sube en algún tramo, en algún punto llegas a lo más alto, y ahí el camino está plano: ni sube ni baja. Si nunca sube ni baja, todo el camino es plano. En cualquier caso hay un punto plano.</p></div><div class="prose"><p>El viaje de Sofía da un ejemplo inmediato. Sale de Valle Alto en reposo y llega a Puerto Azul en reposo: su velocidad <span class="math">v(t)=120t-30t^2</span> km/h vale <span class="math">0</span> en <span class="math">t=0</span> y en <span class="math">t=4</span>. Rolle, aplicado a <span class="math">v</span>, dice que en algún instante la aceleración <span class="math">a(t)=v'(t)</span> fue cero. En efecto, <span class="math">a(t)=120-60t</span> se anula en <span class="math">t=2</span>: es el instante en que deja de acelerar y empieza a frenar, el de la velocidad máxima de <span class="math">120</span> km/h.</p><p>La demostración se apoya en un hecho sobre los extremos. En la cima de un cerro liso el suelo está plano: si la pendiente fuera positiva, un paso adelante subiría más; si fuera negativa, un paso atrás.</p></div><div class="enunciado enunciado-lema" id="c05-fermat"><p class="enunciado-t"><b>Lema 5.1</b> <span class="nombre">(Fermat: en un extremo interior la derivada se anula)</span></p><p>Sea <span class="math">f</span> definida en un intervalo abierto que contiene a <span class="math">c</span>. Si <span class="math">f</span> tiene en <span class="math">c</span> un máximo o un mínimo local y es derivable en <span class="math">c</span>, entonces <span class="math">f'(c)=0</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c05-fermat">Lema 5.1</a></summary><p>Supón que es un máximo local: hay <span class="math">\delta&gt;0</span> tal que <span class="math">f(c+h)\le f(c)</span> si <span class="math">|h|&lt;\delta</span>. Para <span class="math">0&lt;h&lt;\delta</span>, el cociente <span class="math">\dfrac{f(c+h)-f(c)}{h}</span> es <span class="math">\le0</span>, porque el numerador es <span class="math">\le0</span> y el denominador positivo; su límite cuando <span class="math">h\to0^+</span>, que es <span class="math">f'(c)</span>, es entonces <span class="math">\le0</span>. Para <span class="math">-\delta&lt;h&lt;0</span> el numerador sigue siendo <span class="math">\le0</span> y el denominador es negativo, así que el cociente es <span class="math">\ge0</span> y su límite por la izquierda, otra vez <span class="math">f'(c)</span>, es <span class="math">\ge0</span>. Juntas, <span class="math">f'(c)=0</span>. Un mínimo local de <span class="math">f</span> es un máximo local de <span class="math">-f</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>El lema dice dónde <b>buscar</b> extremos, no que los haya: <span class="math">f(x)=x^3</span> tiene <span class="math">f'(0)=0</span> y no tiene extremo en <span class="math">0</span>. Y pide que <span class="math">c</span> sea interior: <span class="math">f(x)=x</span> en <span class="math">[0,1]</span> tiene su máximo en <span class="math">1</span>, con <span class="math">f'(1)=1</span>.</p></div><div class="enunciado enunciado-teorema" id="c05-rolle"><p class="enunciado-t"><b>Teorema 5.2</b> <span class="nombre">(Rolle)</span></p><p>Sea <span class="math">f</span> continua en <span class="math">[a,b]</span> y derivable en <span class="math">(a,b)</span>, con <span class="math">f(a)=f(b)</span>. Entonces existe <span class="math">c\in(a,b)</span> con <span class="math">f'(c)=0</span>.</p></div><div class="prose"><p>La idea: una función continua en un intervalo cerrado alcanza su máximo y su mínimo; si los dos están en los extremos, la función es constante, y si no, uno de ellos es interior y el lema de Fermat hace el resto.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c05-rolle">Teorema 5.2</a></summary><p>Por el teorema de los valores extremos de Weierstrass (<a href="03-continuidad.html">cap. 3</a>), <span class="math">f</span> alcanza en <span class="math">[a,b]</span> un máximo <span class="math">M</span> y un mínimo <span class="math">m</span>. Si <span class="math">M=m</span>, <span class="math">f</span> es constante y <span class="math">f'(c)=0</span> para todo <span class="math">c\in(a,b)</span>. Si <span class="math">M&gt;m</span>, como <span class="math">f(a)=f(b)</span>, al menos uno de los dos valores, <span class="math">M</span> o <span class="math">m</span>, es distinto de <span class="math">f(a)</span>, y se alcanza en un punto <span class="math">c</span> que no es <span class="math">a</span> ni <span class="math">b</span>. Ese <span class="math">c</span> está en <span class="math">(a,b)</span>, <span class="math">f</span> es derivable allí y tiene un extremo, así que <span class="math">f'(c)=0</span> por el <a class="ref" href="#c05-fermat">Lema 5.1</a>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="05-diagrama-1"><div class="lienzo"><svg viewBox="0 0 820 345" style="min-width:680px" role="img" aria-label="Rolle en tres pasos, en tres paneles con la misma curva que sale y llega a la misma altura entre a y b. Primero, una línea de puntos naranja une los dos extremos, que están a la misma altura. Segundo, el máximo M de la curva está dentro del intervalo, en un punto c, mientras el mínimo está en los bordes. Tercero, en ese punto c la tangente dibujada en verde es horizontal: f prima de c es cero. Debajo, una nota: si el máximo y el mínimo están los dos en los bordes, la función es constante y cualquier c sirve.">
+<text x="20.0" y="26.0" class="t t-xs t-b k-tra">TRES PASOS: ALTURAS IGUALES, MÁXIMO INTERIOR, TANGENTE HORIZONTAL</text>
+<text x="142.5" y="56.0" class="t t-b" text-anchor="middle">1. f(a) = f(b)</text>
+<path d="M30.0 240.0 L255.0 240.0" class="ln" style="stroke-width:1.1"/>
+<path d="M48.8 70.0 L48.8 240.0" class="ln" style="stroke-width:1.1"/>
+<text x="48.8" y="255.0" class="t t-s t-mono t-m" text-anchor="middle">a</text>
+<text x="236.2" y="255.0" class="t t-s t-mono t-m" text-anchor="middle">b</text>
+<path d="M48.8 199.5 L49.5 199.0 L50.3 198.4 L51.1 197.9 L51.9 197.4 L52.7 196.8 L53.4 196.3 L54.2 195.7 L55.0 195.2 L55.8 194.6 L56.6 194.1 L57.3 193.5 L58.1 192.9 L58.9 192.4 L59.7 191.8 L60.5 191.3 L61.2 190.7 L62.0 190.2 L62.8 189.6 L63.6 189.0 L64.4 188.5 L65.2 187.9 L65.9 187.4 L66.7 186.8 L67.5 186.2 L68.3 185.7 L69.1 185.1 L69.8 184.6 L70.6 184.0 L71.4 183.4 L72.2 182.9 L73.0 182.3 L73.8 181.8 L74.5 181.2 L75.3 180.7 L76.1 180.1 L76.9 179.5 L77.7 179.0 L78.4 178.4 L79.2 177.9 L80.0 177.3 L80.8 176.8 L81.6 176.2 L82.3 175.7 L83.1 175.2 L83.9 174.6 L84.7 174.1 L85.5 173.5 L86.2 173.0 L87.0 172.5 L87.8 171.9 L88.6 171.4 L89.4 170.9 L90.2 170.3 L90.9 169.8 L91.7 169.3 L92.5 168.8 L93.3 168.3 L94.1 167.8 L94.8 167.2 L95.6 166.7 L96.4 166.2 L97.2 165.7 L98.0 165.2 L98.8 164.7 L99.5 164.2 L100.3 163.8 L101.1 163.3 L101.9 162.8 L102.7 162.3 L103.4 161.8 L104.2 161.4 L105.0 160.9 L105.8 160.4 L106.6 160.0 L107.3 159.5 L108.1 159.1 L108.9 158.6 L109.7 158.2 L110.5 157.7 L111.2 157.3 L112.0 156.9 L112.8 156.5 L113.6 156.0 L114.4 155.6 L115.2 155.2 L115.9 154.8 L116.7 154.4 L117.5 154.0 L118.3 153.6 L119.1 153.2 L119.8 152.8 L120.6 152.5 L121.4 152.1 L122.2 151.7 L123.0 151.4 L123.7 151.0 L124.5 150.7 L125.3 150.3 L126.1 150.0 L126.9 149.7 L127.7 149.4 L128.4 149.0 L129.2 148.7 L130.0 148.4 L130.8 148.1 L131.6 147.8 L132.3 147.5 L133.1 147.3 L133.9 147.0 L134.7 146.7 L135.5 146.5 L136.2 146.2 L137.0 146.0 L137.8 145.7 L138.6 145.5 L139.4 145.3 L140.2 145.1 L140.9 144.9 L141.7 144.7 L142.5 144.5 L143.3 144.3 L144.1 144.1 L144.8 143.9 L145.6 143.8 L146.4 143.6 L147.2 143.5 L148.0 143.3 L148.7 143.2 L149.5 143.1 L150.3 143.0 L151.1 142.9 L151.9 142.8 L152.7 142.7 L153.4 142.6 L154.2 142.5 L155.0 142.5 L155.8 142.4 L156.6 142.4 L157.3 142.4 L158.1 142.3 L158.9 142.3 L159.7 142.3 L160.5 142.3 L161.2 142.3 L162.0 142.3 L162.8 142.4 L163.6 142.4 L164.4 142.5 L165.2 142.5 L165.9 142.6 L166.7 142.7 L167.5 142.8 L168.3 142.9 L169.1 143.0 L169.8 143.1 L170.6 143.2 L171.4 143.4 L172.2 143.5 L173.0 143.7 L173.7 143.9 L174.5 144.1 L175.3 144.3 L176.1 144.5 L176.9 144.7 L177.7 144.9 L178.4 145.2 L179.2 145.4 L180.0 145.7 L180.8 145.9 L181.6 146.2 L182.3 146.5 L183.1 146.8 L183.9 147.2 L184.7 147.5 L185.5 147.8 L186.2 148.2 L187.0 148.6 L187.8 148.9 L188.6 149.3 L189.4 149.7 L190.2 150.2 L190.9 150.6 L191.7 151.0 L192.5 151.5 L193.3 152.0 L194.1 152.4 L194.8 152.9 L195.6 153.4 L196.4 154.0 L197.2 154.5 L198.0 155.0 L198.7 155.6 L199.5 156.2 L200.3 156.7 L201.1 157.3 L201.9 158.0 L202.7 158.6 L203.4 159.2 L204.2 159.9 L205.0 160.5 L205.8 161.2 L206.6 161.9 L207.3 162.6 L208.1 163.4 L208.9 164.1 L209.7 164.8 L210.5 165.6 L211.2 166.4 L212.0 167.2 L212.8 168.0 L213.6 168.8 L214.4 169.7 L215.2 170.5 L215.9 171.4 L216.7 172.3 L217.5 173.2 L218.3 174.1 L219.1 175.0 L219.8 176.0 L220.6 176.9 L221.4 177.9 L222.2 178.9 L223.0 179.9 L223.8 180.9 L224.5 182.0 L225.3 183.0 L226.1 184.1 L226.9 185.2 L227.7 186.3 L228.4 187.4 L229.2 188.5 L230.0 189.7 L230.8 190.9 L231.6 192.1 L232.3 193.3 L233.1 194.5 L233.9 195.7 L234.7 197.0 L235.5 198.2 L236.2 199.5" class="ln" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<path d="M48.8 199.5 L236.2 199.5" class="ln ln-d" style="stroke:var(--warm);stroke-width:1.6"/>
+<text x="142.5" y="217.5" class="t t-s k-warm" text-anchor="middle">misma altura</text>
+<circle cx="48.8" cy="199.5" r="4.5" style="fill:var(--accent)"/>
+<circle cx="236.2" cy="199.5" r="4.5" style="fill:var(--accent)"/>
+<text x="407.5" y="56.0" class="t t-b" text-anchor="middle">2. Weierstrass: hay máximo</text>
+<path d="M295.0 240.0 L520.0 240.0" class="ln" style="stroke-width:1.1"/>
+<path d="M313.8 70.0 L313.8 240.0" class="ln" style="stroke-width:1.1"/>
+<text x="313.8" y="255.0" class="t t-s t-mono t-m" text-anchor="middle">a</text>
+<text x="501.2" y="255.0" class="t t-s t-mono t-m" text-anchor="middle">b</text>
+<path d="M313.8 199.5 L314.5 199.0 L315.3 198.4 L316.1 197.9 L316.9 197.4 L317.7 196.8 L318.4 196.3 L319.2 195.7 L320.0 195.2 L320.8 194.6 L321.6 194.1 L322.3 193.5 L323.1 192.9 L323.9 192.4 L324.7 191.8 L325.5 191.3 L326.2 190.7 L327.0 190.2 L327.8 189.6 L328.6 189.0 L329.4 188.5 L330.2 187.9 L330.9 187.4 L331.7 186.8 L332.5 186.2 L333.3 185.7 L334.1 185.1 L334.8 184.6 L335.6 184.0 L336.4 183.4 L337.2 182.9 L338.0 182.3 L338.8 181.8 L339.5 181.2 L340.3 180.7 L341.1 180.1 L341.9 179.5 L342.7 179.0 L343.4 178.4 L344.2 177.9 L345.0 177.3 L345.8 176.8 L346.6 176.2 L347.3 175.7 L348.1 175.2 L348.9 174.6 L349.7 174.1 L350.5 173.5 L351.2 173.0 L352.0 172.5 L352.8 171.9 L353.6 171.4 L354.4 170.9 L355.2 170.3 L355.9 169.8 L356.7 169.3 L357.5 168.8 L358.3 168.3 L359.1 167.8 L359.8 167.2 L360.6 166.7 L361.4 166.2 L362.2 165.7 L363.0 165.2 L363.8 164.7 L364.5 164.2 L365.3 163.8 L366.1 163.3 L366.9 162.8 L367.7 162.3 L368.4 161.8 L369.2 161.4 L370.0 160.9 L370.8 160.4 L371.6 160.0 L372.3 159.5 L373.1 159.1 L373.9 158.6 L374.7 158.2 L375.5 157.7 L376.2 157.3 L377.0 156.9 L377.8 156.5 L378.6 156.0 L379.4 155.6 L380.2 155.2 L380.9 154.8 L381.7 154.4 L382.5 154.0 L383.3 153.6 L384.1 153.2 L384.8 152.8 L385.6 152.5 L386.4 152.1 L387.2 151.7 L388.0 151.4 L388.8 151.0 L389.5 150.7 L390.3 150.3 L391.1 150.0 L391.9 149.7 L392.7 149.4 L393.4 149.0 L394.2 148.7 L395.0 148.4 L395.8 148.1 L396.6 147.8 L397.3 147.5 L398.1 147.3 L398.9 147.0 L399.7 146.7 L400.5 146.5 L401.2 146.2 L402.0 146.0 L402.8 145.7 L403.6 145.5 L404.4 145.3 L405.2 145.1 L405.9 144.9 L406.7 144.7 L407.5 144.5 L408.3 144.3 L409.1 144.1 L409.8 143.9 L410.6 143.8 L411.4 143.6 L412.2 143.5 L413.0 143.3 L413.8 143.2 L414.5 143.1 L415.3 143.0 L416.1 142.9 L416.9 142.8 L417.7 142.7 L418.4 142.6 L419.2 142.5 L420.0 142.5 L420.8 142.4 L421.6 142.4 L422.3 142.4 L423.1 142.3 L423.9 142.3 L424.7 142.3 L425.5 142.3 L426.2 142.3 L427.0 142.3 L427.8 142.4 L428.6 142.4 L429.4 142.5 L430.2 142.5 L430.9 142.6 L431.7 142.7 L432.5 142.8 L433.3 142.9 L434.1 143.0 L434.8 143.1 L435.6 143.2 L436.4 143.4 L437.2 143.5 L438.0 143.7 L438.8 143.9 L439.5 144.1 L440.3 144.3 L441.1 144.5 L441.9 144.7 L442.7 144.9 L443.4 145.2 L444.2 145.4 L445.0 145.7 L445.8 145.9 L446.6 146.2 L447.3 146.5 L448.1 146.8 L448.9 147.2 L449.7 147.5 L450.5 147.8 L451.2 148.2 L452.0 148.6 L452.8 148.9 L453.6 149.3 L454.4 149.7 L455.2 150.2 L455.9 150.6 L456.7 151.0 L457.5 151.5 L458.3 152.0 L459.1 152.4 L459.8 152.9 L460.6 153.4 L461.4 154.0 L462.2 154.5 L463.0 155.0 L463.8 155.6 L464.5 156.2 L465.3 156.7 L466.1 157.3 L466.9 158.0 L467.7 158.6 L468.4 159.2 L469.2 159.9 L470.0 160.5 L470.8 161.2 L471.6 161.9 L472.3 162.6 L473.1 163.4 L473.9 164.1 L474.7 164.8 L475.5 165.6 L476.2 166.4 L477.0 167.2 L477.8 168.0 L478.6 168.8 L479.4 169.7 L480.2 170.5 L480.9 171.4 L481.7 172.3 L482.5 173.2 L483.3 174.1 L484.1 175.0 L484.8 176.0 L485.6 176.9 L486.4 177.9 L487.2 178.9 L488.0 179.9 L488.8 180.9 L489.5 182.0 L490.3 183.0 L491.1 184.1 L491.9 185.2 L492.7 186.3 L493.4 187.4 L494.2 188.5 L495.0 189.7 L495.8 190.9 L496.6 192.1 L497.3 193.3 L498.1 194.5 L498.9 195.7 L499.7 197.0 L500.5 198.2 L501.2 199.5" class="ln" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<path d="M424.8 240.0 L424.8 142.3" class="ln ln-d" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="424.8" y="255.0" class="t t-s t-mono t-b" text-anchor="middle">c</text>
+<text x="424.8" y="130.3" class="t t-s t-b" text-anchor="middle">máximo M</text>
+<text x="507.2" y="219.5" class="t t-xs t-m" text-anchor="end">mínimo en los bordes</text>
+<circle cx="424.8" cy="142.3" r="5.5" style="fill:var(--warm)"/>
+<circle cx="313.8" cy="199.5" r="4.5" style="fill:var(--accent)"/>
+<circle cx="501.2" cy="199.5" r="4.5" style="fill:var(--accent)"/>
+<text x="672.5" y="56.0" class="t t-b" text-anchor="middle">3. Fermat: f′(c) = 0</text>
+<path d="M560.0 240.0 L785.0 240.0" class="ln" style="stroke-width:1.1"/>
+<path d="M578.8 70.0 L578.8 240.0" class="ln" style="stroke-width:1.1"/>
+<text x="578.8" y="255.0" class="t t-s t-mono t-m" text-anchor="middle">a</text>
+<text x="766.2" y="255.0" class="t t-s t-mono t-m" text-anchor="middle">b</text>
+<path d="M578.8 199.5 L579.5 199.0 L580.3 198.4 L581.1 197.9 L581.9 197.4 L582.7 196.8 L583.4 196.3 L584.2 195.7 L585.0 195.2 L585.8 194.6 L586.6 194.1 L587.3 193.5 L588.1 192.9 L588.9 192.4 L589.7 191.8 L590.5 191.3 L591.2 190.7 L592.0 190.2 L592.8 189.6 L593.6 189.0 L594.4 188.5 L595.2 187.9 L595.9 187.4 L596.7 186.8 L597.5 186.2 L598.3 185.7 L599.1 185.1 L599.8 184.6 L600.6 184.0 L601.4 183.4 L602.2 182.9 L603.0 182.3 L603.8 181.8 L604.5 181.2 L605.3 180.7 L606.1 180.1 L606.9 179.5 L607.7 179.0 L608.4 178.4 L609.2 177.9 L610.0 177.3 L610.8 176.8 L611.6 176.2 L612.3 175.7 L613.1 175.2 L613.9 174.6 L614.7 174.1 L615.5 173.5 L616.2 173.0 L617.0 172.5 L617.8 171.9 L618.6 171.4 L619.4 170.9 L620.2 170.3 L620.9 169.8 L621.7 169.3 L622.5 168.8 L623.3 168.3 L624.1 167.8 L624.8 167.2 L625.6 166.7 L626.4 166.2 L627.2 165.7 L628.0 165.2 L628.8 164.7 L629.5 164.2 L630.3 163.8 L631.1 163.3 L631.9 162.8 L632.7 162.3 L633.4 161.8 L634.2 161.4 L635.0 160.9 L635.8 160.4 L636.6 160.0 L637.3 159.5 L638.1 159.1 L638.9 158.6 L639.7 158.2 L640.5 157.7 L641.2 157.3 L642.0 156.9 L642.8 156.5 L643.6 156.0 L644.4 155.6 L645.2 155.2 L645.9 154.8 L646.7 154.4 L647.5 154.0 L648.3 153.6 L649.1 153.2 L649.8 152.8 L650.6 152.5 L651.4 152.1 L652.2 151.7 L653.0 151.4 L653.8 151.0 L654.5 150.7 L655.3 150.3 L656.1 150.0 L656.9 149.7 L657.7 149.4 L658.4 149.0 L659.2 148.7 L660.0 148.4 L660.8 148.1 L661.6 147.8 L662.3 147.5 L663.1 147.3 L663.9 147.0 L664.7 146.7 L665.5 146.5 L666.2 146.2 L667.0 146.0 L667.8 145.7 L668.6 145.5 L669.4 145.3 L670.2 145.1 L670.9 144.9 L671.7 144.7 L672.5 144.5 L673.3 144.3 L674.1 144.1 L674.8 143.9 L675.6 143.8 L676.4 143.6 L677.2 143.5 L678.0 143.3 L678.8 143.2 L679.5 143.1 L680.3 143.0 L681.1 142.9 L681.9 142.8 L682.7 142.7 L683.4 142.6 L684.2 142.5 L685.0 142.5 L685.8 142.4 L686.6 142.4 L687.3 142.4 L688.1 142.3 L688.9 142.3 L689.7 142.3 L690.5 142.3 L691.2 142.3 L692.0 142.3 L692.8 142.4 L693.6 142.4 L694.4 142.5 L695.2 142.5 L695.9 142.6 L696.7 142.7 L697.5 142.8 L698.3 142.9 L699.1 143.0 L699.8 143.1 L700.6 143.2 L701.4 143.4 L702.2 143.5 L703.0 143.7 L703.8 143.9 L704.5 144.1 L705.3 144.3 L706.1 144.5 L706.9 144.7 L707.7 144.9 L708.4 145.2 L709.2 145.4 L710.0 145.7 L710.8 145.9 L711.6 146.2 L712.3 146.5 L713.1 146.8 L713.9 147.2 L714.7 147.5 L715.5 147.8 L716.2 148.2 L717.0 148.6 L717.8 148.9 L718.6 149.3 L719.4 149.7 L720.2 150.2 L720.9 150.6 L721.7 151.0 L722.5 151.5 L723.3 152.0 L724.1 152.4 L724.8 152.9 L725.6 153.4 L726.4 154.0 L727.2 154.5 L728.0 155.0 L728.8 155.6 L729.5 156.2 L730.3 156.7 L731.1 157.3 L731.9 158.0 L732.7 158.6 L733.4 159.2 L734.2 159.9 L735.0 160.5 L735.8 161.2 L736.6 161.9 L737.3 162.6 L738.1 163.4 L738.9 164.1 L739.7 164.8 L740.5 165.6 L741.2 166.4 L742.0 167.2 L742.8 168.0 L743.6 168.8 L744.4 169.7 L745.2 170.5 L745.9 171.4 L746.7 172.3 L747.5 173.2 L748.3 174.1 L749.1 175.0 L749.8 176.0 L750.6 176.9 L751.4 177.9 L752.2 178.9 L753.0 179.9 L753.8 180.9 L754.5 182.0 L755.3 183.0 L756.1 184.1 L756.9 185.2 L757.7 186.3 L758.4 187.4 L759.2 188.5 L760.0 189.7 L760.8 190.9 L761.6 192.1 L762.3 193.3 L763.1 194.5 L763.9 195.7 L764.7 197.0 L765.5 198.2 L766.2 199.5" class="ln" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<path d="M689.8 240.0 L689.8 142.3" class="ln ln-d" style="stroke:var(--muted);stroke-width:1.2"/>
+<text x="689.8" y="255.0" class="t t-s t-mono t-b" text-anchor="middle">c</text>
+<path d="M628.9 142.3 L750.8 142.3" class="ln" style="stroke:var(--good);stroke-width:2.4"/>
+<text x="689.8" y="130.3" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">tangente horizontal</text>
+<circle cx="689.8" cy="142.3" r="5.5" style="fill:var(--warm)"/>
+<circle cx="578.8" cy="199.5" r="4.5" style="fill:var(--accent)"/>
+<circle cx="766.2" cy="199.5" r="4.5" style="fill:var(--accent)"/>
+<rect x="30.0" y="272.0" width="755.0" height="58.0" rx="10" class="caja"/>
+<text x="408.0" y="296.0" class="t t-s" text-anchor="middle">Si el máximo y el mínimo están los dos en los bordes, M = m y f es constante:</text>
+<text x="408.0" y="316.0" class="t t-s" text-anchor="middle">entonces f′(c) = 0 para todo c de (a, b), y cualquier c sirve.</text>
+</svg></div><figcaption><b>Rolle en tres pasos.</b> A la izquierda, una curva que sale y llega a la misma altura <span class="math">f(a)=f(b)</span>, con la recta de puntos que une los extremos. En el centro, Weierstrass marca su máximo, que cae dentro del intervalo. A la derecha, Fermat dibuja ahí la tangente horizontal: <span class="math">f'(c)=0</span>. Debajo, el caso en que el máximo y el mínimo están en los bordes: la función es constante y cualquier <span class="math">c</span> sirve.</figcaption></figure><div class="prose"><p>Las tres hipótesis hacen falta, y cada una tiene su contraejemplo. Sin continuidad en un extremo, <span class="math">f(x)=x</span> en <span class="math">[0,1)</span> con <span class="math">f(1)=0</span> cumple <span class="math">f(0)=f(1)</span> pero <span class="math">f'=1</span> en todo el interior. Sin derivabilidad, <span class="math">f(x)=|x|</span> en <span class="math">[-1,1]</span> tiene <span class="math">f(-1)=f(1)</span> y su mínimo en <span class="math">0</span>, donde hay pico y no derivada; en el resto, <span class="math">f'=\pm1</span>. Y sin alturas iguales, <span class="math">f(x)=x</span> en <span class="math">[0,1]</span> no tiene ninguna tangente horizontal.</p></div><figure class="fig fig-comparacion" id="05-diagrama-2"><div class="lienzo"><svg viewBox="0 0 820 332" style="min-width:680px" role="img" aria-label="Tres contraejemplos del teorema de Rolle, uno por hipótesis. Primer panel, sin continuidad en b: la recta f de x igual a x sube de 0 a casi 1 con un círculo hueco en la altura 1, y en x igual a 1 la función vale 0, marcado en rojo; la derivada es 1 en todo el interior. Segundo panel, sin derivada en un punto: la gráfica en forma de V de valor absoluto de x entre menos 1 y 1, con el pico en el origen marcado en rojo; la derivada es más o menos 1 en el resto. Tercer panel, sin alturas iguales: la recta f de x igual a x en el intervalo de 0 a 1, que empieza en 0 y termina en 1. Abajo, la conclusión: en los tres casos la derivada nunca vale cero en el interior.">
+<text x="20.0" y="26.0" class="t t-xs t-b k-tra">SI FALTA UNA HIPÓTESIS, PUEDE NO HABER TANGENTE HORIZONTAL</text>
+<rect x="30.0" y="44.0" width="235.0" height="250.0" rx="10" class="caja"/>
+<text x="147.0" y="68.0" class="t t-b k-red" text-anchor="middle">Sin continuidad en b</text>
+<path d="M60.0 203.6 L235.0 203.6" class="ln" style="stroke-width:1.1"/>
+<path d="M78.8 88.0 L78.8 218.0" class="ln" style="stroke-width:1.1"/>
+<path d="M203.8 200.6 L203.8 206.6" class="ln"/>
+<text x="203.8" y="218.6" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M75.8 107.3 L81.8 107.3" class="ln"/>
+<text x="72.8" y="111.3" class="t t-s t-mono t-m" text-anchor="end">1</text>
+<path d="M78.8 203.6 L140.3 156.1 L201.9 108.7" class="ln" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<circle cx="203.8" cy="107.3" r="5.5" style="fill:var(--card);stroke:var(--accent);stroke-width:2"/>
+<circle cx="203.8" cy="203.6" r="5.5" style="fill:var(--c-red)"/>
+<circle cx="78.8" cy="203.6" r="4.5" style="fill:var(--accent)"/>
+<text x="147.0" y="246.0" class="t t-s t-mono" text-anchor="middle">f(x) = x en [0, 1), f(1) = 0</text>
+<text x="147.0" y="266.0" class="t t-s t-m" text-anchor="middle">f′ = 1 en todo (0, 1)</text>
+<rect x="295.0" y="44.0" width="235.0" height="250.0" rx="10" class="caja"/>
+<text x="412.0" y="68.0" class="t t-b k-red" text-anchor="middle">Sin derivada en un punto</text>
+<path d="M325.0 203.6 L500.0 203.6" class="ln" style="stroke-width:1.1"/>
+<path d="M412.5 88.0 L412.5 218.0" class="ln" style="stroke-width:1.1"/>
+<path d="M339.6 200.6 L339.6 206.6" class="ln"/>
+<text x="339.6" y="218.6" class="t t-s t-mono t-m" text-anchor="middle">−1</text>
+<path d="M485.4 200.6 L485.4 206.6" class="ln"/>
+<text x="485.4" y="218.6" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M409.5 107.3 L415.5 107.3" class="ln"/>
+<text x="406.5" y="111.3" class="t t-s t-mono t-m" text-anchor="end">1</text>
+<path d="M339.6 107.3 L412.5 203.6 L485.4 107.3" class="ln" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<circle cx="412.5" cy="203.6" r="5.5" style="fill:var(--c-red)"/>
+<circle cx="339.6" cy="107.3" r="4.5" style="fill:var(--accent)"/>
+<circle cx="485.4" cy="107.3" r="4.5" style="fill:var(--accent)"/>
+<text x="412.0" y="246.0" class="t t-s t-mono" text-anchor="middle">f(x) = |x| en [−1, 1]</text>
+<text x="412.0" y="266.0" class="t t-s t-m" text-anchor="middle">pico en 0; f′ = ±1 en el resto</text>
+<rect x="560.0" y="44.0" width="235.0" height="250.0" rx="10" class="caja"/>
+<text x="677.0" y="68.0" class="t t-b k-red" text-anchor="middle">Sin alturas iguales</text>
+<path d="M590.0 203.6 L765.0 203.6" class="ln" style="stroke-width:1.1"/>
+<path d="M608.8 88.0 L608.8 218.0" class="ln" style="stroke-width:1.1"/>
+<path d="M733.8 200.6 L733.8 206.6" class="ln"/>
+<text x="733.8" y="218.6" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M605.8 107.3 L611.8 107.3" class="ln"/>
+<text x="602.8" y="111.3" class="t t-s t-mono t-m" text-anchor="end">1</text>
+<path d="M608.8 203.6 L671.2 155.4 L733.8 107.3" class="ln" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<circle cx="608.8" cy="203.6" r="4.5" style="fill:var(--accent)"/>
+<circle cx="733.8" cy="107.3" r="5.5" style="fill:var(--c-red)"/>
+<text x="677.0" y="246.0" class="t t-s t-mono" text-anchor="middle">f(x) = x en [0, 1]</text>
+<text x="677.0" y="266.0" class="t t-s t-m" text-anchor="middle">f(0) = 0 ≠ 1 = f(1)</text>
+<text x="410.0" y="318.0" class="t t-s t-b" text-anchor="middle">En los tres casos f′ nunca vale 0 en el interior: cada hipótesis de Rolle es necesaria.</text>
+</svg></div><figcaption><b>Lo que pasa si falta una hipótesis.</b> Tres paneles. Primero, una recta que sube y un extremo derecho que salta hacia abajo: no es continua en <span class="math">[a,b]</span>. Segundo, el pico de <span class="math">|x|</span>: no es derivable en <span class="math">0</span>, justo donde está el mínimo. Tercero, una recta inclinada: las alturas de los extremos no son iguales. En ninguno hay tangente horizontal.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="c05-ej-rolle"><p class="enunciado-t"><b>Ejemplo 5.3</b> <span class="nombre">(una raíz y no más)</span></p><p>La ecuación <span class="math">x^5+x-1=0</span> tiene una raíz real, y solo una. Que tiene una lo dice Bolzano (<a href="03-continuidad.html">cap. 3</a>): <span class="math">p(x)=x^5+x-1</span> vale <span class="math">-1</span> en <span class="math">0</span> y <span class="math">1</span> en <span class="math">1</span>. Si tuviera dos, <span class="math">r&lt;s</span>, entonces <span class="math">p(r)=p(s)=0</span> y Rolle daría un <span class="math">c</span> entre ellas con <span class="math">p'(c)=5c^4+1=0</span>, imposible porque <span class="math">5c^4+1\ge1</span>. Bolzano encuentra raíces y Rolle las cuenta.</p></div><div class="lab" id="05-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Rolle paso a paso: la animación iguala las alturas de los extremos, busca el máximo en el interior y muestra que ahí la tangente es horizontal</h3></div><p class="hint">Elige una curva y pulsa «Reproducir», o mueve el deslizador de progreso. Primero la curva se inclina hasta que sus extremos quedan a la misma altura (se le resta una recta). Después una línea vertical barre el intervalo y va guardando el punto más alto visto. Al final dibuja la tangente en ese máximo, horizontal. La lectura dice en qué fase estás, la diferencia de alturas y el punto <span class="math">c</span> con su derivada.</p><div class="btns" id="c5c-fn" role="group" aria-label="Curva">
+  <button type="button" data-k="0" aria-pressed="true">una loma</button>
+  <button type="button" data-k="1" aria-pressed="false">una onda</button>
+  <button type="button" data-k="2" aria-pressed="false">un valle</button>
+</div>
+<div class="ctls">
+  <label class="ctl">progreso <output id="c5c-p-o"></output>
+    <input id="c5c-p" type="range" min="0" max="300" step="1" value="0"></label>
+</div>
+<div class="btns" role="group" aria-label="Animación">
+  <button type="button" id="c5c-play" class="primary">Reproducir</button>
+  <button type="button" id="c5c-reset">Reiniciar</button>
+</div>
+<canvas id="c5c-cv" role="img" aria-label="Animación del teorema de Rolle en tres fases sobre el intervalo de 0 a 4: la curva se inclina hasta que sus extremos quedan a la misma altura, una línea vertical barre el intervalo guardando el punto más alto, y al final se dibuja en ese punto una tangente horizontal verde"></canvas>
+<p class="hint">Fase 1 (0 a 100): se resta una recta hasta igualar las alturas. Fase 2 (100 a 200): el barrido busca el extremo. Fase 3 (200 a 300): la tangente horizontal.</p>
+<div class="legend"><span><i style="background:var(--muted)"></i>curva original f</span><span><i style="background:var(--accent)"></i>curva inclinada g</span><span><i style="background:var(--warm)"></i>extremo encontrado</span><span><i style="background:var(--good)"></i>tangente horizontal</span></div>
+<div class="readout texto" id="c5c-out" aria-live="polite"></div></div></section>
+<section><h2>Teorema del valor medio de Lagrange y su lectura en el viaje: en algún instante el velocímetro marcó la media</h2><div class="prose"><p>Sofía recorrió <span class="math">s(4)=320</span> km en <span class="math">4</span> horas. Su <b>velocidad media</b> (<i>average velocity</i>) fue <span class="math">\dfrac{s(4)-s(0)}{4-0}=80</span> km/h, la pendiente de la <b>cuerda</b> (<i>secant line</i>) que une los extremos de la gráfica de <span class="math">s</span>. El velocímetro, en cambio, marca la <b>velocidad instantánea</b>, la pendiente de la tangente. ¿Marcó <span class="math">80</span> en algún momento? Al principio iba más despacio que <span class="math">80</span> y en la hora <span class="math">2</span> iba a <span class="math">120</span>: tuvo que pasar por <span class="math">80</span>. El teorema del valor medio lo garantiza siempre, aunque no se conozca la fórmula.</p></div><div class="enunciado enunciado-teorema" id="c05-tvm"><p class="enunciado-t"><b>Teorema 5.4</b> <span class="nombre">(del valor medio, de Lagrange)</span></p><p>Sea <span class="math">f</span> continua en <span class="math">[a,b]</span> y derivable en <span class="math">(a,b)</span>. Entonces existe <span class="math">c\in(a,b)</span> con</p><div class="math-display" id="eq:c05-tvm">f'(c)=\frac{f(b)-f(a)}{b-a}.\tag{5.1}</div></div><div class="prose"><p>Es Rolle con la cabeza inclinada: si se mira la curva tomando la cuerda como si fuera el suelo, los dos extremos quedan a la misma altura, y Rolle da un punto donde la curva va paralela a ese suelo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c05-tvm">Teorema 5.4</a></summary><p>Sea <span class="math">m=\dfrac{f(b)-f(a)}{b-a}</span>, la pendiente de la cuerda, y sea <span class="math">h(x)=f(x)-\bigl[f(a)+m(x-a)\bigr]</span>, la distancia vertical entre la curva y la cuerda. Es continua en <span class="math">[a,b]</span> y derivable en <span class="math">(a,b)</span>, por serlo <span class="math">f</span> y la recta, y <span class="math">h(a)=0</span>, <span class="math">h(b)=f(b)-f(a)-m(b-a)=0</span>. Por el <a class="ref" href="#c05-rolle">Teorema 5.2</a> hay <span class="math">c\in(a,b)</span> con <span class="math">h'(c)=f'(c)-m=0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="05-diagrama-3"><div class="lienzo"><svg viewBox="0 0 820 356" style="min-width:680px" role="img" aria-label="Demostración del teorema del valor medio. A la izquierda, una curva f entre a y b, la cuerda de puntos que une sus extremos, con pendiente m, y en el punto c una tangente verde paralela a la cuerda. Una flecha rotulada restar lleva al panel derecho: la función h igual a f menos la cuerda, que vale cero en a y en b, tiene su máximo en el mismo c y allí su tangente verde es horizontal, h prima de c igual a cero, por Rolle. Abajo, la cuenta: h prima de c es f prima de c menos m, igual a cero, así que f prima de c es la pendiente de la cuerda.">
+<defs><marker id="m05-d3-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20.0" y="26.0" class="t t-xs t-b k-tra">LAGRANGE ES ROLLE APLICADO A h = f − CUERDA</text>
+<text x="210.0" y="50.0" class="t t-b" text-anchor="middle">la curva f y su cuerda</text>
+<path d="M50.0 280.0 L370.0 280.0" class="ln" style="stroke-width:1.1"/>
+<path d="M70.0 60.0 L70.0 280.0" class="ln" style="stroke-width:1.1"/>
+<text x="370.0" y="274.0" class="t t-s t-m" text-anchor="end">x</text>
+<text x="76.0" y="70.0" class="t t-s t-m">y</text>
+<text x="70.0" y="295.0" class="t t-s t-mono t-m" text-anchor="middle">a</text>
+<text x="336.7" y="295.0" class="t t-s t-mono t-m" text-anchor="middle">b</text>
+<path d="M70.0 212.3 L336.7 90.5" class="ln ln-d" style="stroke:var(--muted);stroke-width:1.8"/>
+<path d="M70.0 212.3 L71.1 210.1 L72.2 207.8 L73.3 205.7 L74.4 203.5 L75.6 201.3 L76.7 199.2 L77.8 197.1 L78.9 195.1 L80.0 193.0 L81.1 191.0 L82.2 189.0 L83.3 187.1 L84.4 185.1 L85.6 183.2 L86.7 181.3 L87.8 179.4 L88.9 177.6 L90.0 175.7 L91.1 173.9 L92.2 172.2 L93.3 170.4 L94.4 168.7 L95.6 167.0 L96.7 165.3 L97.8 163.6 L98.9 162.0 L100.0 160.3 L101.1 158.7 L102.2 157.2 L103.3 155.6 L104.4 154.1 L105.6 152.6 L106.7 151.1 L107.8 149.6 L108.9 148.2 L110.0 146.7 L111.1 145.3 L112.2 143.9 L113.3 142.6 L114.4 141.2 L115.6 139.9 L116.7 138.6 L117.8 137.3 L118.9 136.1 L120.0 134.8 L121.1 133.6 L122.2 132.4 L123.3 131.2 L124.4 130.0 L125.6 128.9 L126.7 127.7 L127.8 126.6 L128.9 125.5 L130.0 124.5 L131.1 123.4 L132.2 122.4 L133.3 121.3 L134.4 120.3 L135.6 119.4 L136.7 118.4 L137.8 117.4 L138.9 116.5 L140.0 115.6 L141.1 114.7 L142.2 113.8 L143.3 112.9 L144.4 112.1 L145.6 111.3 L146.7 110.4 L147.8 109.6 L148.9 108.9 L150.0 108.1 L151.1 107.3 L152.2 106.6 L153.3 105.9 L154.4 105.2 L155.6 104.5 L156.7 103.8 L157.8 103.1 L158.9 102.5 L160.0 101.9 L161.1 101.2 L162.2 100.6 L163.3 100.1 L164.4 99.5 L165.6 98.9 L166.7 98.4 L167.8 97.8 L168.9 97.3 L170.0 96.8 L171.1 96.3 L172.2 95.8 L173.3 95.4 L174.4 94.9 L175.6 94.5 L176.7 94.0 L177.8 93.6 L178.9 93.2 L180.0 92.8 L181.1 92.4 L182.2 92.1 L183.3 91.7 L184.4 91.4 L185.6 91.0 L186.7 90.7 L187.8 90.4 L188.9 90.1 L190.0 89.8 L191.1 89.5 L192.2 89.2 L193.3 89.0 L194.4 88.7 L195.6 88.5 L196.7 88.3 L197.8 88.0 L198.9 87.8 L200.0 87.6 L201.1 87.4 L202.2 87.3 L203.3 87.1 L204.4 86.9 L205.6 86.8 L206.7 86.6 L207.8 86.5 L208.9 86.3 L210.0 86.2 L211.1 86.1 L212.2 86.0 L213.3 85.9 L214.4 85.8 L215.6 85.7 L216.7 85.6 L217.8 85.6 L218.9 85.5 L220.0 85.5 L221.1 85.4 L222.2 85.4 L223.3 85.3 L224.4 85.3 L225.6 85.3 L226.7 85.3 L227.8 85.3 L228.9 85.3 L230.0 85.3 L231.1 85.3 L232.2 85.3 L233.3 85.3 L234.4 85.3 L235.6 85.4 L236.7 85.4 L237.8 85.4 L238.9 85.5 L240.0 85.5 L241.1 85.6 L242.2 85.6 L243.3 85.7 L244.4 85.7 L245.6 85.8 L246.7 85.9 L247.8 85.9 L248.9 86.0 L250.0 86.1 L251.1 86.2 L252.2 86.3 L253.3 86.4 L254.4 86.5 L255.6 86.5 L256.7 86.6 L257.8 86.7 L258.9 86.8 L260.0 86.9 L261.1 87.0 L262.2 87.2 L263.3 87.3 L264.4 87.4 L265.6 87.5 L266.7 87.6 L267.8 87.7 L268.9 87.8 L270.0 87.9 L271.1 88.0 L272.2 88.1 L273.3 88.3 L274.4 88.4 L275.6 88.5 L276.7 88.6 L277.8 88.7 L278.9 88.8 L280.0 88.9 L281.1 89.1 L282.2 89.2 L283.3 89.3 L284.4 89.4 L285.6 89.5 L286.7 89.6 L287.8 89.7 L288.9 89.8 L290.0 89.9 L291.1 90.0 L292.2 90.1 L293.3 90.2 L294.4 90.3 L295.6 90.4 L296.7 90.4 L297.8 90.5 L298.9 90.6 L300.0 90.7 L301.1 90.8 L302.2 90.8 L303.3 90.9 L304.4 90.9 L305.6 91.0 L306.7 91.1 L307.8 91.1 L308.9 91.2 L310.0 91.2 L311.1 91.2 L312.2 91.3 L313.3 91.3 L314.4 91.3 L315.6 91.3 L316.7 91.3 L317.8 91.3 L318.9 91.3 L320.0 91.3 L321.1 91.3 L322.2 91.3 L323.3 91.3 L324.4 91.3 L325.6 91.2 L326.7 91.2 L327.8 91.1 L328.9 91.1 L330.0 91.0 L331.1 90.9 L332.2 90.9 L333.3 90.8 L334.4 90.7 L335.6 90.6 L336.7 90.5" class="ln" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<path d="M89.4 133.6 L249.4 60.5" class="ln" style="stroke:var(--good);stroke-width:2.4"/>
+<path d="M169.4 280.0 L169.4 97.1" class="ln ln-d" style="stroke:var(--muted);stroke-width:1.1"/>
+<text x="169.4" y="295.0" class="t t-s t-mono t-b" text-anchor="middle">c</text>
+<circle cx="169.4" cy="97.1" r="5.5" style="fill:var(--warm)"/>
+<circle cx="70.0" cy="212.3" r="4.5" style="fill:var(--accent)"/>
+<circle cx="336.7" cy="90.5" r="4.5" style="fill:var(--accent)"/>
+<text x="303.3" y="141.7" class="t t-s t-m" text-anchor="middle">cuerda: pendiente m</text>
+<text x="255.4" y="64.5" class="t t-s t-b" style="fill:var(--good)">tangente paralela</text>
+<path d="M392.0 170.0 L440.0 170.0" class="ln" marker-end="url(#m05-d3-fl)"/>
+<text x="416.0" y="158.0" class="t t-s t-m" text-anchor="middle">restar</text>
+<text x="630.0" y="50.0" class="t t-b" text-anchor="middle">h(x) = f(x) − cuerda</text>
+<path d="M470.0 211.2 L790.0 211.2" class="ln" style="stroke-width:1.1"/>
+<path d="M490.0 60.0 L490.0 280.0" class="ln" style="stroke-width:1.1"/>
+<text x="790.0" y="205.2" class="t t-s t-m" text-anchor="end">x</text>
+<text x="496.0" y="70.0" class="t t-s t-m">h</text>
+<text x="490.0" y="226.2" class="t t-s t-mono t-m" text-anchor="middle">a</text>
+<text x="756.7" y="226.2" class="t t-s t-mono t-m" text-anchor="middle">b</text>
+<path d="M490.0 211.2 L491.1 208.4 L492.2 205.7 L493.3 202.9 L494.4 200.2 L495.6 197.6 L496.7 194.9 L497.8 192.4 L498.9 189.8 L500.0 187.3 L501.1 184.9 L502.2 182.5 L503.3 180.1 L504.4 177.8 L505.6 175.5 L506.7 173.2 L507.8 171.0 L508.9 168.8 L510.0 166.7 L511.1 164.6 L512.2 162.5 L513.3 160.5 L514.4 158.5 L515.6 156.5 L516.7 154.6 L517.8 152.7 L518.9 150.9 L520.0 149.1 L521.1 147.3 L522.2 145.6 L523.3 143.9 L524.4 142.2 L525.6 140.6 L526.7 139.0 L527.8 137.4 L528.9 135.9 L530.0 134.4 L531.1 132.9 L532.2 131.5 L533.3 130.1 L534.4 128.8 L535.6 127.4 L536.7 126.1 L537.8 124.9 L538.9 123.6 L540.0 122.4 L541.1 121.3 L542.2 120.1 L543.3 119.0 L544.4 118.0 L545.6 116.9 L546.7 115.9 L547.8 114.9 L548.9 114.0 L550.0 113.0 L551.1 112.1 L552.2 111.3 L553.3 110.5 L554.4 109.6 L555.6 108.9 L556.7 108.1 L557.8 107.4 L558.9 106.7 L560.0 106.1 L561.1 105.4 L562.2 104.8 L563.3 104.2 L564.4 103.7 L565.6 103.1 L566.7 102.6 L567.8 102.2 L568.9 101.7 L570.0 101.3 L571.1 100.9 L572.2 100.5 L573.3 100.2 L574.4 99.9 L575.6 99.6 L576.7 99.3 L577.8 99.0 L578.9 98.8 L580.0 98.6 L581.1 98.4 L582.2 98.3 L583.3 98.1 L584.4 98.0 L585.6 97.9 L586.7 97.9 L587.8 97.8 L588.9 97.8 L590.0 97.8 L591.1 97.8 L592.2 97.9 L593.3 97.9 L594.4 98.0 L595.6 98.1 L596.7 98.3 L597.8 98.4 L598.9 98.6 L600.0 98.8 L601.1 99.0 L602.2 99.2 L603.3 99.4 L604.4 99.7 L605.6 100.0 L606.7 100.3 L607.8 100.6 L608.9 100.9 L610.0 101.3 L611.1 101.6 L612.2 102.0 L613.3 102.4 L614.4 102.8 L615.6 103.3 L616.7 103.7 L617.8 104.2 L618.9 104.7 L620.0 105.2 L621.1 105.7 L622.2 106.2 L623.3 106.7 L624.4 107.3 L625.6 107.9 L626.7 108.5 L627.8 109.1 L628.9 109.7 L630.0 110.3 L631.1 110.9 L632.2 111.6 L633.3 112.3 L634.4 112.9 L635.6 113.6 L636.7 114.3 L637.8 115.0 L638.9 115.8 L640.0 116.5 L641.1 117.3 L642.2 118.0 L643.3 118.8 L644.4 119.6 L645.6 120.3 L646.7 121.1 L647.8 122.0 L648.9 122.8 L650.0 123.6 L651.1 124.4 L652.2 125.3 L653.3 126.1 L654.4 127.0 L655.6 127.9 L656.7 128.8 L657.8 129.6 L658.9 130.5 L660.0 131.4 L661.1 132.3 L662.2 133.3 L663.3 134.2 L664.4 135.1 L665.6 136.0 L666.7 137.0 L667.8 137.9 L668.9 138.9 L670.0 139.8 L671.1 140.8 L672.2 141.7 L673.3 142.7 L674.4 143.7 L675.6 144.7 L676.7 145.6 L677.8 146.6 L678.9 147.6 L680.0 148.6 L681.1 149.6 L682.2 150.6 L683.3 151.6 L684.4 152.6 L685.6 153.6 L686.7 154.6 L687.8 155.6 L688.9 156.6 L690.0 157.6 L691.1 158.6 L692.2 159.6 L693.3 160.7 L694.4 161.7 L695.6 162.7 L696.7 163.7 L697.8 164.7 L698.9 165.7 L700.0 166.7 L701.1 167.7 L702.2 168.7 L703.3 169.7 L704.4 170.7 L705.6 171.7 L706.7 172.7 L707.8 173.7 L708.9 174.7 L710.0 175.7 L711.1 176.7 L712.2 177.6 L713.3 178.6 L714.4 179.6 L715.6 180.6 L716.7 181.5 L717.8 182.5 L718.9 183.4 L720.0 184.4 L721.1 185.3 L722.2 186.3 L723.3 187.2 L724.4 188.1 L725.6 189.0 L726.7 189.9 L727.8 190.8 L728.9 191.7 L730.0 192.6 L731.1 193.5 L732.2 194.4 L733.3 195.3 L734.4 196.1 L735.6 197.0 L736.7 197.8 L737.8 198.7 L738.9 199.5 L740.0 200.3 L741.1 201.1 L742.2 201.9 L743.3 202.7 L744.4 203.5 L745.6 204.2 L746.7 205.0 L747.8 205.7 L748.9 206.5 L750.0 207.2 L751.1 207.9 L752.2 208.6 L753.3 209.3 L754.4 209.9 L755.6 210.6 L756.7 211.2" class="ln" style="stroke:var(--c-apl);stroke-width:2.6;fill:none"/>
+<path d="M509.4 97.8 L669.4 97.8" class="ln" style="stroke:var(--good);stroke-width:2.4"/>
+<path d="M589.4 211.2 L589.4 97.8" class="ln ln-d" style="stroke:var(--muted);stroke-width:1.1"/>
+<text x="589.4" y="226.2" class="t t-s t-mono t-b" text-anchor="middle">c</text>
+<circle cx="589.4" cy="97.8" r="5.5" style="fill:var(--warm)"/>
+<circle cx="490.0" cy="211.2" r="4.5" style="fill:var(--accent)"/>
+<circle cx="756.7" cy="211.2" r="4.5" style="fill:var(--accent)"/>
+<text x="589.4" y="83.8" class="t t-s t-b t-mono" text-anchor="middle" style="fill:var(--good)">h′(c) = 0</text>
+<text x="623.3" y="255.3" class="t t-s t-m" text-anchor="middle">h(a) = h(b) = 0: Rolle</text>
+<rect x="50.0" y="302.0" width="740.0" height="40.0" rx="10" class="caja"/>
+<text x="420.0" y="327.0" class="t t-mono t-b" text-anchor="middle">h′(c) = f′(c) − m = 0, es decir, f′(c) = m = (f(b) − f(a)) / (b − a)</text>
+</svg></div><figcaption><b>La demostración: restar la cuerda.</b> A la izquierda, la curva <span class="math">f</span> entre <span class="math">a</span> y <span class="math">b</span>, su cuerda de pendiente <span class="math">m</span> y, en el punto <span class="math">c</span>, la tangente paralela a la cuerda. A la derecha, la función <span class="math">h=f-\text{cuerda}</span>: sus extremos están a altura cero, su máximo está en el mismo <span class="math">c</span> y allí su tangente es horizontal. Lagrange es Rolle aplicado a <span class="math">h</span>.</figcaption></figure><div class="prose"><p>En el viaje, la ecuación <span class="math">v(c)=80</span> es <span class="math">120c-30c^2=80</span>, es decir, <span class="math">3c^2-12c+8=0</span>, con soluciones <span class="math">c=2\pm\tfrac{2}{\sqrt3}</span>: <span class="math">c\approx0{,}845</span> h (unos 51 minutos después de salir, acelerando) y <span class="math">c\approx3{,}155</span> h (frenando antes de llegar). El teorema prometía al menos uno; hay dos. Nunca dice cuántos ni dónde, solo que existe.</p></div><figure class="fig fig-esquema" id="05-diagrama-4"><div class="lienzo"><svg viewBox="0 0 800 520" style="min-width:680px" role="img" aria-label="El viaje de Sofía en dos gráficas apiladas. Arriba, la posición s de t igual a 60 t al cuadrado menos 10 t al cubo, de Valle Alto en t igual a 0 hasta Puerto Azul a 320 kilómetros en t igual a 4, con la cuerda de puntos de pendiente 80 kilómetros por hora y dos tangentes verdes paralelas a ella en t aproximadamente 0,845 y 3,155 horas. Abajo, la velocidad v de t igual a 120 t menos 30 t al cuadrado, una parábola con máximo de 120 en t igual a 2, cortada por la recta horizontal v igual a 80 en esos mismos dos instantes; líneas verticales de puntos unen cada tangente de arriba con su corte de abajo.">
+<text x="20.0" y="26.0" class="t t-xs t-b k-tra">EL VIAJE DE SOFÍA: LA VELOCIDAD MEDIA DE 80 KM/H SE MARCA DOS VECES</text>
+<text x="100.0" y="56.0" class="t t-s t-b">posición s(t), km</text>
+<path d="M90.0 252.0 L730.0 252.0" class="ln" style="stroke-width:1.1"/>
+<path d="M90.0 52.0 L90.0 252.0" class="ln" style="stroke-width:1.1"/>
+<path d="M242.4 249.0 L242.4 255.0" class="ln"/>
+<text x="242.4" y="267.0" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M394.8 249.0 L394.8 255.0" class="ln"/>
+<text x="394.8" y="267.0" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<path d="M547.1 249.0 L547.1 255.0" class="ln"/>
+<text x="547.1" y="267.0" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<path d="M699.5 249.0 L699.5 255.0" class="ln"/>
+<text x="699.5" y="267.0" class="t t-s t-mono t-m" text-anchor="middle">4</text>
+<path d="M87.0 193.2 L93.0 193.2" class="ln"/>
+<text x="84.0" y="197.2" class="t t-s t-mono t-m" text-anchor="end">100</text>
+<path d="M87.0 134.4 L93.0 134.4" class="ln"/>
+<text x="84.0" y="138.4" class="t t-s t-mono t-m" text-anchor="end">200</text>
+<path d="M87.0 75.5 L93.0 75.5" class="ln"/>
+<text x="84.0" y="79.5" class="t t-s t-mono t-m" text-anchor="end">300</text>
+<text x="730.0" y="246.0" class="t t-s t-m" text-anchor="end">t (h)</text>
+<path d="M90.0 252.0 L699.5 63.8" class="ln ln-d" style="stroke:var(--muted);stroke-width:1.8"/>
+<path d="M90.0 252.0 L92.5 252.0 L95.1 252.0 L97.6 251.9 L100.2 251.8 L102.7 251.8 L105.2 251.7 L107.8 251.5 L110.3 251.4 L112.9 251.2 L115.4 251.0 L117.9 250.8 L120.5 250.6 L123.0 250.4 L125.6 250.2 L128.1 249.9 L130.6 249.6 L133.2 249.3 L135.7 249.0 L138.3 248.6 L140.8 248.3 L143.3 247.9 L145.9 247.5 L148.4 247.1 L151.0 246.7 L153.5 246.3 L156.0 245.9 L158.6 245.4 L161.1 244.9 L163.7 244.4 L166.2 243.9 L168.7 243.4 L171.3 242.9 L173.8 242.3 L176.3 241.7 L178.9 241.2 L181.4 240.6 L184.0 240.0 L186.5 239.3 L189.0 238.7 L191.6 238.1 L194.1 237.4 L196.7 236.7 L199.2 236.0 L201.7 235.3 L204.3 234.6 L206.8 233.9 L209.4 233.2 L211.9 232.4 L214.4 231.7 L217.0 230.9 L219.5 230.1 L222.1 229.3 L224.6 228.5 L227.1 227.7 L229.7 226.9 L232.2 226.0 L234.8 225.2 L237.3 224.3 L239.8 223.5 L242.4 222.6 L244.9 221.7 L247.5 220.8 L250.0 219.9 L252.5 219.0 L255.1 218.1 L257.6 217.1 L260.2 216.2 L262.7 215.2 L265.2 214.3 L267.8 213.3 L270.3 212.3 L272.9 211.3 L275.4 210.3 L277.9 209.3 L280.5 208.3 L283.0 207.3 L285.6 206.3 L288.1 205.3 L290.6 204.2 L293.2 203.2 L295.7 202.1 L298.3 201.1 L300.8 200.0 L303.3 199.0 L305.9 197.9 L308.4 196.8 L311.0 195.7 L313.5 194.6 L316.0 193.5 L318.6 192.4 L321.1 191.3 L323.7 190.2 L326.2 189.1 L328.7 188.0 L331.3 186.9 L333.8 185.7 L336.3 184.6 L338.9 183.5 L341.4 182.3 L344.0 181.2 L346.5 180.0 L349.0 178.9 L351.6 177.7 L354.1 176.6 L356.7 175.4 L359.2 174.3 L361.7 173.1 L364.3 172.0 L366.8 170.8 L369.4 169.6 L371.9 168.5 L374.4 167.3 L377.0 166.1 L379.5 164.9 L382.1 163.8 L384.6 162.6 L387.1 161.4 L389.7 160.2 L392.2 159.1 L394.8 157.9 L397.3 156.7 L399.8 155.5 L402.4 154.4 L404.9 153.2 L407.5 152.0 L410.0 150.8 L412.5 149.7 L415.1 148.5 L417.6 147.3 L420.2 146.1 L422.7 145.0 L425.2 143.8 L427.8 142.6 L430.3 141.5 L432.9 140.3 L435.4 139.2 L437.9 138.0 L440.5 136.9 L443.0 135.7 L445.6 134.6 L448.1 133.4 L450.6 132.3 L453.2 131.2 L455.7 130.0 L458.3 128.9 L460.8 127.8 L463.3 126.7 L465.9 125.5 L468.4 124.4 L471.0 123.3 L473.5 122.2 L476.0 121.1 L478.6 120.0 L481.1 119.0 L483.7 117.9 L486.2 116.8 L488.7 115.7 L491.3 114.7 L493.8 113.6 L496.3 112.6 L498.9 111.5 L501.4 110.5 L504.0 109.5 L506.5 108.4 L509.0 107.4 L511.6 106.4 L514.1 105.4 L516.7 104.4 L519.2 103.4 L521.7 102.5 L524.3 101.5 L526.8 100.5 L529.4 99.6 L531.9 98.6 L534.4 97.7 L537.0 96.8 L539.5 95.9 L542.1 95.0 L544.6 94.1 L547.1 93.2 L549.7 92.3 L552.2 91.4 L554.8 90.6 L557.3 89.7 L559.8 88.9 L562.4 88.1 L564.9 87.2 L567.5 86.4 L570.0 85.7 L572.5 84.9 L575.1 84.1 L577.6 83.3 L580.2 82.6 L582.7 81.9 L585.2 81.1 L587.8 80.4 L590.3 79.7 L592.9 79.0 L595.4 78.4 L597.9 77.7 L600.5 77.1 L603.0 76.4 L605.6 75.8 L608.1 75.2 L610.6 74.6 L613.2 74.0 L615.7 73.5 L618.3 72.9 L620.8 72.4 L623.3 71.9 L625.9 71.3 L628.4 70.9 L631.0 70.4 L633.5 69.9 L636.0 69.5 L638.6 69.0 L641.1 68.6 L643.7 68.2 L646.2 67.8 L648.7 67.5 L651.3 67.1 L653.8 66.8 L656.3 66.5 L658.9 66.2 L661.4 65.9 L664.0 65.6 L666.5 65.4 L669.0 65.1 L671.6 64.9 L674.1 64.7 L676.7 64.5 L679.2 64.4 L681.7 64.2 L684.3 64.1 L686.8 64.0 L689.4 63.9 L691.9 63.9 L694.4 63.8 L697.0 63.8 L699.5 63.8" class="ln" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<path d="M135.0 256.2 L302.6 204.5" class="ln" style="stroke:var(--good);stroke-width:2.4"/>
+<circle cx="218.8" cy="230.3" r="5.5" style="fill:var(--warm)"/>
+<path d="M486.9 111.3 L654.5 59.5" class="ln" style="stroke:var(--good);stroke-width:2.4"/>
+<circle cx="570.7" cy="85.4" r="5.5" style="fill:var(--warm)"/>
+<circle cx="699.5" cy="63.8" r="4.5" style="fill:var(--accent)"/>
+<text x="691.5" y="53.8" class="t t-s t-b" text-anchor="end">Puerto Azul: 320 km</text>
+<text x="96.0" y="268.0" class="t t-s t-b">Valle Alto</text>
+<text x="440.5" y="163.8" class="t t-s t-m">cuerda: 80 km/h</text>
+<text x="100.0" y="294.0" class="t t-s t-b">velocidad v(t), km/h</text>
+<path d="M90.0 470.0 L730.0 470.0" class="ln" style="stroke-width:1.1"/>
+<path d="M90.0 300.0 L90.0 470.0" class="ln" style="stroke-width:1.1"/>
+<path d="M242.4 467.0 L242.4 473.0" class="ln"/>
+<text x="242.4" y="485.0" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M394.8 467.0 L394.8 473.0" class="ln"/>
+<text x="394.8" y="485.0" class="t t-s t-mono t-m" text-anchor="middle">2</text>
+<path d="M547.1 467.0 L547.1 473.0" class="ln"/>
+<text x="547.1" y="485.0" class="t t-s t-mono t-m" text-anchor="middle">3</text>
+<path d="M699.5 467.0 L699.5 473.0" class="ln"/>
+<text x="699.5" y="485.0" class="t t-s t-mono t-m" text-anchor="middle">4</text>
+<path d="M87.0 419.6 L93.0 419.6" class="ln"/>
+<text x="84.0" y="423.6" class="t t-s t-mono t-m" text-anchor="end">40</text>
+<path d="M87.0 369.3 L93.0 369.3" class="ln"/>
+<text x="84.0" y="373.3" class="t t-s t-mono t-m" text-anchor="end">80</text>
+<path d="M87.0 318.9 L93.0 318.9" class="ln"/>
+<text x="84.0" y="322.9" class="t t-s t-mono t-m" text-anchor="end">120</text>
+<text x="730.0" y="464.0" class="t t-s t-m" text-anchor="end">t (h)</text>
+<path d="M90.0 369.3 L730.0 369.3" class="ln ln-d" style="stroke:var(--warm);stroke-width:1.8"/>
+<path d="M90.0 470.0 L92.5 467.5 L95.1 465.0 L97.6 462.5 L100.2 460.1 L102.7 457.7 L105.2 455.3 L107.8 452.9 L110.3 450.5 L112.9 448.2 L115.4 445.9 L117.9 443.6 L120.5 441.3 L123.0 439.0 L125.6 436.8 L128.1 434.6 L130.6 432.4 L133.2 430.2 L135.7 428.1 L138.3 425.9 L140.8 423.8 L143.3 421.7 L145.9 419.7 L148.4 417.6 L151.0 415.6 L153.5 413.6 L156.0 411.6 L158.6 409.6 L161.1 407.7 L163.7 405.8 L166.2 403.9 L168.7 402.0 L171.3 400.2 L173.8 398.3 L176.3 396.5 L178.9 394.7 L181.4 392.9 L184.0 391.2 L186.5 389.4 L189.0 387.7 L191.6 386.0 L194.1 384.4 L196.7 382.7 L199.2 381.1 L201.7 379.5 L204.3 377.9 L206.8 376.4 L209.4 374.8 L211.9 373.3 L214.4 371.8 L217.0 370.3 L219.5 368.9 L222.1 367.4 L224.6 366.0 L227.1 364.6 L229.7 363.2 L232.2 361.9 L234.8 360.5 L237.3 359.2 L239.8 357.9 L242.4 356.7 L244.9 355.4 L247.5 354.2 L250.0 353.0 L252.5 351.8 L255.1 350.6 L257.6 349.5 L260.2 348.4 L262.7 347.3 L265.2 346.2 L267.8 345.1 L270.3 344.1 L272.9 343.1 L275.4 342.1 L277.9 341.1 L280.5 340.1 L283.0 339.2 L285.6 338.3 L288.1 337.4 L290.6 336.5 L293.2 335.7 L295.7 334.9 L298.3 334.0 L300.8 333.3 L303.3 332.5 L305.9 331.7 L308.4 331.0 L311.0 330.3 L313.5 329.6 L316.0 329.0 L318.6 328.3 L321.1 327.7 L323.7 327.1 L326.2 326.5 L328.7 326.0 L331.3 325.4 L333.8 324.9 L336.3 324.4 L338.9 324.0 L341.4 323.5 L344.0 323.1 L346.5 322.7 L349.0 322.3 L351.6 321.9 L354.1 321.6 L356.7 321.2 L359.2 320.9 L361.7 320.7 L364.3 320.4 L366.8 320.2 L369.4 319.9 L371.9 319.7 L374.4 319.6 L377.0 319.4 L379.5 319.3 L382.1 319.2 L384.6 319.1 L387.1 319.0 L389.7 318.9 L392.2 318.9 L394.8 318.9 L397.3 318.9 L399.8 318.9 L402.4 319.0 L404.9 319.1 L407.5 319.2 L410.0 319.3 L412.5 319.4 L415.1 319.6 L417.6 319.7 L420.2 319.9 L422.7 320.2 L425.2 320.4 L427.8 320.7 L430.3 320.9 L432.9 321.2 L435.4 321.6 L437.9 321.9 L440.5 322.3 L443.0 322.7 L445.6 323.1 L448.1 323.5 L450.6 324.0 L453.2 324.4 L455.7 324.9 L458.3 325.4 L460.8 326.0 L463.3 326.5 L465.9 327.1 L468.4 327.7 L471.0 328.3 L473.5 329.0 L476.0 329.6 L478.6 330.3 L481.1 331.0 L483.7 331.7 L486.2 332.5 L488.7 333.3 L491.3 334.0 L493.8 334.8 L496.3 335.7 L498.9 336.5 L501.4 337.4 L504.0 338.3 L506.5 339.2 L509.0 340.1 L511.6 341.1 L514.1 342.1 L516.7 343.1 L519.2 344.1 L521.7 345.1 L524.3 346.2 L526.8 347.3 L529.4 348.4 L531.9 349.5 L534.4 350.6 L537.0 351.8 L539.5 353.0 L542.1 354.2 L544.6 355.4 L547.1 356.7 L549.7 357.9 L552.2 359.2 L554.8 360.5 L557.3 361.9 L559.8 363.2 L562.4 364.6 L564.9 366.0 L567.5 367.4 L570.0 368.9 L572.5 370.3 L575.1 371.8 L577.6 373.3 L580.2 374.8 L582.7 376.4 L585.2 377.9 L587.8 379.5 L590.3 381.1 L592.9 382.7 L595.4 384.4 L597.9 386.0 L600.5 387.7 L603.0 389.4 L605.6 391.2 L608.1 392.9 L610.6 394.7 L613.2 396.5 L615.7 398.3 L618.3 400.2 L620.8 402.0 L623.3 403.9 L625.9 405.8 L628.4 407.7 L631.0 409.6 L633.5 411.6 L636.0 413.6 L638.6 415.6 L641.1 417.6 L643.7 419.7 L646.2 421.7 L648.7 423.8 L651.3 425.9 L653.8 428.1 L656.3 430.2 L658.9 432.4 L661.4 434.6 L664.0 436.8 L666.5 439.0 L669.0 441.3 L671.6 443.6 L674.1 445.9 L676.7 448.2 L679.2 450.5 L681.7 452.9 L684.3 455.3 L686.8 457.7 L689.4 460.1 L691.9 462.5 L694.4 465.0 L697.0 467.5 L699.5 470.0" class="ln" style="stroke:var(--c-apl);stroke-width:2.6;fill:none"/>
+<text x="394.8" y="308.9" class="t t-s t-m" text-anchor="middle">máxima: 120 km/h</text>
+<circle cx="218.8" cy="369.3" r="5.5" style="fill:var(--warm)"/>
+<path d="M218.8 230.3 L218.8 369.3" class="ln ln-d" style="stroke-width:1"/>
+<text x="218.8" y="500.0" class="t t-s t-mono t-b" text-anchor="middle">t ≈ 0,845</text>
+<circle cx="570.7" cy="369.3" r="5.5" style="fill:var(--warm)"/>
+<path d="M570.7 85.4 L570.7 369.3" class="ln ln-d" style="stroke-width:1"/>
+<text x="570.7" y="500.0" class="t t-s t-mono t-b" text-anchor="middle">t ≈ 3,155</text>
+<text x="730.0" y="361.3" class="t t-s t-mono k-warm" text-anchor="end">v = 80</text>
+</svg></div><figcaption><b>El velocímetro marcó la media dos veces.</b> Arriba, la posición <span class="math">s(t)=60t^2-10t^3</span> con la cuerda de <span class="math">(0,0)</span> a <span class="math">(4,320)</span>, de pendiente <span class="math">80</span>, y las dos tangentes paralelas en <span class="math">t\approx0{,}845</span> y <span class="math">t\approx3{,}155</span>. Abajo, la velocidad <span class="math">v(t)=120t-30t^2</span> con la recta horizontal <span class="math">v=80</span>, que la corta en esos mismos dos instantes. La cuerda de arriba es la recta de abajo.</figcaption></figure><div class="prose"><p>La misma idea se lee con incrementos: para cualquier <span class="math">x</span> y <span class="math">x+\Delta x</span> del intervalo,</p><div class="math-display" id="eq:c05-incrementos">f(x+\Delta x)-f(x)=f'(c)\,\Delta x\quad\text{para algún } c \text{ entre } x \text{ y } x+\Delta x.\tag{5.2}</div><p>El cambio de la función es la derivada por el cambio de la variable, <b>exactamente</b>, si la derivada se evalúa en el punto adecuado. La aproximación lineal del <a href="04-derivada.html">cap. 4</a>, <span class="math">\Delta f\approx f'(x)\Delta x</span>, usaba el punto de partida; <a class="ref" href="#eq:c05-incrementos">(5.2)</a> dice que hay un punto intermedio que no comete error. El precio es que no se sabe cuál es.</p></div><div class="lab" id="05-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Arrastra los extremos de un arco y mira dónde aparece la tangente paralela a la cuerda</h3></div><p class="hint">Elige una función (el viaje de Sofía, una cúbica, el seno o la raíz) y arrastra los dos puntos naranjas que limitan el arco, o usa los deslizadores de <span class="math">a</span> y <span class="math">b</span>. La cuerda es la recta gris; en verde, todas las tangentes paralelas a ella, en cada punto <span class="math">c</span> de <span class="math">(a,b)</span> donde <span class="math">f'(c)</span> es igual a la pendiente de la cuerda. La lectura da la pendiente, cada <span class="math">c</span> y el valor de <span class="math">f'(c)</span>.</p><div class="btns" id="c5a-fn" role="group" aria-label="Función">
+  <button type="button" data-k="viaje" aria-pressed="true">viaje de Sofía s(t)</button>
+  <button type="button" data-k="cub" aria-pressed="false">x³ − 3x</button>
+  <button type="button" data-k="sen" aria-pressed="false">sen x</button>
+  <button type="button" data-k="raiz" aria-pressed="false">√x</button>
+</div>
+<div class="ctls">
+  <label class="ctl">extremo a <output id="c5a-a-o"></output>
+    <input id="c5a-a" type="range" min="0" max="1000" step="1" value="0"></label>
+  <label class="ctl">extremo b <output id="c5a-b-o"></output>
+    <input id="c5a-b" type="range" min="0" max="1000" step="1" value="1000"></label>
+</div>
+<canvas id="c5a-cv" role="img" aria-label="Gráfica de la función elegida con dos puntos naranjas en los extremos a y b del arco, la cuerda gris de puntos que los une y, en verde, las tangentes paralelas a la cuerda en cada punto c del intervalo donde la derivada es igual a la pendiente de la cuerda"></canvas>
+<p class="hint">Arrastra los puntos naranjas sobre la curva, o usa los deslizadores. Las tangentes verdes aparecen en cada c de (a, b) donde f′(c) es la pendiente de la cuerda.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>f</span><span><i style="background:var(--muted)"></i>cuerda</span><span><i style="background:var(--good)"></i>tangentes paralelas</span><span><i style="background:var(--warm)"></i>extremos a y b</span></div>
+<div class="readout texto" id="c5a-out" aria-live="polite"></div></div><div class="ml"><b>En la práctica</b><p><b>El radar de tramo.</b> En varias autopistas del mundo la velocidad no se mide en un punto, sino en un tramo: una cámara lee la placa a la entrada, otra a la salida, y el sistema divide la distancia entre el tiempo. Si un carro recorrió 30 km en 15 minutos, su media fue de 120 km/h, y la multa por pasar de 110 se apoya en este teorema: si la media fue 120, en algún instante el velocímetro marcó exactamente 120. Estas <b>cámaras de velocidad media</b> (<i>average speed cameras</i>) funcionan con el reconocimiento automático de placas. Una aplicación de rutas que guarda las posiciones del <b>GPS</b> (<i>Global Positioning System</i>, sistema de posicionamiento global) hace la cuenta al revés: estima la velocidad con dos posiciones muy próximas en el tiempo, una cuerda cortísima que casi es tangente.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Con SymPy: los puntos c del valor medio para cinco funciones</h3></div><p>Vas a pedirle a SymPy que resuelva <span class="math">f'(c)=m</span>, con <span class="math">m</span> la pendiente de la cuerda, dentro de <span class="math">(a,b)</span> y a dibujar uno de los casos en GeoGebra. Necesitas Python 3.10 o más reciente. Las prácticas del curso usan una misma carpeta, <code>calculo</code>: si ya la tienes, solo activa su entorno.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>mkdir $HOME\calculo</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd $HOME\calculo</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install sympy numpy scipy matplotlib</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>mkdir -p ~/calculo</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd ~/calculo</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install sympy numpy scipy matplotlib</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>valor_medio.py</code> dentro de <code>calculo</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Busca los puntos c del teorema del valor medio para cinco funciones.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python valor_medio.py</span>
+<span class="ln">"""</span>
+<span class="ln">import sympy as sp</span>
+<span class="ln"></span>
+<span class="ln">x = sp.symbols("x", real=True)</span>
+<span class="ln"></span>
+<span class="ln">casos = [</span>
+<span class="ln">    ("x**3 en [-2, 2]", x**3, -2, 2),</span>
+<span class="ln">    ("sen x en [0, 4*pi]", sp.sin(x), 0, 4 * sp.pi),</span>
+<span class="ln">    ("e**x en [0, 1]", sp.exp(x), 0, 1),</span>
+<span class="ln">    ("raiz de x en [0, 4]", sp.sqrt(x), 0, 4),</span>
+<span class="ln">    ("viaje de Sofia en [0, 4]", 60 * x**2 - 10 * x**3, 0, 4),</span>
+<span class="ln">]</span>
+<span class="ln"></span>
+<span class="ln">for nombre, f, a, b in casos:</span>
+<span class="ln">    m = sp.simplify((f.subs(x, b) - f.subs(x, a)) / (b - a))   # pendiente de la cuerda</span>
+<span class="ln">    ecuacion = sp.Eq(sp.diff(f, x), m)                       # f'(c) = m</span>
+<span class="ln">    cs = sp.solveset(ecuacion, x, sp.Interval.open(a, b))     # solo c dentro de (a, b)</span>
+<span class="ln">    valores = ", ".join(f"{float(c):.4f}" for c in sorted(cs, key=float))</span>
+<span class="ln">    print(f"{nombre}: pendiente {m} = {float(m):.4f}  -&gt;  c = {valores}")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 22 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python valor_medio.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 valor_medio.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">x**3 en [-2, 2]: pendiente 4 = 4.0000  -&gt;  c = -1.1547, 1.1547</span>
+<span class="ln">sen x en [0, 4*pi]: pendiente 0 = 0.0000  -&gt;  c = 1.5708, 4.7124, 7.8540, 10.9956</span>
+<span class="ln">e**x en [0, 1]: pendiente -1 + E = 1.7183  -&gt;  c = 0.5413</span>
+<span class="ln">raiz de x en [0, 4]: pendiente 1/2 = 0.5000  -&gt;  c = 1.0000</span>
+<span class="ln">viaje de Sofia en [0, 4]: pendiente 80 = 80.0000  -&gt;  c = 0.8453, 3.1547</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>En la <a href="https://www.geogebra.org/calculator" target="_blank" rel="noopener">calculadora gráfica de GeoGebra</a>, gratuita y sin registro, escribe, una línea a la vez: <code>f(x) = x^3</code>, <code>A = (-2, f(-2))</code>, <code>B = (2, f(2))</code>, <code>Recta(A, B)</code>, <code>Tangente(-1.1547, f)</code> y <code>Tangente(1.1547, f)</code>.</span></li></ol><p><b>Qué observar:</b> que puede haber más de un <span class="math">c</span> (<span class="math">x^3</span> y el viaje tienen dos; el seno en <span class="math">[0,4\pi]</span>, cuatro) y que el teorema solo asegura que existe uno. En GeoGebra las dos tangentes salen paralelas a la cuerda. La raíz no es derivable en <span class="math">0</span> y aun así hay <span class="math">c</span>: el teorema pide derivabilidad solo en el intervalo abierto. Y <span class="math">c=\ln(e-1)\approx0{,}5413</span> para <span class="math">e^x</span> no es el punto medio: el teorema no dice dónde cae.</p></div></section>
+<section><h2>Consecuencias: derivada nula implica constante, derivada positiva implica creciente</h2><div class="prose"><p>Que una función constante tiene derivada cero es una cuenta del <a href="04-derivada.html">cap. 4</a>. Lo contrario parece obvio y no lo es: ¿cómo se pasa de saber algo <b>en cada punto</b> (la pendiente es cero) a saber algo <b>en todo el intervalo</b> (no hay cambio)? Hace falta un puente, y el puente es <a class="ref" href="#eq:c05-incrementos">(5.2)</a>.</p></div><div class="enunciado enunciado-corolario" id="c05-constante"><p class="enunciado-t"><b>Corolario 5.5</b> <span class="nombre">(derivada nula implica constante)</span></p><p>Si <span class="math">f'(x)=0</span> para todo <span class="math">x</span> de un intervalo <span class="math">I</span>, entonces <span class="math">f</span> es constante en <span class="math">I</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c05-constante">Corolario 5.5</a></summary><p>Sean <span class="math">x&lt;y</span> en <span class="math">I</span>. <span class="math">f</span> es derivable, y por tanto continua, en <span class="math">[x,y]</span>. Por el <a class="ref" href="#c05-tvm">Teorema 5.4</a> hay <span class="math">c\in(x,y)</span> con <span class="math">f(y)-f(x)=f'(c)(y-x)=0</span>. Así, <span class="math">f</span> toma el mismo valor en dos puntos cualesquiera. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-corolario" id="c05-misma-derivada"><p class="enunciado-t"><b>Corolario 5.6</b> <span class="nombre">(misma derivada, misma función salvo una constante)</span></p><p>Si <span class="math">f'(x)=g'(x)</span> para todo <span class="math">x</span> de un intervalo <span class="math">I</span>, existe una constante <span class="math">C</span> con <span class="math">f=g+C</span> en <span class="math">I</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c05-misma-derivada">Corolario 5.6</a></summary><p>Se aplica el <a class="ref" href="#c05-constante">Corolario 5.5</a> a <span class="math">f-g</span>, cuya derivada es nula. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Este segundo corolario es el que permite, en el <a href="09-teorema-fundamental.html">cap. 9</a>, reconstruir la posición de Sofía a partir de su velocidad: dos funciones con la misma velocidad difieren en el punto de partida, y nada más. Por eso las primitivas llevan su «<span class="math">+\,C</span>».</p></div><div class="enunciado enunciado-corolario" id="c05-creciente"><p class="enunciado-t"><b>Corolario 5.7</b> <span class="nombre">(el signo de la derivada y la monotonía)</span></p><p>Sea <span class="math">f</span> continua en un intervalo <span class="math">I</span> y derivable en su interior. Si <span class="math">f'&gt;0</span> en el interior, <span class="math">f</span> es estrictamente creciente en <span class="math">I</span>; si <span class="math">f'\ge0</span>, es creciente (no decreciente). Con <span class="math">f'&lt;0</span> y <span class="math">f'\le0</span>, estrictamente decreciente y decreciente.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c05-creciente">Corolario 5.7</a></summary><p>Sean <span class="math">x&lt;y</span> en <span class="math">I</span>. Por el <a class="ref" href="#c05-tvm">Teorema 5.4</a>, <span class="math">f(y)-f(x)=f'(c)(y-x)</span> con <span class="math">c</span> interior. Si <span class="math">f'(c)&gt;0</span>, la diferencia es positiva; si <span class="math">f'(c)\ge0</span>, es <span class="math">\ge0</span>. Los casos decrecientes son iguales con el signo cambiado. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-flujo" id="05-diagrama-5"><div class="lienzo"><svg viewBox="0 0 830 370" style="min-width:700px" role="img" aria-label="Diagrama de flujo. A la izquierda, cuatro cajas con lo que se sabe en cada punto: f prima igual a cero, f prima positiva, f prima negativa y valor absoluto de f prima menor o igual que M. Todas llevan con flechas a la caja central, el valor medio: f de y menos f de x es f prima de c por y menos x, con c entre x e y. De ella salen flechas a cuatro cajas de la derecha: constante, estrictamente creciente, estrictamente decreciente y variación acotada, valor absoluto de f de y menos f de x menor o igual que M por la distancia. Abajo, en rojo, la condición: solo en un intervalo, porque 1 sobre x tiene derivada negativa y sin embargo f de menos 1 es menor que f de 1.">
+<defs><marker id="m05-d5-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20.0" y="26.0" class="t t-xs t-b k-tra">DE LO QUE SE SABE EN CADA PUNTO A LO QUE PASA EN EL INTERVALO</text>
+<rect x="30.0" y="50.0" width="150.0" height="48.0" rx="10" class="c-apl"/>
+<text x="105.0" y="72.0" class="t t-b t-mono" text-anchor="middle">f′ = 0</text>
+<text x="105.0" y="89.0" class="t t-xs t-m" text-anchor="middle">en cada punto</text>
+<path d="M182.0 74.0 L288.0 168.0" class="ln" marker-end="url(#m05-d5-fl)"/>
+<rect x="30.0" y="112.0" width="150.0" height="48.0" rx="10" class="c-apl"/>
+<text x="105.0" y="134.0" class="t t-b t-mono" text-anchor="middle">f′ > 0</text>
+<text x="105.0" y="151.0" class="t t-xs t-m" text-anchor="middle">en cada punto</text>
+<path d="M182.0 136.0 L288.0 168.0" class="ln" marker-end="url(#m05-d5-fl)"/>
+<rect x="30.0" y="174.0" width="150.0" height="48.0" rx="10" class="c-apl"/>
+<text x="105.0" y="196.0" class="t t-b t-mono" text-anchor="middle">f′ < 0</text>
+<text x="105.0" y="213.0" class="t t-xs t-m" text-anchor="middle">en cada punto</text>
+<path d="M182.0 198.0 L288.0 168.0" class="ln" marker-end="url(#m05-d5-fl)"/>
+<rect x="30.0" y="236.0" width="150.0" height="48.0" rx="10" class="c-apl"/>
+<text x="105.0" y="258.0" class="t t-b t-mono" text-anchor="middle">|f′| ≤ M</text>
+<text x="105.0" y="275.0" class="t t-xs t-m" text-anchor="middle">en cada punto</text>
+<path d="M182.0 260.0 L288.0 168.0" class="ln" marker-end="url(#m05-d5-fl)"/>
+<rect x="290.0" y="128.0" width="240.0" height="82.0" rx="10" class="c-enl"/>
+<text x="410.0" y="152.0" class="t t-b" text-anchor="middle">valor medio</text>
+<text x="410.0" y="174.0" class="t t-s t-mono" text-anchor="middle">f(y) − f(x) = f′(c)(y − x)</text>
+<text x="410.0" y="194.0" class="t t-xs t-m" text-anchor="middle">con c entre x e y</text>
+<path d="M532.0 168.0 L608.0 74.0" class="ln" marker-end="url(#m05-d5-fl)"/>
+<rect x="610.0" y="50.0" width="200.0" height="48.0" rx="10" class="c-red"/>
+<text x="710.0" y="71.0" class="t t-s t-b" text-anchor="middle">constante</text>
+<text x="710.0" y="89.0" class="t t-xs t-mono" text-anchor="middle">f(y) = f(x)</text>
+<path d="M532.0 168.0 L608.0 136.0" class="ln" marker-end="url(#m05-d5-fl)"/>
+<rect x="610.0" y="112.0" width="200.0" height="48.0" rx="10" class="c-red"/>
+<text x="710.0" y="133.0" class="t t-s t-b" text-anchor="middle">estrictamente creciente</text>
+<text x="710.0" y="151.0" class="t t-xs t-mono" text-anchor="middle">x < y ⇒ f(x) < f(y)</text>
+<path d="M532.0 168.0 L608.0 198.0" class="ln" marker-end="url(#m05-d5-fl)"/>
+<rect x="610.0" y="174.0" width="200.0" height="48.0" rx="10" class="c-red"/>
+<text x="710.0" y="195.0" class="t t-s t-b" text-anchor="middle">estrictamente decreciente</text>
+<text x="710.0" y="213.0" class="t t-xs t-mono" text-anchor="middle">x < y ⇒ f(x) > f(y)</text>
+<path d="M532.0 168.0 L608.0 260.0" class="ln" marker-end="url(#m05-d5-fl)"/>
+<rect x="610.0" y="236.0" width="200.0" height="48.0" rx="10" class="c-red"/>
+<text x="710.0" y="257.0" class="t t-s t-b" text-anchor="middle">variación acotada</text>
+<text x="710.0" y="275.0" class="t t-xs t-mono" text-anchor="middle">|f(y) − f(x)| ≤ M |y − x|</text>
+<rect x="30.0" y="306.0" width="770.0" height="50.0" rx="10" class="caja" style="stroke:var(--c-red)"/>
+<text x="415.0" y="327.0" class="t t-s" text-anchor="middle">Solo en un intervalo: 1/x tiene f′ = −1/x² < 0 en todo su dominio y aun así f(−1) = −1 < 1 = f(1).</text>
+<text x="415.0" y="345.0" class="t t-s t-b k-red" text-anchor="middle">El valor medio no puede cruzar el hueco en x = 0.</text>
+</svg></div><figcaption><b>De la derivada a la función, siempre por el valor medio.</b> A la izquierda, lo que se sabe en cada punto: <span class="math">f'=0</span>, <span class="math">f'&gt;0</span>, <span class="math">f'&lt;0</span> o <span class="math">|f'|\le M</span>. En el centro, el puente: <span class="math">f(y)-f(x)=f'(c)(y-x)</span>. A la derecha, lo que se concluye en todo el intervalo: constante, creciente, decreciente o <span class="math">|f(y)-f(x)|\le M|y-x|</span>. Abajo, aparte, la condición que no se puede saltar: el dominio tiene que ser un intervalo.</figcaption></figure><div class="prose"><p>La hipótesis «intervalo» no es decorativa. La función <span class="math">f(x)=1/x</span> tiene <span class="math">f'(x)=-1/x^2&lt;0</span> en todo su dominio y, sin embargo, <span class="math">f(-1)=-1&lt;1=f(1)</span>: no es decreciente en <span class="math">\mathbb{R}\setminus\{0\}</span>, aunque sí en cada uno de sus dos pedazos. Y la función que vale <span class="math">0</span> en <span class="math">x&lt;0</span> y <span class="math">1</span> en <span class="math">x&gt;0</span> tiene derivada nula en todo su dominio sin ser constante. En los dos casos el dominio tiene un hueco, y el valor medio no puede cruzarlo.</p><p>El recíproco del <a class="ref" href="#c05-creciente">Corolario 5.7</a> tampoco es exacto: <span class="math">x^3</span> es estrictamente creciente y <span class="math">f'(0)=0</span>. Una función estrictamente creciente puede tener derivada nula en puntos aislados.</p><p>Con desigualdades en lugar de signos se obtiene la versión cuantitativa, la que de verdad se usa: si <span class="math">|f'(x)|\le M</span> en un intervalo, entonces</p><div class="math-display" id="eq:c05-acotada">|f(y)-f(x)|\le M\,|y-x|.\tag{5.3}</div><p>Es la <b>desigualdad del valor medio</b> (<i>mean value inequality</i>). En el viaje: si el velocímetro nunca pasó de <span class="math">120</span> km/h, en <span class="math">4</span> horas Sofía no pudo recorrer más de <span class="math">480</span> km, sin saber nada más de su manejo. Y sale una desigualdad que se usa a menudo: como <span class="math">|\cos|\le1</span>,</p><div class="math-display">|\operatorname{sen} x-\operatorname{sen} y|\le|x-y|\quad\text{para todo } x,y.</div></div><div class="enunciado enunciado-ejemplo" id="c05-ej-ln"><p class="enunciado-t"><b>Ejemplo 5.8</b> <span class="nombre">(una desigualdad con el valor medio)</span></p><p>Para <span class="math">x&gt;0</span> se cumple <span class="math">\dfrac{x}{1+x}&lt;\ln(1+x)&lt;x</span>. Se aplica el <a class="ref" href="#c05-tvm">Teorema 5.4</a> a <span class="math">\ln t</span> en <span class="math">[1,1+x]</span>: <span class="math">\ln(1+x)-\ln1=\dfrac1c\,x</span> con <span class="math">1&lt;c&lt;1+x</span>. Como <span class="math">\dfrac1{1+x}&lt;\dfrac1c&lt;1</span>, multiplicando por <span class="math">x&gt;0</span> salen las dos desigualdades. Con <span class="math">x=0{,}1</span> queda <span class="math">0{,}0909&lt;\ln1{,}1\approx0{,}0953&lt;0{,}1</span>.</p></div></section>
+<section><h2>Teorema del valor medio de Cauchy</h2><div class="prose"><p>A veces hay dos funciones del mismo tiempo, como dos corredores en una pista. Si al final uno avanzó el doble que el otro, ¿hubo un instante en que su velocidad era exactamente el doble? El teorema de Cauchy responde que sí, y no es lo mismo que aplicar Lagrange a cada uno, porque Lagrange da un instante para el primero y otro, quizá distinto, para el segundo. Cauchy encuentra un <b>mismo</b> instante para los dos.</p></div><div class="enunciado enunciado-teorema" id="c05-cauchy"><p class="enunciado-t"><b>Teorema 5.9</b> <span class="nombre">(del valor medio, de Cauchy)</span></p><p>Sean <span class="math">f</span> y <span class="math">g</span> continuas en <span class="math">[a,b]</span> y derivables en <span class="math">(a,b)</span>. Entonces existe <span class="math">c\in(a,b)</span> con</p><div class="math-display" id="eq:c05-cauchy">\bigl(f(b)-f(a)\bigr)\,g'(c)=\bigl(g(b)-g(a)\bigr)\,f'(c).\tag{5.4}</div><p>Si además <span class="math">g'</span> no se anula en <span class="math">(a,b)</span>, entonces <span class="math">g(b)\ne g(a)</span> y <span class="math">\dfrac{f(b)-f(a)}{g(b)-g(a)}=\dfrac{f'(c)}{g'(c)}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c05-cauchy">Teorema 5.9</a></summary><p>Sea <span class="math">h(x)=\bigl(f(b)-f(a)\bigr)g(x)-\bigl(g(b)-g(a)\bigr)f(x)</span>. Es continua en <span class="math">[a,b]</span> y derivable en <span class="math">(a,b)</span>, y una cuenta directa da <span class="math">h(a)=f(b)g(a)-g(b)f(a)=h(b)</span>. Por el <a class="ref" href="#c05-rolle">Teorema 5.2</a> hay <span class="math">c</span> con <span class="math">h'(c)=0</span>, que es <a class="ref" href="#eq:c05-cauchy">(5.4)</a>. Si <span class="math">g'</span> no se anula, <span class="math">g(b)\ne g(a)</span> por Rolle aplicado a <span class="math">g</span>, y se puede dividir. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con <span class="math">g(x)=x</span> el teorema de Cauchy es el de Lagrange. Su dibujo es el de Lagrange en el plano de una curva <b>paramétrica</b> (<i>parametric curve</i>): el punto <span class="math">(g(t),f(t))</span> recorre una curva cuando <span class="math">t</span> va de <span class="math">a</span> a <span class="math">b</span>. La cuerda que une el punto inicial y el final tiene pendiente <span class="math">\dfrac{f(b)-f(a)}{g(b)-g(a)}</span>, y la tangente en el instante <span class="math">t</span> tiene pendiente <span class="math">\dfrac{f'(t)}{g'(t)}</span>, la razón de las velocidades vertical y horizontal. Cauchy dice que en algún instante la tangente es paralela a la cuerda, aunque la curva no sea la gráfica de una función.</p></div><figure class="fig fig-esquema" id="05-diagrama-6"><div class="lienzo"><svg viewBox="0 0 820 405" style="min-width:700px" role="img" aria-label="El teorema de Cauchy como dibujo. A la izquierda, el punto g de t, f de t igual a coseno de t, seno de t recorre tres cuartos de círculo desde t igual a a, en el punto 1 coma 0, hasta t igual a b, en el punto 0 coma menos 1. La cuerda de puntos une los extremos y tiene pendiente 1; en t igual a c, tres pi cuartos, la tangente verde es paralela a la cuerda. La curva no es la gráfica de una función. A la derecha, una recta de 0 a 1 con tres instantes para f igual a t al cubo y g igual a t al cuadrado: c2 igual a 0,5 de Lagrange para g, c1 aproximadamente 0,577 de Lagrange para f, y c igual a dos tercios de Cauchy, el único que sirve para las dos a la vez.">
+<text x="20.0" y="26.0" class="t t-xs t-b k-tra">CAUCHY: UN MISMO INSTANTE c PARA LAS DOS FUNCIONES</text>
+<path d="M50.0 200.0 L350.0 200.0" class="ln" style="stroke-width:1.1"/>
+<path d="M200.0 50.0 L200.0 350.0" class="ln" style="stroke-width:1.1"/>
+<path d="M92.9 197.0 L92.9 203.0" class="ln"/>
+<text x="92.9" y="215.0" class="t t-s t-mono t-m" text-anchor="middle">−1</text>
+<path d="M307.1 197.0 L307.1 203.0" class="ln"/>
+<text x="307.1" y="215.0" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M197.0 307.1 L203.0 307.1" class="ln"/>
+<text x="194.0" y="311.1" class="t t-s t-mono t-m" text-anchor="end">−1</text>
+<path d="M197.0 92.9 L203.0 92.9" class="ln"/>
+<text x="194.0" y="96.9" class="t t-s t-mono t-m" text-anchor="end">1</text>
+<text x="350.0" y="194.0" class="t t-s t-m" text-anchor="end">g</text>
+<text x="206.0" y="60.0" class="t t-s t-m">f</text>
+<path d="M307.1 200.0 L200.0 307.1" class="ln ln-d" style="stroke:var(--muted);stroke-width:1.8"/>
+<path d="M307.1 200.0 L307.1 197.9 L307.1 195.8 L307.0 193.7 L306.8 191.6 L306.6 189.5 L306.4 187.4 L306.1 185.3 L305.8 183.2 L305.5 181.2 L305.1 179.1 L304.7 177.0 L304.2 175.0 L303.7 172.9 L303.1 170.9 L302.5 168.9 L301.9 166.9 L301.2 164.9 L300.5 162.9 L299.8 160.9 L299.0 159.0 L298.2 157.1 L297.3 155.1 L296.4 153.2 L295.5 151.4 L294.5 149.5 L293.5 147.6 L292.4 145.8 L291.4 144.0 L290.2 142.2 L289.1 140.5 L287.9 138.7 L286.7 137.0 L285.4 135.3 L284.1 133.7 L282.8 132.0 L281.5 130.4 L280.1 128.8 L278.7 127.3 L277.2 125.7 L275.8 124.2 L274.3 122.8 L272.7 121.3 L271.2 119.9 L269.6 118.5 L268.0 117.2 L266.3 115.9 L264.7 114.6 L263.0 113.3 L261.3 112.1 L259.5 110.9 L257.8 109.8 L256.0 108.6 L254.2 107.6 L252.4 106.5 L250.5 105.5 L248.6 104.5 L246.8 103.6 L244.9 102.7 L242.9 101.8 L241.0 101.0 L239.1 100.2 L237.1 99.5 L235.1 98.8 L233.1 98.1 L231.1 97.5 L229.1 96.9 L227.1 96.3 L225.0 95.8 L223.0 95.3 L220.9 94.9 L218.8 94.5 L216.8 94.2 L214.7 93.9 L212.6 93.6 L210.5 93.4 L208.4 93.2 L206.3 93.0 L204.2 92.9 L202.1 92.9 L200.0 92.9 L197.9 92.9 L195.8 92.9 L193.7 93.0 L191.6 93.2 L189.5 93.4 L187.4 93.6 L185.3 93.9 L183.2 94.2 L181.2 94.5 L179.1 94.9 L177.0 95.3 L175.0 95.8 L172.9 96.3 L170.9 96.9 L168.9 97.5 L166.9 98.1 L164.9 98.8 L162.9 99.5 L160.9 100.2 L159.0 101.0 L157.1 101.8 L155.1 102.7 L153.2 103.6 L151.4 104.5 L149.5 105.5 L147.6 106.5 L145.8 107.6 L144.0 108.6 L142.2 109.8 L140.5 110.9 L138.7 112.1 L137.0 113.3 L135.3 114.6 L133.7 115.9 L132.0 117.2 L130.4 118.5 L128.8 119.9 L127.3 121.3 L125.7 122.8 L124.2 124.2 L122.8 125.7 L121.3 127.3 L119.9 128.8 L118.5 130.4 L117.2 132.0 L115.9 133.7 L114.6 135.3 L113.3 137.0 L112.1 138.7 L110.9 140.5 L109.8 142.2 L108.6 144.0 L107.6 145.8 L106.5 147.6 L105.5 149.5 L104.5 151.4 L103.6 153.2 L102.7 155.1 L101.8 157.1 L101.0 159.0 L100.2 160.9 L99.5 162.9 L98.8 164.9 L98.1 166.9 L97.5 168.9 L96.9 170.9 L96.3 172.9 L95.8 175.0 L95.3 177.0 L94.9 179.1 L94.5 181.2 L94.2 183.2 L93.9 185.3 L93.6 187.4 L93.4 189.5 L93.2 191.6 L93.0 193.7 L92.9 195.8 L92.9 197.9 L92.9 200.0 L92.9 202.1 L92.9 204.2 L93.0 206.3 L93.2 208.4 L93.4 210.5 L93.6 212.6 L93.9 214.7 L94.2 216.8 L94.5 218.8 L94.9 220.9 L95.3 223.0 L95.8 225.0 L96.3 227.1 L96.9 229.1 L97.5 231.1 L98.1 233.1 L98.8 235.1 L99.5 237.1 L100.2 239.1 L101.0 241.0 L101.8 242.9 L102.7 244.9 L103.6 246.8 L104.5 248.6 L105.5 250.5 L106.5 252.4 L107.6 254.2 L108.6 256.0 L109.8 257.8 L110.9 259.5 L112.1 261.3 L113.3 263.0 L114.6 264.7 L115.9 266.3 L117.2 268.0 L118.5 269.6 L119.9 271.2 L121.3 272.7 L122.8 274.3 L124.2 275.8 L125.7 277.2 L127.3 278.7 L128.8 280.1 L130.4 281.5 L132.0 282.8 L133.7 284.1 L135.3 285.4 L137.0 286.7 L138.7 287.9 L140.5 289.1 L142.2 290.2 L144.0 291.4 L145.8 292.4 L147.6 293.5 L149.5 294.5 L151.4 295.5 L153.2 296.4 L155.1 297.3 L157.1 298.2 L159.0 299.0 L160.9 299.8 L162.9 300.5 L164.9 301.2 L166.9 301.9 L168.9 302.5 L170.9 303.1 L172.9 303.7 L175.0 304.2 L177.0 304.7 L179.1 305.1 L181.2 305.5 L183.2 305.8 L185.3 306.1 L187.4 306.4 L189.5 306.6 L191.6 306.8 L193.7 307.0 L195.8 307.1 L197.9 307.1 L200.0 307.1" class="ln" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<path d="M60.0 188.5 L188.5 60.0" class="ln" style="stroke:var(--good);stroke-width:2.4"/>
+<circle cx="124.2" cy="124.2" r="5.5" style="fill:var(--warm)"/>
+<circle cx="307.1" cy="200.0" r="4.5" style="fill:var(--accent)"/>
+<circle cx="200.0" cy="307.1" r="4.5" style="fill:var(--accent)"/>
+<text x="315.1" y="218.0" class="t t-s t-mono">t = a</text>
+<text x="210.0" y="311.1" class="t t-s t-mono">t = b</text>
+<text x="114.2" y="110.2" class="t t-s t-mono t-b" text-anchor="end">t = c</text>
+<text x="253.6" y="266.4" class="t t-s t-m">cuerda</text>
+<text x="200.0" y="372.0" class="t t-s t-mono" text-anchor="middle">(g(t), f(t)) = (cos t, sen t), t de 0 a 3π/2</text>
+<text x="200.0" y="390.0" class="t t-s t-mono t-m" text-anchor="middle">en c = 3π/4: f′(c)/g′(c) = 1 = pendiente de la cuerda</text>
+<rect x="400.0" y="60.0" width="395.0" height="300.0" rx="10" class="caja"/>
+<text x="597.0" y="86.0" class="t t-b" text-anchor="middle">Lagrange por separado no basta</text>
+<text x="420.0" y="112.0" class="t t-s t-mono">f(t) = t³, g(t) = t² en [0, 1]</text>
+<path d="M430.0 200.0 L770.0 200.0" class="ln" style="stroke-width:1.6"/>
+<path d="M430.0 194.0 L430.0 206.0" class="ln"/>
+<text x="430.0" y="222.0" class="t t-s t-mono t-m" text-anchor="middle">0</text>
+<path d="M770.0 194.0 L770.0 206.0" class="ln"/>
+<text x="770.0" y="222.0" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<circle cx="600.0" cy="200.0" r="6" style="fill:var(--c-apl)"/>
+<path d="M600.0 192.0 L560.0 156.0" class="ln"/>
+<text x="556.0" y="138.0" class="t t-s t-mono t-b" text-anchor="end">c₂ = 0,5</text>
+<text x="556.0" y="153.0" class="t t-xs t-m" text-anchor="end">Lagrange para g</text>
+<circle cx="626.3" cy="200.0" r="6" style="fill:var(--c-tra)"/>
+<path d="M626.3 208.0 L626.3 240.0" class="ln"/>
+<text x="626.3" y="256.0" class="t t-s t-mono t-b" text-anchor="middle">c₁ ≈ 0,577</text>
+<text x="626.3" y="271.0" class="t t-xs t-m" text-anchor="middle">Lagrange para f</text>
+<circle cx="656.7" cy="200.0" r="6" style="fill:var(--good)"/>
+<path d="M656.7 192.0 L696.7 156.0" class="ln"/>
+<text x="700.7" y="138.0" class="t t-s t-mono t-b">c = 2/3</text>
+<text x="700.7" y="153.0" class="t t-xs t-m">Cauchy</text>
+<text x="597.0" y="316.0" class="t t-s" text-anchor="middle">f′(c₁) / g′(c₂) = 1 / 1 = 1 por casualidad aquí,</text>
+<text x="597.0" y="334.0" class="t t-s" text-anchor="middle">pero en general no; Cauchy da un solo c para las dos.</text>
+</svg></div><figcaption><b>Cauchy como dibujo.</b> El punto <span class="math">(g(t),f(t))</span> recorre un arco de <span class="math">t=a</span> a <span class="math">t=b</span>. La cuerda une los dos extremos; en <span class="math">t=c</span> la tangente, de pendiente <span class="math">f'(c)/g'(c)</span>, es paralela a ella. A la derecha, por qué no basta Lagrange: aplicado a <span class="math">f</span> y a <span class="math">g</span> por separado da dos instantes distintos, <span class="math">c_1</span> y <span class="math">c_2</span>, y el cociente de las dos derivadas no tiene por qué ser el de la cuerda.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="c05-ej-cauchy"><p class="enunciado-t"><b>Ejemplo 5.10</b> <span class="nombre">(un mismo instante)</span></p><p>Con <span class="math">f(t)=t^3</span> y <span class="math">g(t)=t^2</span> en <span class="math">[0,1]</span>: <span class="math">f(1)-f(0)=1</span> y <span class="math">g(1)-g(0)=1</span>, así que <a class="ref" href="#eq:c05-cauchy">(5.4)</a> pide <span class="math">2c=3c^2</span>, es decir, <span class="math">c=\tfrac23</span>. Por separado, Lagrange da <span class="math">3c_1^2=1</span>, <span class="math">c_1=1/\sqrt3\approx0{,}577</span>, para <span class="math">f</span>, y <span class="math">2c_2=1</span>, <span class="math">c_2=\tfrac12</span>, para <span class="math">g</span>. Los tres instantes son distintos.</p></div><div class="lab" id="05-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Mueve t por la curva (g(t), f(t)) y mira la tangente paralela a la cuerda: el valor medio de Cauchy hecho dibujo</h3></div><p class="hint">Elige una pareja <span class="math">(g,f)</span> y mueve <span class="math">t</span> con el deslizador (o arrastra el punto naranja por la curva). La cuerda une <span class="math">(g(a),f(a))</span> con <span class="math">(g(b),f(b))</span>; la recta rosa es la tangente en el instante <span class="math">t</span>. Cuando las dos pendientes coinciden la tangente se pone verde: has encontrado un <span class="math">c</span>. Con el deslizador <span class="math">b</span> cambias dónde termina el arco. La lectura compara las dos pendientes y lista todos los <span class="math">c</span>.</p><div class="btns" id="c5d-fn" role="group" aria-label="Pareja de funciones">
+  <button type="button" data-k="0" aria-pressed="true">(cos t, sen t)</button>
+  <button type="button" data-k="1" aria-pressed="false">(t², t³)</button>
+  <button type="button" data-k="2" aria-pressed="false">cicloide (t − sen t, 1 − cos t)</button>
+</div>
+<div class="ctls">
+  <label class="ctl">instante t <output id="c5d-t-o"></output>
+    <input id="c5d-t" type="range" min="0" max="1000" step="1" value="300"></label>
+  <label class="ctl">final del arco b <output id="c5d-b-o"></output>
+    <input id="c5d-b" type="range" min="0" max="1000" step="1" value="1000"></label>
+</div>
+<canvas id="c5d-cv" role="img" aria-label="Plano con la curva paramétrica g de t, f de t entre t igual a 0 y t igual a b, la cuerda gris de puntos que une sus extremos y, en el punto naranja del instante t, la recta tangente, azul o verde cuando es paralela a la cuerda. Los puntos c donde la tangente es paralela se marcan en verde"></canvas>
+<p class="hint">Arrastra el punto naranja por la curva o usa el deslizador de t. Cuando la tangente se vuelve verde, ese t es un c del teorema de Cauchy.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>curva (g(t), f(t))</span><span><i style="background:var(--muted)"></i>cuerda</span><span><i style="background:var(--c-apl)"></i>tangente en t</span><span><i style="background:var(--good)"></i>los c de Cauchy</span></div>
+<div class="readout texto" id="c5d-out" aria-live="polite"></div></div></section>
+<section><h2>La regla de L'Hôpital y su demostración</h2><div class="prose"><p>El <a href="02-limites.html">cap. 2</a> dejó límites que no se resuelven sustituyendo, como <span class="math">\lim_{x\to0}\dfrac{1-\cos x}{x^2}</span>: arriba y abajo tienden a <span class="math">0</span> y el cociente es una <b>forma indeterminada</b> (<i>indeterminate form</i>) <span class="math">\tfrac00</span>. La regla de L'Hôpital dice que, en esos casos, el límite del cociente es el límite del cociente de las <b>derivadas</b>.</p><p>La idea cabe en un dibujo. Si <span class="math">f(a)=g(a)=0</span>, cerca de <span class="math">a</span> las dos curvas se parecen a sus tangentes: <span class="math">f(x)\approx f'(a)(x-a)</span> y <span class="math">g(x)\approx g'(a)(x-a)</span>. El factor <span class="math">(x-a)</span> se cancela y queda <span class="math">\dfrac{f'(a)}{g'(a)}</span>: el cociente de dos cantidades que se anulan es el cociente de la rapidez con que se anulan.</p></div><figure class="fig fig-esquema" id="05-diagrama-7"><div class="lienzo"><svg viewBox="0 0 830 360" style="min-width:700px" role="img" aria-label="Por qué funciona la regla de L'Hôpital, en tres paneles. Primero, lejos del origen: las curvas seno de x, en azul, y e a la 2x menos 1, en morado, se ven distintas y pasan las dos por el origen. Segundo, ampliado entre menos 0,1 y 0,1: las dos curvas son casi rectas, de pendientes 1 y 2. Tercero, en un x igual a h pequeño, dos barras verticales miden las alturas, aproximadamente 1 por h y 2 por h. Abajo, la cuenta: el cociente es aproximadamente h sobre 2h, igual a un medio; la h se cancela y queda el cociente de las derivadas en 0.">
+<text x="20.0" y="26.0" class="t t-xs t-b k-tra">CERCA DEL PUNTO, EL COCIENTE DE VALORES ES EL COCIENTE DE PENDIENTES</text>
+<text x="150.0" y="56.0" class="t t-b" text-anchor="middle">lejos: dos curvas</text>
+<path d="M40.0 193.8 L260.0 193.8" class="ln" style="stroke-width:1.1"/>
+<path d="M150.0 70.0 L150.0 270.0" class="ln" style="stroke-width:1.1"/>
+<path d="M40.0 190.8 L40.0 196.8" class="ln"/>
+<text x="40.0" y="208.8" class="t t-s t-mono t-m" text-anchor="middle">−1</text>
+<path d="M260.0 190.8 L260.0 196.8" class="ln"/>
+<text x="260.0" y="208.8" class="t t-s t-mono t-m" text-anchor="middle">1</text>
+<path d="M147.0 241.4 L153.0 241.4" class="ln"/>
+<text x="144.0" y="245.4" class="t t-s t-mono t-m" text-anchor="end">−1</text>
+<path d="M147.0 146.2 L153.0 146.2" class="ln"/>
+<text x="144.0" y="150.2" class="t t-s t-mono t-m" text-anchor="end">1</text>
+<path d="M147.0 98.6 L153.0 98.6" class="ln"/>
+<text x="144.0" y="102.6" class="t t-s t-mono t-m" text-anchor="end">2</text>
+<text x="260.0" y="187.8" class="t t-s t-m" text-anchor="end">x</text>
+<path d="M40.0 233.9 L40.9 233.7 L41.8 233.4 L42.8 233.2 L43.7 233.0 L44.6 232.8 L45.5 232.5 L46.4 232.3 L47.3 232.1 L48.2 231.8 L49.2 231.6 L50.1 231.4 L51.0 231.1 L51.9 230.9 L52.8 230.6 L53.8 230.4 L54.7 230.1 L55.6 229.8 L56.5 229.6 L57.4 229.3 L58.3 229.1 L59.2 228.8 L60.2 228.5 L61.1 228.2 L62.0 228.0 L62.9 227.7 L63.8 227.4 L64.8 227.1 L65.7 226.8 L66.6 226.6 L67.5 226.3 L68.4 226.0 L69.3 225.7 L70.2 225.4 L71.2 225.1 L72.1 224.8 L73.0 224.5 L73.9 224.2 L74.8 223.9 L75.8 223.6 L76.7 223.3 L77.6 222.9 L78.5 222.6 L79.4 222.3 L80.3 222.0 L81.2 221.7 L82.2 221.3 L83.1 221.0 L84.0 220.7 L84.9 220.4 L85.8 220.0 L86.8 219.7 L87.7 219.4 L88.6 219.0 L89.5 218.7 L90.4 218.4 L91.3 218.0 L92.2 217.7 L93.2 217.3 L94.1 217.0 L95.0 216.6 L95.9 216.3 L96.8 215.9 L97.8 215.6 L98.7 215.2 L99.6 214.9 L100.5 214.5 L101.4 214.2 L102.3 213.8 L103.2 213.4 L104.2 213.1 L105.1 212.7 L106.0 212.4 L106.9 212.0 L107.8 211.6 L108.8 211.3 L109.7 210.9 L110.6 210.5 L111.5 210.1 L112.4 209.8 L113.3 209.4 L114.2 209.0 L115.2 208.6 L116.1 208.3 L117.0 207.9 L117.9 207.5 L118.8 207.1 L119.8 206.7 L120.7 206.4 L121.6 206.0 L122.5 205.6 L123.4 205.2 L124.3 204.8 L125.2 204.4 L126.2 204.0 L127.1 203.7 L128.0 203.3 L128.9 202.9 L129.8 202.5 L130.8 202.1 L131.7 201.7 L132.6 201.3 L133.5 200.9 L134.4 200.5 L135.3 200.1 L136.2 199.7 L137.2 199.4 L138.1 199.0 L139.0 198.6 L139.9 198.2 L140.8 197.8 L141.8 197.4 L142.7 197.0 L143.6 196.6 L144.5 196.2 L145.4 195.8 L146.3 195.4 L147.2 195.0 L148.2 194.6 L149.1 194.2 L150.0 193.8 L150.9 193.4 L151.8 193.0 L152.8 192.6 L153.7 192.2 L154.6 191.8 L155.5 191.4 L156.4 191.0 L157.3 190.6 L158.2 190.2 L159.2 189.8 L160.1 189.5 L161.0 189.1 L161.9 188.7 L162.8 188.3 L163.8 187.9 L164.7 187.5 L165.6 187.1 L166.5 186.7 L167.4 186.3 L168.3 185.9 L169.2 185.5 L170.2 185.1 L171.1 184.7 L172.0 184.3 L172.9 184.0 L173.8 183.6 L174.8 183.2 L175.7 182.8 L176.6 182.4 L177.5 182.0 L178.4 181.6 L179.3 181.3 L180.2 180.9 L181.2 180.5 L182.1 180.1 L183.0 179.7 L183.9 179.4 L184.8 179.0 L185.8 178.6 L186.7 178.2 L187.6 177.9 L188.5 177.5 L189.4 177.1 L190.3 176.7 L191.2 176.4 L192.2 176.0 L193.1 175.6 L194.0 175.3 L194.9 174.9 L195.8 174.5 L196.8 174.2 L197.7 173.8 L198.6 173.5 L199.5 173.1 L200.4 172.7 L201.3 172.4 L202.2 172.0 L203.2 171.7 L204.1 171.3 L205.0 171.0 L205.9 170.6 L206.8 170.3 L207.8 169.9 L208.7 169.6 L209.6 169.3 L210.5 168.9 L211.4 168.6 L212.3 168.2 L213.2 167.9 L214.2 167.6 L215.1 167.3 L216.0 166.9 L216.9 166.6 L217.8 166.3 L218.8 165.9 L219.7 165.6 L220.6 165.3 L221.5 165.0 L222.4 164.7 L223.3 164.4 L224.2 164.1 L225.2 163.7 L226.1 163.4 L227.0 163.1 L227.9 162.8 L228.8 162.5 L229.8 162.2 L230.7 161.9 L231.6 161.6 L232.5 161.4 L233.4 161.1 L234.3 160.8 L235.2 160.5 L236.2 160.2 L237.1 159.9 L238.0 159.6 L238.9 159.4 L239.8 159.1 L240.8 158.8 L241.7 158.6 L242.6 158.3 L243.5 158.0 L244.4 157.8 L245.3 157.5 L246.2 157.3 L247.2 157.0 L248.1 156.8 L249.0 156.5 L249.9 156.3 L250.8 156.0 L251.8 155.8 L252.7 155.5 L253.6 155.3 L254.5 155.1 L255.4 154.8 L256.3 154.6 L257.2 154.4 L258.2 154.2 L259.1 154.0 L260.0 153.7" class="ln" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<path d="M40.0 235.0 L40.8 234.9 L41.5 234.8 L42.3 234.7 L43.0 234.6 L43.8 234.5 L44.5 234.4 L45.3 234.3 L46.0 234.2 L46.8 234.1 L47.5 234.0 L48.3 233.9 L49.0 233.8 L49.8 233.7 L50.5 233.6 L51.3 233.5 L52.0 233.4 L52.8 233.3 L53.5 233.2 L54.3 233.1 L55.0 233.0 L55.8 232.8 L56.5 232.7 L57.3 232.6 L58.0 232.5 L58.8 232.4 L59.5 232.2 L60.3 232.1 L61.0 232.0 L61.8 231.8 L62.6 231.7 L63.3 231.6 L64.1 231.4 L64.8 231.3 L65.6 231.2 L66.3 231.0 L67.1 230.9 L67.8 230.7 L68.6 230.6 L69.3 230.4 L70.1 230.3 L70.8 230.1 L71.6 230.0 L72.3 229.8 L73.1 229.7 L73.8 229.5 L74.6 229.3 L75.3 229.2 L76.1 229.0 L76.8 228.8 L77.6 228.7 L78.3 228.5 L79.1 228.3 L79.8 228.1 L80.6 227.9 L81.3 227.8 L82.1 227.6 L82.8 227.4 L83.6 227.2 L84.3 227.0 L85.1 226.8 L85.9 226.6 L86.6 226.4 L87.4 226.2 L88.1 226.0 L88.9 225.8 L89.6 225.5 L90.4 225.3 L91.1 225.1 L91.9 224.9 L92.6 224.7 L93.4 224.4 L94.1 224.2 L94.9 224.0 L95.6 223.7 L96.4 223.5 L97.1 223.2 L97.9 223.0 L98.6 222.7 L99.4 222.5 L100.1 222.2 L100.9 221.9 L101.6 221.7 L102.4 221.4 L103.1 221.1 L103.9 220.8 L104.6 220.6 L105.4 220.3 L106.1 220.0 L106.9 219.7 L107.7 219.4 L108.4 219.1 L109.2 218.8 L109.9 218.5 L110.7 218.1 L111.4 217.8 L112.2 217.5 L112.9 217.2 L113.7 216.8 L114.4 216.5 L115.2 216.2 L115.9 215.8 L116.7 215.5 L117.4 215.1 L118.2 214.7 L118.9 214.4 L119.7 214.0 L120.4 213.6 L121.2 213.2 L121.9 212.8 L122.7 212.4 L123.4 212.1 L124.2 211.6 L124.9 211.2 L125.7 210.8 L126.4 210.4 L127.2 210.0 L127.9 209.5 L128.7 209.1 L129.4 208.7 L130.2 208.2 L131.0 207.7 L131.7 207.3 L132.5 206.8 L133.2 206.3 L134.0 205.9 L134.7 205.4 L135.5 204.9 L136.2 204.4 L137.0 203.9 L137.7 203.3 L138.5 202.8 L139.2 202.3 L140.0 201.7 L140.7 201.2 L141.5 200.6 L142.2 200.1 L143.0 199.5 L143.7 198.9 L144.5 198.4 L145.2 197.8 L146.0 197.2 L146.7 196.6 L147.5 195.9 L148.2 195.3 L149.0 194.7 L149.7 194.0 L150.5 193.4 L151.2 192.7 L152.0 192.0 L152.8 191.4 L153.5 190.7 L154.3 190.0 L155.0 189.3 L155.8 188.6 L156.5 187.8 L157.3 187.1 L158.0 186.3 L158.8 185.6 L159.5 184.8 L160.3 184.0 L161.0 183.2 L161.8 182.4 L162.5 181.6 L163.3 180.8 L164.0 180.0 L164.8 179.1 L165.5 178.3 L166.3 177.4 L167.0 176.5 L167.8 175.6 L168.5 174.7 L169.3 173.8 L170.0 172.9 L170.8 171.9 L171.5 171.0 L172.3 170.0 L173.0 169.0 L173.8 168.0 L174.5 167.0 L175.3 166.0 L176.1 165.0 L176.8 163.9 L177.6 162.8 L178.3 161.8 L179.1 160.7 L179.8 159.6 L180.6 158.4 L181.3 157.3 L182.1 156.1 L182.8 154.9 L183.6 153.8 L184.3 152.6 L185.1 151.3 L185.8 150.1 L186.6 148.8 L187.3 147.6 L188.1 146.3 L188.8 145.0 L189.6 143.6 L190.3 142.3 L191.1 140.9 L191.8 139.5 L192.6 138.1 L193.3 136.7 L194.1 135.3 L194.8 133.8 L195.6 132.3 L196.3 130.8 L197.1 129.3 L197.8 127.8 L198.6 126.2 L199.4 124.6 L200.1 123.0 L200.9 121.4 L201.6 119.7 L202.4 118.1 L203.1 116.4 L203.9 114.6 L204.6 112.9 L205.4 111.1 L206.1 109.3 L206.9 107.5 L207.6 105.7 L208.4 103.8 L209.1 101.9 L209.9 100.0 L210.6 98.0 L211.4 96.1 L212.1 94.1 L212.9 92.0 L213.6 90.0 L214.4 87.9 L215.1 85.8 L215.9 83.6 L216.6 81.5 L217.4 79.3 L218.1 77.0 L218.9 74.8 L219.6 72.5 L220.4 70.2" class="ln" style="stroke:var(--c-apl);stroke-width:2.6;fill:none"/>
+<text x="257.8" y="176.3" class="t t-s t-b" text-anchor="end" style="fill:var(--accent)">sen x</text>
+<text x="177.5" y="89.0" class="t t-s t-b k-apl" text-anchor="end">e²ˣ − 1</text>
+<circle cx="150.0" cy="193.8" r="5.5" style="fill:var(--warm)"/>
+<text x="410.0" y="56.0" class="t t-b" text-anchor="middle">cerca de 0: dos rectas</text>
+<path d="M300.0 174.5 L520.0 174.5" class="ln" style="stroke-width:1.1"/>
+<path d="M410.0 70.0 L410.0 270.0" class="ln" style="stroke-width:1.1"/>
+<path d="M300.0 171.5 L300.0 177.5" class="ln"/>
+<text x="300.0" y="189.5" class="t t-s t-mono t-m" text-anchor="middle">−0,1</text>
+<path d="M520.0 171.5 L520.0 177.5" class="ln"/>
+<text x="520.0" y="189.5" class="t t-s t-mono t-m" text-anchor="middle">0,1</text>
+<path d="M407.0 265.5 L413.0 265.5" class="ln"/>
+<text x="404.0" y="269.5" class="t t-s t-mono t-m" text-anchor="end">−0,2</text>
+<path d="M407.0 83.6 L413.0 83.6" class="ln"/>
+<text x="404.0" y="87.6" class="t t-s t-mono t-m" text-anchor="end">0,2</text>
+<text x="520.0" y="168.5" class="t t-s t-m" text-anchor="end">x</text>
+<path d="M300.0 219.9 L300.9 219.5 L301.8 219.2 L302.8 218.8 L303.7 218.4 L304.6 218.0 L305.5 217.7 L306.4 217.3 L307.3 216.9 L308.2 216.5 L309.2 216.2 L310.1 215.8 L311.0 215.4 L311.9 215.0 L312.8 214.6 L313.8 214.3 L314.7 213.9 L315.6 213.5 L316.5 213.1 L317.4 212.8 L318.3 212.4 L319.2 212.0 L320.2 211.6 L321.1 211.2 L322.0 210.9 L322.9 210.5 L323.8 210.1 L324.8 209.7 L325.7 209.4 L326.6 209.0 L327.5 208.6 L328.4 208.2 L329.3 207.8 L330.2 207.5 L331.2 207.1 L332.1 206.7 L333.0 206.3 L333.9 206.0 L334.8 205.6 L335.8 205.2 L336.7 204.8 L337.6 204.4 L338.5 204.1 L339.4 203.7 L340.3 203.3 L341.2 202.9 L342.2 202.6 L343.1 202.2 L344.0 201.8 L344.9 201.4 L345.8 201.0 L346.8 200.7 L347.7 200.3 L348.6 199.9 L349.5 199.5 L350.4 199.2 L351.3 198.8 L352.2 198.4 L353.2 198.0 L354.1 197.6 L355.0 197.3 L355.9 196.9 L356.8 196.5 L357.8 196.1 L358.7 195.7 L359.6 195.4 L360.5 195.0 L361.4 194.6 L362.3 194.2 L363.2 193.9 L364.2 193.5 L365.1 193.1 L366.0 192.7 L366.9 192.3 L367.8 192.0 L368.8 191.6 L369.7 191.2 L370.6 190.8 L371.5 190.5 L372.4 190.1 L373.3 189.7 L374.2 189.3 L375.2 188.9 L376.1 188.6 L377.0 188.2 L377.9 187.8 L378.8 187.4 L379.8 187.0 L380.7 186.7 L381.6 186.3 L382.5 185.9 L383.4 185.5 L384.3 185.2 L385.2 184.8 L386.2 184.4 L387.1 184.0 L388.0 183.6 L388.9 183.3 L389.8 182.9 L390.8 182.5 L391.7 182.1 L392.6 181.7 L393.5 181.4 L394.4 181.0 L395.3 180.6 L396.2 180.2 L397.2 179.8 L398.1 179.5 L399.0 179.1 L399.9 178.7 L400.8 178.3 L401.8 178.0 L402.7 177.6 L403.6 177.2 L404.5 176.8 L405.4 176.4 L406.3 176.1 L407.2 175.7 L408.2 175.3 L409.1 174.9 L410.0 174.5 L410.9 174.2 L411.8 173.8 L412.8 173.4 L413.7 173.0 L414.6 172.7 L415.5 172.3 L416.4 171.9 L417.3 171.5 L418.2 171.1 L419.2 170.8 L420.1 170.4 L421.0 170.0 L421.9 169.6 L422.8 169.2 L423.8 168.9 L424.7 168.5 L425.6 168.1 L426.5 167.7 L427.4 167.3 L428.3 167.0 L429.2 166.6 L430.2 166.2 L431.1 165.8 L432.0 165.5 L432.9 165.1 L433.8 164.7 L434.8 164.3 L435.7 163.9 L436.6 163.6 L437.5 163.2 L438.4 162.8 L439.3 162.4 L440.2 162.0 L441.2 161.7 L442.1 161.3 L443.0 160.9 L443.9 160.5 L444.8 160.2 L445.8 159.8 L446.7 159.4 L447.6 159.0 L448.5 158.6 L449.4 158.3 L450.3 157.9 L451.2 157.5 L452.2 157.1 L453.1 156.7 L454.0 156.4 L454.9 156.0 L455.8 155.6 L456.8 155.2 L457.7 154.9 L458.6 154.5 L459.5 154.1 L460.4 153.7 L461.3 153.3 L462.2 153.0 L463.2 152.6 L464.1 152.2 L465.0 151.8 L465.9 151.4 L466.8 151.1 L467.8 150.7 L468.7 150.3 L469.6 149.9 L470.5 149.6 L471.4 149.2 L472.3 148.8 L473.2 148.4 L474.2 148.0 L475.1 147.7 L476.0 147.3 L476.9 146.9 L477.8 146.5 L478.8 146.2 L479.7 145.8 L480.6 145.4 L481.5 145.0 L482.4 144.6 L483.3 144.3 L484.2 143.9 L485.2 143.5 L486.1 143.1 L487.0 142.8 L487.9 142.4 L488.8 142.0 L489.8 141.6 L490.7 141.2 L491.6 140.9 L492.5 140.5 L493.4 140.1 L494.3 139.7 L495.2 139.4 L496.2 139.0 L497.1 138.6 L498.0 138.2 L498.9 137.8 L499.8 137.5 L500.8 137.1 L501.7 136.7 L502.6 136.3 L503.5 136.0 L504.4 135.6 L505.3 135.2 L506.2 134.8 L507.2 134.4 L508.1 134.1 L509.0 133.7 L509.9 133.3 L510.8 132.9 L511.8 132.6 L512.7 132.2 L513.6 131.8 L514.5 131.4 L515.4 131.1 L516.3 130.7 L517.2 130.3 L518.2 129.9 L519.1 129.5 L520.0 129.2" class="ln" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<path d="M300.0 256.9 L300.9 256.3 L301.8 255.7 L302.8 255.1 L303.7 254.5 L304.6 253.8 L305.5 253.2 L306.4 252.6 L307.3 251.9 L308.2 251.3 L309.2 250.7 L310.1 250.1 L311.0 249.4 L311.9 248.8 L312.8 248.2 L313.8 247.5 L314.7 246.9 L315.6 246.2 L316.5 245.6 L317.4 245.0 L318.3 244.3 L319.2 243.7 L320.2 243.0 L321.1 242.4 L322.0 241.8 L322.9 241.1 L323.8 240.5 L324.8 239.8 L325.7 239.2 L326.6 238.5 L327.5 237.9 L328.4 237.2 L329.3 236.6 L330.2 235.9 L331.2 235.2 L332.1 234.6 L333.0 233.9 L333.9 233.3 L334.8 232.6 L335.8 231.9 L336.7 231.3 L337.6 230.6 L338.5 230.0 L339.4 229.3 L340.3 228.6 L341.2 228.0 L342.2 227.3 L343.1 226.6 L344.0 225.9 L344.9 225.3 L345.8 224.6 L346.8 223.9 L347.7 223.2 L348.6 222.6 L349.5 221.9 L350.4 221.2 L351.3 220.5 L352.2 219.9 L353.2 219.2 L354.1 218.5 L355.0 217.8 L355.9 217.1 L356.8 216.4 L357.8 215.7 L358.7 215.1 L359.6 214.4 L360.5 213.7 L361.4 213.0 L362.3 212.3 L363.2 211.6 L364.2 210.9 L365.1 210.2 L366.0 209.5 L366.9 208.8 L367.8 208.1 L368.8 207.4 L369.7 206.7 L370.6 206.0 L371.5 205.3 L372.4 204.6 L373.3 203.9 L374.2 203.2 L375.2 202.4 L376.1 201.7 L377.0 201.0 L377.9 200.3 L378.8 199.6 L379.8 198.9 L380.7 198.2 L381.6 197.4 L382.5 196.7 L383.4 196.0 L384.3 195.3 L385.2 194.5 L386.2 193.8 L387.1 193.1 L388.0 192.4 L388.9 191.6 L389.8 190.9 L390.8 190.2 L391.7 189.4 L392.6 188.7 L393.5 188.0 L394.4 187.2 L395.3 186.5 L396.2 185.8 L397.2 185.0 L398.1 184.3 L399.0 183.5 L399.9 182.8 L400.8 182.1 L401.8 181.3 L402.7 180.6 L403.6 179.8 L404.5 179.1 L405.4 178.3 L406.3 177.6 L407.2 176.8 L408.2 176.1 L409.1 175.3 L410.0 174.5 L410.9 173.8 L411.8 173.0 L412.8 172.3 L413.7 171.5 L414.6 170.7 L415.5 170.0 L416.4 169.2 L417.3 168.4 L418.2 167.7 L419.2 166.9 L420.1 166.1 L421.0 165.4 L421.9 164.6 L422.8 163.8 L423.8 163.0 L424.7 162.3 L425.6 161.5 L426.5 160.7 L427.4 159.9 L428.3 159.1 L429.2 158.4 L430.2 157.6 L431.1 156.8 L432.0 156.0 L432.9 155.2 L433.8 154.4 L434.8 153.6 L435.7 152.8 L436.6 152.0 L437.5 151.2 L438.4 150.4 L439.3 149.6 L440.2 148.8 L441.2 148.0 L442.1 147.2 L443.0 146.4 L443.9 145.6 L444.8 144.8 L445.8 144.0 L446.7 143.2 L447.6 142.4 L448.5 141.6 L449.4 140.8 L450.3 140.0 L451.2 139.1 L452.2 138.3 L453.1 137.5 L454.0 136.7 L454.9 135.9 L455.8 135.0 L456.8 134.2 L457.7 133.4 L458.6 132.6 L459.5 131.7 L460.4 130.9 L461.3 130.1 L462.2 129.2 L463.2 128.4 L464.1 127.6 L465.0 126.7 L465.9 125.9 L466.8 125.1 L467.8 124.2 L468.7 123.4 L469.6 122.5 L470.5 121.7 L471.4 120.8 L472.3 120.0 L473.2 119.1 L474.2 118.3 L475.1 117.4 L476.0 116.6 L476.9 115.7 L477.8 114.9 L478.8 114.0 L479.7 113.2 L480.6 112.3 L481.5 111.4 L482.4 110.6 L483.3 109.7 L484.2 108.8 L485.2 108.0 L486.1 107.1 L487.0 106.2 L487.9 105.4 L488.8 104.5 L489.8 103.6 L490.7 102.7 L491.6 101.9 L492.5 101.0 L493.4 100.1 L494.3 99.2 L495.2 98.3 L496.2 97.5 L497.1 96.6 L498.0 95.7 L498.9 94.8 L499.8 93.9 L500.8 93.0 L501.7 92.1 L502.6 91.2 L503.5 90.3 L504.4 89.4 L505.3 88.5 L506.2 87.6 L507.2 86.7 L508.1 85.8 L509.0 84.9 L509.9 84.0 L510.8 83.1 L511.8 82.2 L512.7 81.3 L513.6 80.3 L514.5 79.4 L515.4 78.5 L516.3 77.6 L517.2 76.7 L518.2 75.8 L519.1 74.8 L520.0 73.9" class="ln" style="stroke:var(--c-apl);stroke-width:2.6;fill:none"/>
+<text x="520.0" y="171.1" class="t t-s t-b" text-anchor="end" style="fill:var(--accent)">pendiente 1</text>
+<text x="476.0" y="79.1" class="t t-s t-b k-apl" text-anchor="end">pendiente 2</text>
+<text x="680.0" y="56.0" class="t t-b" text-anchor="middle">en x = h: alturas</text>
+<path d="M560.0 258.6 L800.0 258.6" class="ln" style="stroke-width:1.1"/>
+<path d="M590.0 70.0 L590.0 270.0" class="ln" style="stroke-width:1.1"/>
+<text x="800.0" y="252.6" class="t t-s t-m" text-anchor="end">x</text>
+<path d="M590.0 258.6 L590.9 258.2 L591.8 257.9 L592.6 257.6 L593.5 257.2 L594.4 256.9 L595.2 256.6 L596.1 256.2 L597.0 255.9 L597.9 255.6 L598.8 255.2 L599.6 254.9 L600.5 254.6 L601.4 254.2 L602.2 253.9 L603.1 253.6 L604.0 253.2 L604.9 252.9 L605.8 252.6 L606.6 252.2 L607.5 251.9 L608.4 251.6 L609.2 251.2 L610.1 250.9 L611.0 250.6 L611.9 250.2 L612.8 249.9 L613.6 249.6 L614.5 249.2 L615.4 248.9 L616.2 248.6 L617.1 248.2 L618.0 247.9 L618.9 247.6 L619.8 247.2 L620.6 246.9 L621.5 246.6 L622.4 246.2 L623.2 245.9 L624.1 245.6 L625.0 245.2 L625.9 244.9 L626.8 244.6 L627.6 244.2 L628.5 243.9 L629.4 243.6 L630.2 243.2 L631.1 242.9 L632.0 242.6 L632.9 242.2 L633.8 241.9 L634.6 241.6 L635.5 241.2 L636.4 240.9 L637.2 240.6 L638.1 240.2 L639.0 239.9 L639.9 239.6 L640.8 239.2 L641.6 238.9 L642.5 238.6 L643.4 238.2 L644.2 237.9 L645.1 237.6 L646.0 237.2 L646.9 236.9 L647.8 236.6 L648.6 236.2 L649.5 235.9 L650.4 235.6 L651.2 235.2 L652.1 234.9 L653.0 234.6 L653.9 234.2 L654.8 233.9 L655.6 233.6 L656.5 233.2 L657.4 232.9 L658.2 232.6 L659.1 232.2 L660.0 231.9 L660.9 231.6 L661.8 231.2 L662.6 230.9 L663.5 230.6 L664.4 230.2 L665.2 229.9 L666.1 229.6 L667.0 229.3 L667.9 228.9 L668.8 228.6 L669.6 228.3 L670.5 227.9 L671.4 227.6 L672.2 227.3 L673.1 226.9 L674.0 226.6 L674.9 226.3 L675.8 225.9 L676.6 225.6 L677.5 225.3 L678.4 224.9 L679.2 224.6 L680.1 224.3 L681.0 223.9 L681.9 223.6 L682.8 223.3 L683.6 222.9 L684.5 222.6 L685.4 222.3 L686.2 221.9 L687.1 221.6 L688.0 221.3 L688.9 220.9 L689.8 220.6 L690.6 220.3 L691.5 219.9 L692.4 219.6 L693.2 219.3 L694.1 218.9 L695.0 218.6 L695.9 218.3 L696.8 217.9 L697.6 217.6 L698.5 217.3 L699.4 216.9 L700.2 216.6 L701.1 216.3 L702.0 215.9 L702.9 215.6 L703.8 215.3 L704.6 214.9 L705.5 214.6 L706.4 214.3 L707.2 214.0 L708.1 213.6 L709.0 213.3 L709.9 213.0 L710.8 212.6 L711.6 212.3 L712.5 212.0 L713.4 211.6 L714.2 211.3 L715.1 211.0 L716.0 210.6 L716.9 210.3 L717.8 210.0 L718.6 209.6 L719.5 209.3 L720.4 209.0 L721.2 208.6 L722.1 208.3 L723.0 208.0 L723.9 207.6 L724.8 207.3 L725.6 207.0 L726.5 206.6 L727.4 206.3 L728.2 206.0 L729.1 205.6 L730.0 205.3 L730.9 205.0 L731.8 204.7 L732.6 204.3 L733.5 204.0 L734.4 203.7 L735.2 203.3 L736.1 203.0 L737.0 202.7 L737.9 202.3 L738.8 202.0 L739.6 201.7 L740.5 201.3 L741.4 201.0 L742.2 200.7 L743.1 200.3 L744.0 200.0 L744.9 199.7 L745.8 199.3 L746.6 199.0 L747.5 198.7 L748.4 198.4 L749.2 198.0 L750.1 197.7 L751.0 197.4 L751.9 197.0 L752.8 196.7 L753.6 196.4 L754.5 196.0 L755.4 195.7 L756.2 195.4 L757.1 195.0 L758.0 194.7 L758.9 194.4 L759.8 194.0 L760.6 193.7 L761.5 193.4 L762.4 193.0 L763.2 192.7 L764.1 192.4 L765.0 192.1 L765.9 191.7 L766.8 191.4 L767.6 191.1 L768.5 190.7 L769.4 190.4 L770.2 190.1 L771.1 189.7 L772.0 189.4 L772.9 189.1 L773.8 188.7 L774.6 188.4 L775.5 188.1 L776.4 187.8 L777.2 187.4 L778.1 187.1 L779.0 186.8 L779.9 186.4 L780.8 186.1 L781.6 185.8 L782.5 185.4 L783.4 185.1 L784.2 184.8 L785.1 184.4 L786.0 184.1 L786.9 183.8 L787.8 183.5 L788.6 183.1 L789.5 182.8 L790.4 182.5 L791.2 182.1 L792.1 181.8 L793.0 181.5 L793.9 181.1 L794.8 180.8 L795.6 180.5 L796.5 180.2 L797.4 179.8 L798.2 179.5 L799.1 179.2 L800.0 178.8" class="ln" style="stroke:var(--accent);stroke-width:2.6;fill:none"/>
+<path d="M590.0 258.6 L590.9 257.9 L591.8 257.2 L592.6 256.6 L593.5 255.9 L594.4 255.2 L595.2 254.6 L596.1 253.9 L597.0 253.2 L597.9 252.5 L598.8 251.9 L599.6 251.2 L600.5 250.5 L601.4 249.8 L602.2 249.2 L603.1 248.5 L604.0 247.8 L604.9 247.1 L605.8 246.4 L606.6 245.8 L607.5 245.1 L608.4 244.4 L609.2 243.7 L610.1 243.0 L611.0 242.3 L611.9 241.7 L612.8 241.0 L613.6 240.3 L614.5 239.6 L615.4 238.9 L616.2 238.2 L617.1 237.5 L618.0 236.8 L618.9 236.1 L619.8 235.4 L620.6 234.8 L621.5 234.1 L622.4 233.4 L623.2 232.7 L624.1 232.0 L625.0 231.3 L625.9 230.6 L626.8 229.9 L627.6 229.2 L628.5 228.5 L629.4 227.8 L630.2 227.1 L631.1 226.4 L632.0 225.7 L632.9 225.0 L633.8 224.2 L634.6 223.5 L635.5 222.8 L636.4 222.1 L637.2 221.4 L638.1 220.7 L639.0 220.0 L639.9 219.3 L640.8 218.6 L641.6 217.9 L642.5 217.1 L643.4 216.4 L644.2 215.7 L645.1 215.0 L646.0 214.3 L646.9 213.6 L647.8 212.8 L648.6 212.1 L649.5 211.4 L650.4 210.7 L651.2 209.9 L652.1 209.2 L653.0 208.5 L653.9 207.8 L654.8 207.0 L655.6 206.3 L656.5 205.6 L657.4 204.9 L658.2 204.1 L659.1 203.4 L660.0 202.7 L660.9 201.9 L661.8 201.2 L662.6 200.5 L663.5 199.7 L664.4 199.0 L665.2 198.3 L666.1 197.5 L667.0 196.8 L667.9 196.0 L668.8 195.3 L669.6 194.6 L670.5 193.8 L671.4 193.1 L672.2 192.3 L673.1 191.6 L674.0 190.8 L674.9 190.1 L675.8 189.4 L676.6 188.6 L677.5 187.9 L678.4 187.1 L679.2 186.4 L680.1 185.6 L681.0 184.9 L681.9 184.1 L682.8 183.3 L683.6 182.6 L684.5 181.8 L685.4 181.1 L686.2 180.3 L687.1 179.6 L688.0 178.8 L688.9 178.0 L689.8 177.3 L690.6 176.5 L691.5 175.8 L692.4 175.0 L693.2 174.2 L694.1 173.5 L695.0 172.7 L695.9 171.9 L696.8 171.2 L697.6 170.4 L698.5 169.6 L699.4 168.9 L700.2 168.1 L701.1 167.3 L702.0 166.5 L702.9 165.8 L703.8 165.0 L704.6 164.2 L705.5 163.4 L706.4 162.7 L707.2 161.9 L708.1 161.1 L709.0 160.3 L709.9 159.5 L710.8 158.8 L711.6 158.0 L712.5 157.2 L713.4 156.4 L714.2 155.6 L715.1 154.8 L716.0 154.0 L716.9 153.2 L717.8 152.5 L718.6 151.7 L719.5 150.9 L720.4 150.1 L721.2 149.3 L722.1 148.5 L723.0 147.7 L723.9 146.9 L724.8 146.1 L725.6 145.3 L726.5 144.5 L727.4 143.7 L728.2 142.9 L729.1 142.1 L730.0 141.3 L730.9 140.5 L731.8 139.7 L732.6 138.9 L733.5 138.1 L734.4 137.3 L735.2 136.5 L736.1 135.7 L737.0 134.8 L737.9 134.0 L738.8 133.2 L739.6 132.4 L740.5 131.6 L741.4 130.8 L742.2 130.0 L743.1 129.1 L744.0 128.3 L744.9 127.5 L745.8 126.7 L746.6 125.9 L747.5 125.0 L748.4 124.2 L749.2 123.4 L750.1 122.6 L751.0 121.7 L751.9 120.9 L752.8 120.1 L753.6 119.3 L754.5 118.4 L755.4 117.6 L756.2 116.8 L757.1 115.9 L758.0 115.1 L758.9 114.3 L759.8 113.4 L760.6 112.6 L761.5 111.8 L762.4 110.9 L763.2 110.1 L764.1 109.2 L765.0 108.4 L765.9 107.6 L766.8 106.7 L767.6 105.9 L768.5 105.0 L769.4 104.2 L770.2 103.3 L771.1 102.5 L772.0 101.6 L772.9 100.8 L773.8 99.9 L774.6 99.1 L775.5 98.2 L776.4 97.4 L777.2 96.5 L778.1 95.7 L779.0 94.8 L779.9 93.9 L780.8 93.1 L781.6 92.2 L782.5 91.4 L783.4 90.5 L784.2 89.6 L785.1 88.8 L786.0 87.9 L786.9 87.0 L787.8 86.2 L788.6 85.3 L789.5 84.4 L790.4 83.6 L791.2 82.7 L792.1 81.8 L793.0 80.9 L793.9 80.1 L794.8 79.2 L795.6 78.3 L796.5 77.4 L797.4 76.6 L798.2 75.7 L799.1 74.8 L800.0 73.9" class="ln" style="stroke:var(--c-apl);stroke-width:2.6;fill:none"/>
+<path d="M762.0 258.6 L762.0 190.2" class="ln" style="stroke:var(--accent);stroke-width:5"/>
+<path d="M778.0 258.6 L778.0 103.6" class="ln" style="stroke:var(--c-apl);stroke-width:5"/>
+<text x="770.0" y="273.6" class="t t-s t-mono t-b" text-anchor="middle">h</text>
+<text x="756.0" y="224.4" class="t t-s t-mono" text-anchor="end">≈ 1·h</text>
+<text x="756.0" y="107.6" class="t t-s t-mono" text-anchor="end">≈ 2·h</text>
+<rect x="40.0" y="296.0" width="760.0" height="50.0" rx="10" class="caja"/>
+<text x="420.0" y="318.0" class="t t-mono t-b" text-anchor="middle">sen h / (e²ʰ − 1) ≈ (1·h) / (2·h) = 1/2: la h se cancela y queda f′(0) / g′(0)</text>
+<text x="420.0" y="337.0" class="t t-s t-m" text-anchor="middle">L'Hôpital hace riguroso este «≈» con el teorema de Cauchy</text>
+</svg></div><figcaption><b>Por qué funciona.</b> A la izquierda, <span class="math">f(x)=\operatorname{sen}x</span> y <span class="math">g(x)=e^{2x}-1</span> cerca de <span class="math">0</span>, las dos llegando a cero. En el centro, la ampliación: muy cerca de <span class="math">0</span> las dos curvas son casi rectas, de pendientes <span class="math">f'(0)=1</span> y <span class="math">g'(0)=2</span>. A la derecha, en un <span class="math">x=h</span> pequeño las alturas son casi <span class="math">1\cdot h</span> y <span class="math">2\cdot h</span>: su cociente es casi <span class="math">\tfrac12</span>, el de las pendientes, porque la misma <span class="math">h</span> multiplica arriba y abajo.</figcaption></figure><div class="enunciado enunciado-teorema" id="c05-lhopital"><p class="enunciado-t"><b>Teorema 5.11</b> <span class="nombre">(regla de L'Hôpital)</span></p><p>Sean <span class="math">f</span> y <span class="math">g</span> derivables en <span class="math">(a,b)</span>, con <span class="math">g'(x)\ne0</span> en ese intervalo, y supón que existe <span class="math">\displaystyle\lim_{x\to a^+}\frac{f'(x)}{g'(x)}=L</span>, con <span class="math">L</span> real, <span class="math">+\infty</span> o <span class="math">-\infty</span>. Si se cumple una de las dos condiciones</p><ul><li>(a) <span class="math">\lim_{x\to a^+}f(x)=\lim_{x\to a^+}g(x)=0</span>, o</li><li>(b) <span class="math">\lim_{x\to a^+}|g(x)|=\infty</span>,</li></ul><p>entonces <span class="math">\displaystyle\lim_{x\to a^+}\frac{f(x)}{g(x)}=L</span>. Lo mismo vale por la izquierda, en un punto por los dos lados, y cuando <span class="math">x\to\pm\infty</span>.</p></div><div class="prose"><p>La demostración de (a) es el teorema de Cauchy: entre <span class="math">a</span> y <span class="math">x</span> hay un <span class="math">c</span> que convierte el cociente de valores en un cociente de derivadas, y cuando <span class="math">x</span> se acerca a <span class="math">a</span>, <span class="math">c</span> también.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c05-lhopital">Teorema 5.11</a></summary><p><i>Caso (a).</i> Se definen <span class="math">f(a)=g(a)=0</span>; así <span class="math">f</span> y <span class="math">g</span> son continuas en <span class="math">[a,x]</span> para cada <span class="math">x\in(a,b)</span> y derivables en <span class="math">(a,x)</span>. Como <span class="math">g'\ne0</span>, el <a class="ref" href="#c05-cauchy">Teorema 5.9</a> da <span class="math">c_x\in(a,x)</span> con</p><div class="math-display">\frac{f(x)}{g(x)}=\frac{f(x)-f(a)}{g(x)-g(a)}=\frac{f'(c_x)}{g'(c_x)}.</div><p>Si <span class="math">x\to a^+</span>, entonces <span class="math">c_x\to a^+</span>, porque <span class="math">a&lt;c_x&lt;x</span>, y el último cociente tiende a <span class="math">L</span>. Formalmente: para cada entorno <span class="math">V</span> de <span class="math">L</span> hay <span class="math">\delta&gt;0</span> con <span class="math">\frac{f'(t)}{g'(t)}\in V</span> si <span class="math">a&lt;t&lt;a+\delta</span>; entonces, para <span class="math">a&lt;x&lt;a+\delta</span>, también <span class="math">a&lt;c_x&lt;a+\delta</span> y <span class="math">\frac{f(x)}{g(x)}\in V</span>.</p><p><i>Caso (b), con <span class="math">L</span> real.</i> Dado <span class="math">\varepsilon&gt;0</span>, se toma <span class="math">\delta</span> tal que <span class="math">\left|\frac{f'(t)}{g'(t)}-L\right|&lt;\varepsilon</span> para <span class="math">a&lt;t&lt;a+\delta</span>, y se fija <span class="math">y=a+\delta</span>. Para <span class="math">a&lt;x&lt;y</span>, Cauchy en <span class="math">[x,y]</span> da <span class="math">c</span> entre ellos con <span class="math">\dfrac{f(x)-f(y)}{g(x)-g(y)}=\dfrac{f'(c)}{g'(c)}</span>, un número a menos de <span class="math">\varepsilon</span> de <span class="math">L</span>. Para <span class="math">x</span> cerca de <span class="math">a</span> se tiene <span class="math">g(x)\ne0</span> y <span class="math">g(x)\ne g(y)</span>, y se puede escribir</p><div class="math-display">\frac{f(x)}{g(x)}=\frac{f(x)-f(y)}{g(x)-g(y)}\left(1-\frac{g(y)}{g(x)}\right)+\frac{f(y)}{g(x)}.</div><p>Cuando <span class="math">x\to a^+</span>, <span class="math">|g(x)|\to\infty</span> con <span class="math">y</span> fijo, así que el paréntesis tiende a <span class="math">1</span> y el último sumando a <span class="math">0</span>. Por eso, para <span class="math">x</span> suficientemente cerca de <span class="math">a</span>, <span class="math">\frac{f(x)}{g(x)}</span> queda a menos de <span class="math">2\varepsilon</span> de <span class="math">L</span>. Como <span class="math">\varepsilon</span> es arbitrario, el límite es <span class="math">L</span>. Con <span class="math">L=\pm\infty</span> el argumento es el mismo con cotas <span class="math">\frac{f'}{g'}&gt;K</span> en lugar de entornos.</p><p><i>Hacia el infinito.</i> Con <span class="math">x=1/u</span>, el límite <span class="math">x\to+\infty</span> pasa a <span class="math">u\to0^+</span>, y <span class="math">\dfrac{d}{du}f(1/u)=-\dfrac{f'(1/u)}{u^2}</span>: el factor <span class="math">-1/u^2</span> aparece arriba y abajo y se cancela. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Fíjate en lo que pide el caso (b): solo que el denominador crezca sin cota. Es la forma <span class="math">\tfrac{\infty}{\infty}</span>, aunque el numerador ni siquiera necesita tender a infinito.</p></div><div class="enunciado enunciado-ejemplo" id="c05-ej-lhopital"><p class="enunciado-t"><b>Ejemplo 5.12</b> <span class="nombre">(cuatro límites)</span></p><p><b>(1)</b> <span class="math">\lim_{x\to0}\dfrac{1-\cos x}{x^2}</span> es <span class="math">\tfrac00</span>; las derivadas dan <span class="math">\dfrac{\operatorname{sen}x}{2x}</span>, otra vez <span class="math">\tfrac00</span>; una vez más, <span class="math">\dfrac{\cos x}{2}\to\dfrac12</span>. Se puede aplicar la regla varias veces mientras la forma siga indeterminada.</p><p><b>(2)</b> <span class="math">\lim_{x\to+\infty}\dfrac{x^3}{e^x}</span> es <span class="math">\tfrac{\infty}{\infty}</span>. Tres aplicaciones dan <span class="math">\dfrac{6}{e^x}\to0</span>. Lo mismo con cualquier potencia: la exponencial le gana a todo polinomio.</p><p><b>(3)</b> <span class="math">\lim_{x\to0^+}x\ln x</span> es <span class="math">0\cdot(-\infty)</span>. Se escribe como <span class="math">\dfrac{\ln x}{1/x}</span>, de la forma <span class="math">\tfrac{\infty}{\infty}</span>: las derivadas dan <span class="math">\dfrac{1/x}{-1/x^2}=-x\to0</span>.</p><p><b>(4)</b> <span class="math">\lim_{x\to+\infty}\bigl(1+\tfrac1x\bigr)^x</span> es <span class="math">1^\infty</span>. Su logaritmo es <span class="math">x\ln\bigl(1+\tfrac1x\bigr)=\dfrac{\ln(1+1/x)}{1/x}</span>, de la forma <span class="math">\tfrac00</span>; con <span class="math">u=1/x</span> es <span class="math">\dfrac{\ln(1+u)}{u}\to\dfrac{1}{1+u}\big|_{u=0}=1</span>. Entonces el límite es <span class="math">e^1=e</span>, el número del <a href="https://aaramirez.github.io/mate-funciones/08-exponencial-y-logaritmo.html" target="_blank" rel="noopener">capítulo 8 de Funciones</a>.</p></div><div class="prose"><p>Las formas <span class="math">0\cdot\infty</span>, <span class="math">\infty-\infty</span>, <span class="math">1^\infty</span>, <span class="math">0^0</span> e <span class="math">\infty^0</span> no son cocientes, pero se convierten en uno: un producto se escribe como cociente dividiendo por el inverso de un factor, una resta se lleva a común denominador, y una potencia <span class="math">u^v</span> se escribe <span class="math">e^{v\ln u}</span> para estudiar el exponente.</p></div><figure class="fig fig-comparacion" id="05-diagrama-8"><div class="lienzo"><svg viewBox="0 0 820 384" style="min-width:700px" role="img" aria-label="Tabla de las siete formas indeterminadas con cuatro columnas: forma, truco, ejemplo y límite. Cero entre cero y infinito entre infinito van directo a la regla, con los ejemplos 1 menos coseno de x entre x al cuadrado, que tiende a un medio, y x al cubo entre e a la x, que tiende a 0. Cero por infinito se escribe como cociente dividiendo por el inverso, como x por logaritmo de x, que tiende a 0. Infinito menos infinito se lleva a común denominador, como 1 sobre x menos 1 sobre seno de x, que tiende a 0. Uno a la infinito, cero a la cero e infinito a la cero se escriben como e elevado a v por logaritmo de u: 1 más 1 sobre x, elevado a x, tiende a e; x a la x tiende a 1; y x a la 1 sobre x tiende a 1.">
+<text x="20.0" y="26.0" class="t t-xs t-b k-tra">LAS SIETE FORMAS INDETERMINADAS Y CÓMO LLEVARLAS A UN COCIENTE</text>
+<text x="40.0" y="58.0" class="t t-xs t-b t-m">forma</text>
+<text x="150.0" y="58.0" class="t t-xs t-b t-m">truco</text>
+<text x="370.0" y="58.0" class="t t-xs t-b t-m">ejemplo</text>
+<text x="680.0" y="58.0" class="t t-xs t-b t-m">límite</text>
+<path d="M30.0 66.0 L790.0 66.0" class="ln"/>
+<rect x="30.0" y="72.0" width="100.0" height="32.0" rx="8" class="c-enl"/>
+<text x="80.0" y="93.0" class="t t-b t-mono" text-anchor="middle">0/0</text>
+<text x="150.0" y="93.0" class="t t-s t-mono">directo a la regla</text>
+<text x="370.0" y="93.0" class="t t-s t-mono">(1 − cos x) / x²,  x → 0</text>
+<text x="720.0" y="93.0" class="t t-b t-mono" text-anchor="middle">1/2</text>
+<path d="M30.0 108.0 L790.0 108.0" class="ln" style="stroke-width:.6;opacity:.5"/>
+<rect x="30.0" y="112.0" width="100.0" height="32.0" rx="8" class="c-enl"/>
+<text x="80.0" y="133.0" class="t t-b t-mono" text-anchor="middle">∞/∞</text>
+<text x="150.0" y="133.0" class="t t-s t-mono">directo a la regla</text>
+<text x="370.0" y="133.0" class="t t-s t-mono">x³ / eˣ,  x → ∞</text>
+<text x="720.0" y="133.0" class="t t-b t-mono" text-anchor="middle">0</text>
+<path d="M30.0 148.0 L790.0 148.0" class="ln" style="stroke-width:.6;opacity:.5"/>
+<rect x="30.0" y="152.0" width="100.0" height="32.0" rx="8" class="c-apl"/>
+<text x="80.0" y="173.0" class="t t-b t-mono" text-anchor="middle">0 · ∞</text>
+<text x="150.0" y="173.0" class="t t-s t-mono">u·v = u / (1/v)</text>
+<text x="370.0" y="173.0" class="t t-s t-mono">x ln x,  x → 0⁺</text>
+<text x="720.0" y="173.0" class="t t-b t-mono" text-anchor="middle">0</text>
+<path d="M30.0 188.0 L790.0 188.0" class="ln" style="stroke-width:.6;opacity:.5"/>
+<rect x="30.0" y="192.0" width="100.0" height="32.0" rx="8" class="c-apl"/>
+<text x="80.0" y="213.0" class="t t-b t-mono" text-anchor="middle">∞ − ∞</text>
+<text x="150.0" y="213.0" class="t t-s t-mono">común denominador</text>
+<text x="370.0" y="213.0" class="t t-s t-mono">1/x − 1/sen x,  x → 0</text>
+<text x="720.0" y="213.0" class="t t-b t-mono" text-anchor="middle">0</text>
+<path d="M30.0 228.0 L790.0 228.0" class="ln" style="stroke-width:.6;opacity:.5"/>
+<rect x="30.0" y="232.0" width="100.0" height="32.0" rx="8" class="c-tra"/>
+<text x="80.0" y="253.0" class="t t-b t-mono" text-anchor="middle">1^∞</text>
+<text x="150.0" y="253.0" class="t t-s t-mono">uᵛ = e^(v ln u)</text>
+<text x="370.0" y="253.0" class="t t-s t-mono">(1 + 1/x)ˣ,  x → ∞</text>
+<text x="720.0" y="253.0" class="t t-b t-mono" text-anchor="middle">e</text>
+<path d="M30.0 268.0 L790.0 268.0" class="ln" style="stroke-width:.6;opacity:.5"/>
+<rect x="30.0" y="272.0" width="100.0" height="32.0" rx="8" class="c-tra"/>
+<text x="80.0" y="293.0" class="t t-b t-mono" text-anchor="middle">0⁰</text>
+<text x="150.0" y="293.0" class="t t-s t-mono">uᵛ = e^(v ln u)</text>
+<text x="370.0" y="293.0" class="t t-s t-mono">xˣ,  x → 0⁺</text>
+<text x="720.0" y="293.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<path d="M30.0 308.0 L790.0 308.0" class="ln" style="stroke-width:.6;opacity:.5"/>
+<rect x="30.0" y="312.0" width="100.0" height="32.0" rx="8" class="c-tra"/>
+<text x="80.0" y="333.0" class="t t-b t-mono" text-anchor="middle">∞⁰</text>
+<text x="150.0" y="333.0" class="t t-s t-mono">uᵛ = e^(v ln u)</text>
+<text x="370.0" y="333.0" class="t t-s t-mono">x^(1/x),  x → ∞</text>
+<text x="720.0" y="333.0" class="t t-b t-mono" text-anchor="middle">1</text>
+<path d="M30.0 348.0 L790.0 348.0" class="ln" style="stroke-width:.6;opacity:.5"/>
+<text x="410.0" y="368.0" class="t t-s t-m" text-anchor="middle">Verde: ya son cocientes. Rosa: producto y resta. Morado: potencias, que se estudian por su logaritmo.</text>
+</svg></div><figcaption><b>Las siete formas indeterminadas y cómo llevarlas a un cociente.</b> Una tabla con cuatro columnas: la forma, el truco, un ejemplo y su límite. <span class="math">\tfrac00</span> y <span class="math">\tfrac\infty\infty</span> van directo a la regla; <span class="math">0\cdot\infty</span> pasa a cociente dividiendo por el inverso; <span class="math">\infty-\infty</span>, a común denominador; <span class="math">1^\infty</span>, <span class="math">0^0</span> e <span class="math">\infty^0</span>, con <span class="math">e^{v\ln u}</span>.</figcaption></figure><div class="lab" id="05-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>L'Hôpital en vivo: los cocientes f/g y f′/g′ se acercan al mismo valor</h3></div><p class="hint">Elige un límite y acerca <span class="math">x</span> al punto con el deslizador de la distancia <span class="math">h</span>, que baja de <span class="math">1</span> a <span class="math">0{,}001</span>. La curva azul es <span class="math">f/g</span> y la rosa es <span class="math">f'/g'</span>; la línea de puntos es el límite <span class="math">L</span>. El punto vertical marca el <span class="math">x</span> actual. La lectura da los dos cocientes y su distancia a <span class="math">L</span> para que veas que llegan al mismo valor, aunque por caminos distintos.</p><style>
+[id="05-lab-2"] .c5b-tabla{border-collapse:collapse;font:500 .85rem var(--f-mono);margin:4px 0;font-variant-numeric:tabular-nums;min-width:100%}
+[id="05-lab-2"] .c5b-tabla th,[id="05-lab-2"] .c5b-tabla td{padding:3px 8px;text-align:right;border-bottom:1px solid var(--line)}
+[id="05-lab-2"] .c5b-tabla th{font:600 .75rem var(--f-body);color:var(--muted)}
+[id="05-lab-2"] .c5b-tabla tr.c5b-act td{background:var(--accent-soft)}
+[id="05-lab-2"] .c5b-wrap{overflow-x:auto}
+</style>
+<div class="btns" id="c5b-fn" role="group" aria-label="Límite">
+  <button type="button" data-k="0" aria-pressed="true">sen x / x</button>
+  <button type="button" data-k="1" aria-pressed="false">(1 − cos x) / x²</button>
+  <button type="button" data-k="2" aria-pressed="false">(eˣ − 1) / x</button>
+  <button type="button" data-k="3" aria-pressed="false">ln x / (x − 1)</button>
+  <button type="button" data-k="4" aria-pressed="false">(x − sen x) / x³</button>
+</div>
+<div class="ctls">
+  <label class="ctl">distancia h al punto <output id="c5b-h-o"></output>
+    <input id="c5b-h" type="range" min="0" max="3" step="0.05" value="0"></label>
+</div>
+<canvas id="c5b-cv" role="img" aria-label="Gráfica cerca del punto a con dos curvas: en azul el cociente f sobre g y en rosa el cociente de derivadas f prima sobre g prima. Una línea horizontal de puntos marca el límite L y una vertical marca x igual a a más h, con un punto sobre cada curva"></canvas>
+<p class="hint">Baja h con el deslizador (de 1 a 0,001): el punto x = a + h se acerca al punto a y los dos cocientes se acercan a L.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>f / g</span><span><i style="background:var(--c-apl)"></i>f′ / g′</span><span><i style="background:var(--muted)"></i>el límite L</span><span><i style="background:var(--warm)"></i>x = a + h</span></div>
+<div class="c5b-wrap"><table class="c5b-tabla" id="c5b-tab" aria-label="Valores de los dos cocientes para h igual a 1, 0,1, 0,01 y 0,001"></table></div>
+<div class="readout texto" id="c5b-out" aria-live="polite"></div></div></section>
+<section><h2>Cuándo L'Hôpital no sirve o engaña</h2><div class="prose"><p>La regla tiene hipótesis, y saltarse cualquiera de ellas da respuestas falsas con aspecto de correctas.</p><p><b>Primera trampa: el límite no es indeterminado.</b> <span class="math">\lim_{x\to0}\dfrac{\cos x}{x+1}=\dfrac11=1</span> por sustitución directa. Si alguien deriva arriba y abajo, obtiene <span class="math">\dfrac{-\operatorname{sen}x}{1}\to0</span>: falso. La regla solo vale para <span class="math">\tfrac00</span> y <span class="math">\tfrac{\infty}{\infty}</span>.</p><p><b>Segunda trampa: el límite de <span class="math">f'/g'</span> no existe.</b> La regla dice «si existe el límite de <span class="math">f'/g'</span>, entonces…». Si no existe, no dice nada, y en particular no dice que el de <span class="math">f/g</span> no exista. El ejemplo clásico es</p><div class="math-display">\lim_{x\to+\infty}\frac{x+\operatorname{sen}x}{x}=\lim_{x\to+\infty}\left(1+\frac{\operatorname{sen}x}{x}\right)=1,</div><p>porque <span class="math">|\operatorname{sen}x/x|\le1/x\to0</span>. Pero <span class="math">\dfrac{f'}{g'}=1+\cos x</span> oscila entre <span class="math">0</span> y <span class="math">2</span> para siempre. Otro, en un punto: <span class="math">\dfrac{x^2\operatorname{sen}(1/x)}{\operatorname{sen}x}\to0</span> cuando <span class="math">x\to0</span>, porque es <span class="math">\dfrac{x}{\operatorname{sen}x}\cdot x\operatorname{sen}(1/x)</span>, y el segundo factor está acotado por <span class="math">|x|</span>. En cambio, el cociente de derivadas es <span class="math">\dfrac{2x\operatorname{sen}(1/x)-\cos(1/x)}{\cos x}</span>, que no tiene límite.</p></div><div class="lab" id="05-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>L'Hôpital que no decide: aplica la regla a (x + sen x)/x y mira que f′/g′ oscila sin límite mientras f/g llega a 1</h3></div><p class="hint">Elige uno de los dos ejemplos y mueve el deslizador para alejar <span class="math">x</span> hacia el infinito (o acercarlo a <span class="math">0</span> en el segundo). La curva azul es <span class="math">f/g</span>, que se asienta en su límite; la rosa es <span class="math">f'/g'</span>, que sigue oscilando con la misma amplitud. La lectura da los dos valores en el <span class="math">x</span> actual y el rango que <span class="math">f'/g'</span> recorrió en la última ventana.</p><div class="btns" id="c5e-fn" role="group" aria-label="Ejemplo">
+  <button type="button" data-k="0" aria-pressed="true">(x + sen x) / x, x → ∞</button>
+  <button type="button" data-k="1" aria-pressed="false">x² sen(1/x) / sen x, x → 0⁺</button>
+</div>
+<div class="ctls">
+  <label class="ctl" id="c5e-lbl">x <output id="c5e-x-o"></output>
+    <input id="c5e-x" type="range" min="0" max="1000" step="1" value="150"></label>
+</div>
+<canvas id="c5e-cv" role="img" aria-label="Gráfica con dos curvas: en azul el cociente f sobre g, que se asienta en su límite, y en rosa el cociente de derivadas f prima sobre g prima, que oscila sin parar con la misma amplitud. Una línea vertical naranja marca el x actual y una horizontal de puntos marca el límite de f sobre g"></canvas>
+<p class="hint">Mueve el deslizador: en el primer ejemplo x se aleja hacia el infinito; en el segundo, x se acerca a 0 por la derecha.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>f / g</span><span><i style="background:var(--c-apl)"></i>f′ / g′</span><span><i style="background:var(--muted)"></i>límite de f / g</span><span><i style="background:var(--warm)"></i>x actual</span></div>
+<div class="readout texto" id="c5e-out" aria-live="polite"></div></div><div class="prose"><p><b>Tercera trampa: la regla da vueltas.</b> Para <span class="math">\lim_{x\to+\infty}\dfrac{\sqrt{x^2+1}}{x}</span>, las derivadas dan <span class="math">\dfrac{x/\sqrt{x^2+1}}{1}=\dfrac{x}{\sqrt{x^2+1}}</span>, que es el inverso del original; otra aplicación devuelve el original. La regla no avanza. Dividiendo por <span class="math">x</span> sale en una línea: <span class="math">\sqrt{1+1/x^2}\to1</span>.</p><p><b>Cuarta trampa: usarla para demostrar lo que ella misma usa.</b> Calcular <span class="math">\lim_{x\to0}\dfrac{\operatorname{sen}x}{x}=\lim\dfrac{\cos x}{1}=1</span> es un círculo vicioso: para saber que la derivada de <span class="math">\operatorname{sen}x</span> es <span class="math">\cos x</span>, el <a href="04-derivada.html">cap. 4</a> necesitó justamente ese límite, que el <a href="02-limites.html">cap. 2</a> obtuvo con una comparación de áreas. Como cuenta rápida sirve; como demostración, no.</p></div><figure class="fig fig-flujo" id="05-diagrama-9"><div class="lienzo"><svg viewBox="0 0 820 320" style="min-width:700px" role="img" aria-label="Diagrama de flujo para usar la regla de L'Hôpital. Se parte del límite de f sobre g. Primera pregunta: es cero sobre cero o infinito sobre infinito. Si no, se pregunta si es una de las otras formas indeterminadas; si sí, se lleva a cociente con la tabla y se vuelve a la primera pregunta; si no, no es indeterminado y se sustituye. Si sí, segunda pregunta: g prima es distinta de cero cerca del punto. Tercera: existe el límite de f prima sobre g prima. Si sí, ese es el límite de f sobre g. Si la segunda o la tercera fallan, la regla no decide y hay que factorizar, acotar o usar Taylor. Abajo, dos avisos: la regla puede dar vueltas, como con raíz de x cuadrado más 1 sobre x, y no se usa para seno de x sobre x porque sería un círculo vicioso.">
+<defs><marker id="m05-d9-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20.0" y="26.0" class="t t-xs t-b k-tra">ANTES DE DERIVAR: CUATRO PREGUNTAS</text>
+<rect x="20.0" y="50.0" width="120.0" height="44.0" rx="10" class="c-tra"/>
+<text x="80.0" y="77.0" class="t t-s t-b" text-anchor="middle">lím f(x)/g(x)</text>
+<rect x="180.0" y="50.0" width="170.0" height="44.0" rx="10" class="c-apl"/>
+<text x="265.0" y="77.0" class="t t-s t-b" text-anchor="middle">1. ¿Es 0/0 o ∞/∞?</text>
+<rect x="400.0" y="50.0" width="180.0" height="44.0" rx="10" class="c-apl"/>
+<text x="490.0" y="77.0" class="t t-s t-b" text-anchor="middle">2. ¿g′ ≠ 0 cerca?</text>
+<rect x="620.0" y="50.0" width="180.0" height="44.0" rx="10" class="c-apl"/>
+<text x="710.0" y="77.0" class="t t-s t-b" text-anchor="middle">3. ¿Existe lím f′/g′?</text>
+<rect x="180.0" y="150.0" width="170.0" height="52.0" rx="10" class="caja"/>
+<text x="265.0" y="173.0" class="t t-s t-b" text-anchor="middle">¿0·∞, ∞−∞, 1^∞, 0⁰, ∞⁰?</text>
+<text x="265.0" y="190.0" class="t t-xs t-m" text-anchor="middle">llévalo a cociente (tabla)</text>
+<rect x="180.0" y="244.0" width="170.0" height="52.0" rx="10" class="c-red"/>
+<text x="265.0" y="267.0" class="t t-s t-b" text-anchor="middle">No es indeterminado</text>
+<text x="265.0" y="284.0" class="t t-xs t-m" text-anchor="middle">sustituye y listo</text>
+<rect x="400.0" y="150.0" width="180.0" height="52.0" rx="10" class="c-red"/>
+<text x="490.0" y="173.0" class="t t-s t-b" text-anchor="middle">La regla no decide</text>
+<text x="490.0" y="190.0" class="t t-xs t-m" text-anchor="middle">factoriza, acota, Taylor</text>
+<rect x="620.0" y="150.0" width="180.0" height="52.0" rx="10" class="c-enl"/>
+<text x="710.0" y="173.0" class="t t-s t-b" text-anchor="middle">lím f/g = lím f′/g′</text>
+<text x="710.0" y="190.0" class="t t-xs t-m" text-anchor="middle">la regla vale</text>
+<path d="M142.0 72.0 L178.0 72.0" class="ln" marker-end="url(#m05-d9-fl)"/>
+<path d="M352.0 72.0 L398.0 72.0" class="ln" marker-end="url(#m05-d9-fl)"/>
+<text x="375.0" y="64.0" class="t t-xs t-m" text-anchor="middle">sí</text>
+<path d="M582.0 72.0 L618.0 72.0" class="ln" marker-end="url(#m05-d9-fl)"/>
+<text x="600.0" y="64.0" class="t t-xs t-m" text-anchor="middle">sí</text>
+<path d="M250.0 96.0 L250.0 148.0" class="ln" marker-end="url(#m05-d9-fl)"/>
+<text x="242.0" y="126.0" class="t t-xs t-m" text-anchor="end">no</text>
+<path d="M310 148 C 330 128, 330 116, 312 98" class="ln" marker-end="url(#m05-d9-fl)"/>
+<text x="332.0" y="126.0" class="t t-xs t-m">sí</text>
+<path d="M265.0 204.0 L265.0 242.0" class="ln" marker-end="url(#m05-d9-fl)"/>
+<text x="273.0" y="228.0" class="t t-xs t-m">no</text>
+<path d="M490.0 96.0 L490.0 148.0" class="ln" marker-end="url(#m05-d9-fl)"/>
+<text x="498.0" y="126.0" class="t t-xs t-m">no</text>
+<path d="M710.0 96.0 L710.0 148.0" class="ln" marker-end="url(#m05-d9-fl)"/>
+<text x="718.0" y="126.0" class="t t-xs t-m">sí</text>
+<path d="M640.0 96.0 L584.0 160.0" class="ln" marker-end="url(#m05-d9-fl)"/>
+<text x="604.0" y="120.0" class="t t-xs t-m" text-anchor="end">no</text>
+<rect x="400.0" y="236.0" width="400.0" height="30.0" rx="10" class="caja" style="stroke:var(--warm)"/>
+<text x="600.0" y="256.0" class="t t-s" text-anchor="middle">4. ¿Da vueltas? √(x²+1)/x vuelve a sí mismo: cambia de método</text>
+<rect x="400.0" y="274.0" width="400.0" height="30.0" rx="10" class="caja" style="stroke:var(--warm)"/>
+<text x="600.0" y="294.0" class="t t-s" text-anchor="middle">No la uses para sen x / x: sería un círculo vicioso</text>
+</svg></div><figcaption><b>Antes de derivar, cuatro preguntas.</b> Un diagrama de flujo que se lee de izquierda a derecha: ¿es <span class="math">\tfrac00</span> o <span class="math">\tfrac\infty\infty</span>? Si no, ¿se lleva a cociente con la tabla de formas? Si no es ninguna forma indeterminada, se sustituye. Después, ¿<span class="math">g'</span> no se anula cerca del punto? ¿Existe el límite de <span class="math">f'/g'</span>? Si sí, ese es el límite; si alguna falla, la regla no decide y hay que buscar otro camino: factorizar, acotar, Taylor. Abajo, la advertencia de los ciclos y la del círculo vicioso.</figcaption></figure><div class="prose"><p>Hay una lección más general: la regla es una herramienta, no un método universal. A menudo factorizar, simplificar o acotar es más corto, y el polinomio de Taylor del <a href="07-taylor.html">cap. 7</a> resuelve de una vez límites que pedirían tres derivadas. Los sistemas de cálculo simbólico tampoco usan L'Hôpital: <code>sympy.limit</code> aplica el algoritmo de Gruntz, que compara órdenes de crecimiento de las funciones.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Con SymPy: el límite de f/g existe y el de f′/g′ no</h3></div><p>Vas a comparar los dos límites de la segunda trampa con <code>sympy.limit</code> y una tabla de valores. Usa la carpeta <code>calculo</code> de la práctica anterior, con su entorno activado.</p><ol class="steps"><li><span>Guarda este programa como <code>lhopital.py</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""El limite de f/g y el de f'/g' no siempre coinciden.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python lhopital.py</span>
+<span class="ln">"""</span>
+<span class="ln">import sympy as sp</span>
+<span class="ln"></span>
+<span class="ln">x = sp.symbols("x", real=True)</span>
+<span class="ln">f = x + sp.sin(x)</span>
+<span class="ln">g = x</span>
+<span class="ln"></span>
+<span class="ln">print("lim f/g    =", sp.limit(f / g, x, sp.oo))</span>
+<span class="ln">print("lim f'/g'  =", sp.limit(sp.diff(f, x) / sp.diff(g, x), x, sp.oo))</span>
+<span class="ln">for t in [10, 100, 1000, 10000]:</span>
+<span class="ln">    print(f"x = {t:&gt;5}:  f/g = {float((f / g).subs(x, t)):.5f}   f'/g' = {float((sp.diff(f, x)).subs(x, t)):.5f}")</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python lhopital.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 lhopital.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">lim f/g    = 1</span>
+<span class="ln">lim f'/g'  = AccumBounds(0, 2)</span>
+<span class="ln">x =    10:  f/g = 0.94560   f'/g' = 0.16093</span>
+<span class="ln">x =   100:  f/g = 0.99494   f'/g' = 1.86232</span>
+<span class="ln">x =  1000:  f/g = 1.00083   f'/g' = 1.56238</span>
+<span class="ln">x = 10000:  f/g = 0.99997   f'/g' = 0.04784</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> SymPy no devuelve un número para <span class="math">f'/g'</span> sino <code>AccumBounds(0, 2)</code>, un intervalo: su forma de decir que los valores se siguen acumulando entre <span class="math">0</span> y <span class="math">2</span> sin asentarse. En la tabla, <span class="math">f/g</span> se pega a <span class="math">1</span> mientras <span class="math">f'/g'</span> salta sin orden. Por eso la regla, que exige que exista el límite de <span class="math">f'/g'</span>, no se puede usar aquí, aunque el límite de <span class="math">f/g</span> exista.</p></div><figure class="fig fig-mapa" id="05-diagrama-10"><div class="lienzo"><svg viewBox="0 0 820 306" style="min-width:700px" role="img" aria-label="Línea de tiempo con cuatro hitos. En 1691, Rolle prueba su teorema solo para polinomios. En 1694, Johann Bernoulli le envía a L'Hôpital la regla en una carta. En 1696, L'Hôpital la publica en el primer libro de texto de cálculo. En 1823, Cauchy da la forma y la demostración modernas del valor medio. Debajo, cuatro cajas con dónde se usan hoy: el radar de tramo, que multa por la media en un tramo; las aplicaciones de rutas con GPS, que estiman la velocidad con la cuerda entre dos posiciones cercanas; SymPy, que calcula límites con el algoritmo de Gruntz; y los métodos numéricos, que acotan errores con una cota de la derivada.">
+<text x="20.0" y="26.0" class="t t-xs t-b k-tra">DE DÓNDE VIENEN Y DÓNDE VIVEN HOY</text>
+<path d="M40.0 110.0 L790.0 110.0" class="ln" style="stroke-width:2"/>
+<circle cx="90.0" cy="110.0" r="7" style="fill:var(--accent)"/>
+<text x="90.0" y="92.0" class="t t-b t-mono" text-anchor="middle">1691</text>
+<text x="90.0" y="72.0" class="t t-s t-b k-apl" text-anchor="middle">Rolle</text>
+<text x="90.0" y="136.0" class="t t-s" text-anchor="middle">su teorema,</text>
+<text x="90.0" y="153.0" class="t t-s" text-anchor="middle">solo para polinomios</text>
+<circle cx="290.0" cy="110.0" r="7" style="fill:var(--accent)"/>
+<text x="290.0" y="92.0" class="t t-b t-mono" text-anchor="middle">1694</text>
+<text x="290.0" y="72.0" class="t t-s t-b k-apl" text-anchor="middle">Johann Bernoulli</text>
+<text x="290.0" y="136.0" class="t t-s" text-anchor="middle">le envía a L'Hôpital</text>
+<text x="290.0" y="153.0" class="t t-s" text-anchor="middle">la regla en una carta</text>
+<circle cx="490.0" cy="110.0" r="7" style="fill:var(--accent)"/>
+<text x="490.0" y="92.0" class="t t-b t-mono" text-anchor="middle">1696</text>
+<text x="490.0" y="72.0" class="t t-s t-b k-apl" text-anchor="middle">L'Hôpital</text>
+<text x="490.0" y="136.0" class="t t-s" text-anchor="middle">la publica en el primer</text>
+<text x="490.0" y="153.0" class="t t-s" text-anchor="middle">libro de texto de cálculo</text>
+<circle cx="700.0" cy="110.0" r="7" style="fill:var(--accent)"/>
+<text x="700.0" y="92.0" class="t t-b t-mono" text-anchor="middle">1823</text>
+<text x="700.0" y="72.0" class="t t-s t-b k-apl" text-anchor="middle">Cauchy</text>
+<text x="700.0" y="136.0" class="t t-s" text-anchor="middle">forma y demostración</text>
+<text x="700.0" y="153.0" class="t t-s" text-anchor="middle">modernas del valor medio</text>
+<text x="40.0" y="200.0" class="t t-xs t-b k-tra">DÓNDE SE USAN HOY</text>
+<rect x="40.0" y="212.0" width="175.0" height="80.0" rx="10" class="c-enl"/>
+<text x="127.0" y="236.0" class="t t-s t-b" text-anchor="middle">radar de tramo</text>
+<text x="127.0" y="257.0" class="t t-xs" text-anchor="middle">media en un tramo ⇒</text>
+<text x="127.0" y="274.0" class="t t-xs" text-anchor="middle">algún instante igual</text>
+<rect x="230.0" y="212.0" width="175.0" height="80.0" rx="10" class="c-enl"/>
+<text x="317.0" y="236.0" class="t t-s t-b" text-anchor="middle">rutas con GPS</text>
+<text x="317.0" y="257.0" class="t t-xs" text-anchor="middle">velocidad = cuerda entre</text>
+<text x="317.0" y="274.0" class="t t-xs" text-anchor="middle">dos posiciones cercanas</text>
+<rect x="420.0" y="212.0" width="175.0" height="80.0" rx="10" class="c-enl"/>
+<text x="507.0" y="236.0" class="t t-s t-b" text-anchor="middle">SymPy</text>
+<text x="507.0" y="257.0" class="t t-xs" text-anchor="middle">calcula límites con</text>
+<text x="507.0" y="274.0" class="t t-xs" text-anchor="middle">el algoritmo de Gruntz</text>
+<rect x="610.0" y="212.0" width="175.0" height="80.0" rx="10" class="c-enl"/>
+<text x="697.0" y="236.0" class="t t-s t-b" text-anchor="middle">métodos numéricos</text>
+<text x="697.0" y="257.0" class="t t-xs" text-anchor="middle">cotas de error con</text>
+<text x="697.0" y="274.0" class="t t-xs" text-anchor="middle">|f′| ≤ M (cap. 7)</text>
+</svg></div><figcaption><b>De dónde vienen y dónde viven.</b> Una línea de tiempo: en 1691 Rolle prueba su teorema para polinomios; en 1694 Johann Bernoulli le envía a L'Hôpital la regla del cociente; en 1696 L'Hôpital la publica en el primer libro de texto de cálculo; en 1823 Cauchy da la forma y la demostración modernas del valor medio. Abajo, dónde se usan hoy: el radar de tramo, las aplicaciones de rutas con GPS, los límites de SymPy y las cotas de error de los métodos numéricos.</figcaption></figure><div class="prose"><p>La regla lleva el nombre del marqués de L'Hôpital, que la publicó en 1696 en <i>Analyse des infiniment petits</i>, el primer libro de texto de cálculo diferencial, pero la había descubierto Johann Bernoulli, su profesor, que se la envió en una carta de 1694: L'Hôpital le pagaba una pensión a cambio de sus descubrimientos. El teorema de Rolle es de 1691 y solo para polinomios, y la forma moderna del valor medio, con su demostración, es de Cauchy, de 1823.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c05-ejr-1"><p class="enunciado-t"><b>Ejercicio 5.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Comprueba que <span class="math">f(x)=x^2-4x+3</span> cumple las hipótesis de Rolle en <span class="math">[1,3]</span> y halla el <span class="math">c</span> que el teorema promete.</p></div><details class="pista"><summary>Pista</summary><p>Evalúa <span class="math">f(1)</span> y <span class="math">f(3)</span>, y resuelve <span class="math">f'(c)=0</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Es un polinomio, así que es continua y derivable en todas partes, y <span class="math">f(1)=0=f(3)</span>. <span class="math">f'(c)=2c-4=0</span> da <span class="math">c=2\in(1,3)</span>.</p></details><div class="ejercicio" id="c05-ejr-2"><p class="enunciado-t"><b>Ejercicio 5.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Halla los <span class="math">c</span> del teorema del valor medio para <span class="math">f(x)=x^3</span> en <span class="math">[0,2]</span> y para <span class="math">f(x)=1/x</span> en <span class="math">[1,4]</span>.</p></div><details class="pista"><summary>Pista</summary><p>La pendiente de la cuerda es <span class="math">\frac{f(b)-f(a)}{b-a}</span>; iguálala a <span class="math">f'(c)</span> y quédate con las soluciones dentro de <span class="math">(a,b)</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Para <span class="math">x^3</span>: la pendiente es <span class="math">8/2=4</span> y <span class="math">3c^2=4</span> da <span class="math">c=2/\sqrt3\approx1{,}155</span> (la raíz negativa queda fuera). Para <span class="math">1/x</span>: la pendiente es <span class="math">\frac{1/4-1}{3}=-\frac14</span> y <span class="math">-1/c^2=-1/4</span> da <span class="math">c=2</span>.</p></details><div class="ejercicio" id="c05-ejr-3"><p class="enunciado-t"><b>Ejercicio 5.3</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Calcula con la regla de L'Hôpital <span class="math">\lim_{x\to0}\dfrac{e^x-1-x}{x^2}</span> y <span class="math">\lim_{x\to1}\dfrac{\ln x}{x-1}</span>.</p></div><details class="pista"><summary>Pista</summary><p>Comprueba antes de cada aplicación que la forma sigue siendo <span class="math">\tfrac00</span>.</p></details><details class="solucion"><summary>Solución</summary><p>El primero es <span class="math">\tfrac00</span>; las derivadas dan <span class="math">\frac{e^x-1}{2x}</span>, otra vez <span class="math">\tfrac00</span>, y luego <span class="math">\frac{e^x}{2}\to\frac12</span>. El segundo: <span class="math">\frac{1/x}{1}\to1</span>.</p></details><div class="ejercicio" id="c05-ejr-4"><p class="enunciado-t"><b>Ejercicio 5.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Un carro recorre un tramo de 30 km entre dos cámaras en 14 minutos. El límite es de 110 km/h. Demuestra que en algún instante iba a más de 110 km/h, y di qué hipótesis sobre su posición usaste.</p></div><details class="pista"><summary>Pista</summary><p>Calcula la velocidad media en km/h y aplica el <a class="ref" href="#c05-tvm">Teorema 5.4</a> a la posición.</p></details><details class="solucion"><summary>Solución</summary><p>La media es <span class="math">30/(14/60)\approx128{,}6</span> km/h. Si la posición <span class="math">s(t)</span> es continua y derivable (el carro no se teletransporta y tiene velocidad en cada instante), hay un instante <span class="math">c</span> con <span class="math">s'(c)\approx128{,}6&gt;110</span>.</p></details><div class="ejercicio" id="c05-ejr-5"><p class="enunciado-t"><b>Ejercicio 5.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que <span class="math">|\arctan x-\arctan y|\le|x-y|</span> para todo <span class="math">x,y</span>, y que <span class="math">e^x\ge1+x</span> para todo <span class="math">x</span>.</p></div><details class="pista"><summary>Pista</summary><p>Para la primera, acota la derivada de <span class="math">\arctan</span>. Para la segunda, aplica el valor medio a <span class="math">e^t</span> entre <span class="math">0</span> y <span class="math">x</span>, separando <span class="math">x&gt;0</span> y <span class="math">x&lt;0</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\frac{d}{dx}\arctan x=\frac1{1+x^2}\le1</span>, y la desigualdad <a class="ref" href="#eq:c05-acotada">(5.3)</a> da la primera. Para la segunda: <span class="math">e^x-1=e^c\,x</span> con <span class="math">c</span> entre <span class="math">0</span> y <span class="math">x</span>. Si <span class="math">x&gt;0</span>, <span class="math">e^c&gt;1</span> y <span class="math">e^x-1&gt;x</span>. Si <span class="math">x&lt;0</span>, <span class="math">e^c&lt;1</span> y, como <span class="math">x&lt;0</span>, <span class="math">e^cx&gt;x</span>, otra vez <span class="math">e^x-1&gt;x</span>. En <span class="math">x=0</span> hay igualdad.</p></details><div class="ejercicio" id="c05-ejr-6"><p class="enunciado-t"><b>Ejercicio 5.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Calcula <span class="math">\lim_{x\to0^+}x^x</span> y <span class="math">\lim_{x\to0}\left(\dfrac1x-\dfrac1{\operatorname{sen}x}\right)</span>.</p></div><details class="pista"><summary>Pista</summary><p>Para el primero escribe <span class="math">x^x=e^{x\ln x}</span>. Para el segundo, lleva a común denominador.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">x\ln x\to0</span> (ejemplo de la sección), así que <span class="math">x^x\to e^0=1</span>. El segundo es <span class="math">\frac{\operatorname{sen}x-x}{x\operatorname{sen}x}</span>, de la forma <span class="math">\tfrac00</span>; las derivadas dan <span class="math">\frac{\cos x-1}{\operatorname{sen}x+x\cos x}</span>, otra vez <span class="math">\tfrac00</span>, y una vez más <span class="math">\frac{-\operatorname{sen}x}{2\cos x-x\operatorname{sen}x}\to\frac02=0</span>.</p></details><div class="ejercicio" id="c05-ejr-7"><p class="enunciado-t"><b>Ejercicio 5.7</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que <span class="math">x^3+3x+1=0</span> tiene exactamente una raíz real.</p></div><details class="pista"><summary>Pista</summary><p>Bolzano para que exista; Rolle (o el signo de la derivada) para que sea única.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">p(x)=x^3+3x+1</span> vale <span class="math">-3</span> en <span class="math">-1</span> y <span class="math">1</span> en <span class="math">0</span>, así que tiene una raíz en <span class="math">(-1,0)</span>. Como <span class="math">p'(x)=3x^2+3&gt;0</span>, <span class="math">p</span> es estrictamente creciente (<a class="ref" href="#c05-creciente">Corolario 5.7</a>) y no puede anularse dos veces.</p></details><div class="ejercicio" id="c05-ejr-8"><p class="enunciado-t"><b>Ejercicio 5.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Sea <span class="math">f</span> dos veces derivable en <span class="math">\mathbb{R}</span> con tres ceros distintos. Demuestra que <span class="math">f''</span> tiene al menos un cero.</p></div><details class="pista"><summary>Pista</summary><p>Aplica Rolle entre ceros consecutivos de <span class="math">f</span>, y después a <span class="math">f'</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Sean <span class="math">r&lt;s&lt;t</span> los ceros. Rolle en <span class="math">[r,s]</span> y en <span class="math">[s,t]</span> da <span class="math">c_1\in(r,s)</span> y <span class="math">c_2\in(s,t)</span> con <span class="math">f'(c_1)=f'(c_2)=0</span>, y <span class="math">c_1&lt;c_2</span>. Rolle aplicado a <span class="math">f'</span> en <span class="math">[c_1,c_2]</span> da <span class="math">d</span> con <span class="math">f''(d)=0</span>.</p></details><div class="ejercicio" id="c05-ejr-9"><p class="enunciado-t"><b>Ejercicio 5.9</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Sea <span class="math">f</span> derivable en <span class="math">\mathbb{R}</span> con <span class="math">f'(x)=f(x)</span> para todo <span class="math">x</span> y <span class="math">f(0)=1</span>. Demuestra que <span class="math">f(x)=e^x</span>.</p></div><details class="pista"><summary>Pista</summary><p>Estudia <span class="math">g(x)=f(x)\,e^{-x}</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">g'(x)=f'(x)e^{-x}-f(x)e^{-x}=0</span>, así que <span class="math">g</span> es constante en <span class="math">\mathbb{R}</span> (<a class="ref" href="#c05-constante">Corolario 5.5</a>): <span class="math">g(x)=g(0)=1</span>, es decir, <span class="math">f(x)=e^x</span>. Es la primera ecuación diferencial del curso; el tema completo está en <a href="https://aaramirez.github.io/mate-ecuaciones-diferenciales/temario.html" target="_blank" rel="noopener">Ecuaciones diferenciales ordinarias</a>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisa mi uso de L'Hôpital</h3></div><div class="code-copia"><pre><code>Voy a resolver cinco límites con la regla de L'Hôpital y te mostraré cada paso. No me des la respuesta: dime en qué paso la forma ya no era indeterminada, en cuál el límite de f′/g′ no existía o en cuál habría sido más corto factorizar. Empieza proponiéndome uno donde la regla dé vueltas.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Desigualdades con el valor medio</h3></div><div class="code-copia"><pre><code>Dame tres desigualdades que se demuestren con el teorema del valor medio, del estilo de |sen x − sen y| ≤ |x − y|. Para cada una, espera mi demostración, dime qué función y qué intervalo convenía elegir y señala si me faltó verificar alguna hipótesis.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Lo que vale en promedio sobre un intervalo se cumple exactamente en algún punto de él. Rolle lo dice para una curva que vuelve a su altura: tiene una tangente horizontal. Lagrange lo inclina: alguna tangente es paralela a la cuerda, y por eso, si la media del viaje fue de 80 km/h, el velocímetro marcó 80 en algún instante. De ahí salen las consecuencias que usa todo el cálculo: derivada nula en un intervalo es función constante, derivada positiva es función creciente y derivada acotada es variación acotada. Cauchy lo hace para dos funciones a la vez, y con él se demuestra la regla de L'Hôpital, que vale solo para formas indeterminadas y solo cuando el límite de las derivadas existe.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué tres hipótesis pide el teorema de Rolle?</summary><p>Continuidad en <span class="math">[a,b]</span>, derivabilidad en <span class="math">(a,b)</span> y <span class="math">f(a)=f(b)</span>.</p></details><details><summary>¿Por qué la velocidad de Sofía tuvo que valer 80 km/h en algún instante?</summary><p>Porque su velocidad media fue <span class="math">320/4=80</span> y el teorema del valor medio da un <span class="math">c</span> con <span class="math">s'(c)=80</span>; de hecho hay dos, <span class="math">t\approx0{,}845</span> y <span class="math">t\approx3{,}155</span> h.</p></details><details><summary>¿Una función con derivada nula en todo su dominio es constante?</summary><p>Solo si el dominio es un intervalo; en un dominio con huecos puede tomar un valor en cada pedazo.</p></details><details><summary>¿Qué tiene Cauchy que no tiene aplicar Lagrange a <span class="math">f</span> y a <span class="math">g</span> por separado?</summary><p>Da un mismo <span class="math">c</span> para las dos funciones.</p></details><details><summary>¿Se puede usar L'Hôpital en <span class="math">\lim_{x\to0}\frac{\cos x}{x+1}</span>?</summary><p>No: no es indeterminado, y sustituyendo da <span class="math">1</span>.</p></details><details><summary>Si <span class="math">\lim f'/g'</span> no existe, ¿puede existir <span class="math">\lim f/g</span>?</summary><p>Sí, como en <span class="math">\frac{x+\operatorname{sen}x}{x}</span> cuando <span class="math">x\to\infty</span>.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué dice el teorema de Darboux sobre los valores que puede tomar una derivada, aunque no sea continua?<small>Pista: busca «Darboux theorem derivative intermediate value property».</small></li><li>¿Qué es el teorema de Stolz-Cesàro y por qué se le llama «L'Hôpital para sucesiones»?<small>Pista: busca «Stolz–Cesàro theorem».</small></li><li>¿Cómo funciona el algoritmo de Gruntz que usa SymPy para calcular límites?<small>Pista: busca «Gruntz algorithm limits thesis».</small></li><li>¿Qué es una función de Lipschitz y por qué la desigualdad del valor medio la produce?<small>Pista: busca «Lipschitz continuity mean value theorem».</small></li><li>¿Cómo se generaliza el teorema del valor medio a funciones de varias variables, y por qué falla para curvas en el plano con valores vectoriales?<small>Pista: busca «mean value theorem vector-valued functions counterexample».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://tutorial.math.lamar.edu/Classes/CalcI/MeanValueTheorem.aspx" target="_blank" rel="noopener">The Mean Value Theorem <small>Rolle y Lagrange con ejemplos resueltos, en inglés</small></a><a class="vid" href="https://tutorial.math.lamar.edu/Classes/CalcI/LHospitalsRule.aspx" target="_blank" rel="noopener">L'Hospital's Rule and Indeterminate Forms <small>la regla y las siete formas indeterminadas, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Mean_value_theorem" target="_blank" rel="noopener">Mean value theorem <small>historia, la versión de Cauchy y generalizaciones, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/L%27H%C3%B4pital%27s_rule" target="_blank" rel="noopener">L'Hôpital's rule <small>la demostración general y la historia de Bernoulli y L'Hôpital, en inglés</small></a><a class="vid" href="https://mathshistory.st-andrews.ac.uk/Biographies/Rolle/" target="_blank" rel="noopener">Michel Rolle en MacTutor <small>su vida y su teorema de 1691, en inglés</small></a><a class="vid" href="https://docs.sympy.org/latest/modules/solvers/solveset.html" target="_blank" rel="noopener">SymPy: solveset <small>la función de la práctica para resolver ecuaciones en un intervalo, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,seg,dot,label}=window.Lab;
+  const dec=(v,d)=>{const r=(Math.round(v*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);return r.replace('.',',').replace('-','−');};
+  const A=0,B=4;
+  const C=[
+    {f:x=>1+0.7*x+x*(4-x)*(1+0.3*x)/4,nom:'una loma'},
+    {f:x=>2+Math.sin(1.4*x)+0.35*x,nom:'una onda'},
+    {f:x=>3.4-0.5*x-x*(4-x)*(1.4-0.25*x)/3,nom:'un valle'}
+  ];
+  let K=0,anim=null;
+  const P=()=>+$('#c5c-p').value;
+  const m=()=>(C[K].f(B)-C[K].f(A))/(B-A);
+  const g=(x,l)=>C[K].f(x)-l*m()*(x-A);
+  const gd=(x,l)=>{const e=1e-5;return (g(x+e,l)-g(x-e,l))/(2*e);};
+  function extremo(hasta){
+    // extremo de g (lambda = 1) en [A, hasta]: el máximo si sobresale de los bordes, si no el mínimo
+    const N=600,base=C[K].f(A);let mx=-Infinity,xm=A,mn=Infinity,xn=A;
+    for(let i=0;i<=N;i++){const x=A+(hasta-A)*i/N,v=g(x,1);if(v>mx){mx=v;xm=x;}if(v<mn){mn=v;xn=x;}}
+    const usaMax=(gMaxTotal()-base)>=(base-gMinTotal());
+    return usaMax?{x:xm,v:mx,tipo:'máximo'}:{x:xn,v:mn,tipo:'mínimo'};
+  }
+  function gMaxTotal(){let mx=-Infinity;for(let i=0;i<=600;i++)mx=Math.max(mx,g(A+(B-A)*i/600,1));return mx;}
+  function gMinTotal(){let mn=Infinity;for(let i=0;i<=600;i++)mn=Math.min(mn,g(A+(B-A)*i/600,1));return mn;}
+  const dibujar=canvasWidget($('#c5c-cv'),w=>w<520?.85:.55,(ctx,w,h)=>{
+    const p=P(),l=Math.min(1,p/100);
+    let lo=Infinity,hi=-Infinity;for(let i=0;i<=200;i++){const x=A+(B-A)*i/200;[C[K].f(x),g(x,1)].forEach(v=>{lo=Math.min(lo,v);hi=Math.max(hi,v);});}
+    const pad=(hi-lo)*0.18;
+    const F=frame(ctx,w,h,{x0:-0.4,x1:4.4,y0:Math.min(0,lo-pad),y1:hi+pad});
+    if(l>0)curve(ctx,F,x=>(x>=A&&x<=B)?C[K].f(x):NaN,tok('--muted'),1.6,[5,5]);
+    curve(ctx,F,x=>(x>=A&&x<=B)?g(x,l):NaN,tok('--accent'),2.8);
+    // recta de las alturas
+    F.clip();ctx.strokeStyle=tok('--warm');ctx.lineWidth=1.2;ctx.setLineDash([3,4]);ctx.beginPath();ctx.moveTo(F.X(A),F.Y(g(A,l)));ctx.lineTo(F.X(B),F.Y(g(B,l)));ctx.stroke();ctx.setLineDash([]);ctx.restore();
+    dot(ctx,F.X(A),F.Y(g(A,l)),tok('--accent'),5);dot(ctx,F.X(B),F.Y(g(B,l)),tok('--accent'),5);
+    if(p>100){
+      const xs=A+(B-A)*Math.min(1,(p-100)/100),e=extremo(xs);
+      F.clip();ctx.strokeStyle=tok('--warm');ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(F.X(xs),F.p.t);ctx.lineTo(F.X(xs),F.p.t+F.ph);ctx.stroke();ctx.restore();
+      dot(ctx,F.X(e.x),F.Y(e.v),tok('--warm'),7);
+      if(p>200){const L=1.4*Math.min(1,(p-200)/100)+0.05;seg(ctx,F,()=>e.v,e.x-L,e.x+L,tok('--good'),3,4);label(ctx,'c',F.X(e.x)-4,F.Y(e.v)+(e.tipo==='máximo'?18:-18),tok('--good'));}
+    }
+  });
+  function leer(){
+    const p=P(),l=Math.min(1,p/100);
+    $('#c5c-p-o').textContent=p;
+    const ga=g(A,l),gb=g(B,l);
+    let s='<span>Curva: '+C[K].nom+'. f(0) = '+dec(C[K].f(A),3)+', f(4) = '+dec(C[K].f(B),3)+'; pendiente de la cuerda m = '+dec(m(),3)+'.</span>';
+    if(p<=100){
+      s+='<span class="big">Fase 1: igualar alturas (se resta '+dec(l,2)+' · m · x)</span>';
+      s+='<span>Altura en 0: '+dec(ga,3)+' · altura en 4: '+dec(gb,3)+' · diferencia: '+dec(gb-ga,3)+'</span>';
+      if(p===100)s+='<span class="ok">Alturas iguales: g(0) = g(4). Ya se puede aplicar Rolle a g.</span>';
+    }else{
+      const xs=A+(B-A)*Math.min(1,(p-100)/100),e=extremo(xs);
+      if(p<=200){
+        s+='<span class="big">Fase 2: barrido hasta x = '+dec(xs,2)+'</span>';
+        s+='<span>Mejor '+e.tipo+' visto hasta ahora: g('+dec(e.x,3)+') = '+dec(e.v,3)+'. Weierstrass asegura que existe; si sobresale de la altura de los bordes, está en el interior.</span>';
+      }else{
+        s+='<span class="big">Fase 3: en c = '+dec(e.x,3)+' la tangente es horizontal</span>';
+        s+='<span class="ok">g′(c) ≈ '+dec(gd(e.x,1),4)+' (Fermat: en un extremo interior la derivada se anula).</span>';
+        s+='<span>Como g′(c) = f′(c) − m, también f′(c) = m = '+dec(m(),3)+': es el teorema del valor medio para f.</span>';
+      }
+    }
+    $('#c5c-out').innerHTML=s;dibujar();
+  }
+  function parar(){if(anim){cancelAnimationFrame(anim);anim=null;}$('#c5c-play').textContent='Reproducir';}
+  function play(){
+    if(anim){parar();return;}
+    if(P()>=300)$('#c5c-p').value=0;
+    const reducido=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    $('#c5c-play').textContent='Pausa';
+    let t0=null;const v0=P();
+    const paso=ts=>{if(t0===null)t0=ts;let v=v0+(ts-t0)/20;if(reducido)v=Math.ceil((v0+1)/100)*100;
+      if(v>=300){$('#c5c-p').value=300;leer();parar();return;}
+      $('#c5c-p').value=Math.round(v);leer();
+      if(reducido){parar();return;}
+      anim=requestAnimationFrame(paso);};
+    anim=requestAnimationFrame(paso);
+  }
+  function elegir(k){parar();K=k;document.querySelectorAll('#c5c-fn button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k?'true':'false'));leer();}
+  document.querySelectorAll('#c5c-fn button').forEach(b=>b.addEventListener('click',()=>elegir(+b.dataset.k)));
+  $('#c5c-p').addEventListener('input',()=>{parar();leer();});
+  $('#c5c-play').addEventListener('click',play);
+  $('#c5c-reset').addEventListener('click',()=>{parar();$('#c5c-p').value=0;leer();});
+  elegir(0);
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,seg,dot,label}=window.Lab;
+  const dec=(v,d)=>{const r=(Math.round(v*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);return (r.replace(/^-0(\.0+)?$/,'0$1')).replace('.',',').replace('-','−');};
+  const F={
+    viaje:{f:t=>60*t*t-10*t*t*t,d:t=>120*t-30*t*t,lo:0,hi:4,v:{x0:-0.3,x1:4.3,y0:-30,y1:360},nom:'s(t) = 60t² − 10t³',u:' km/h',x:'t'},
+    cub:{f:x=>x*x*x-3*x,d:x=>3*x*x-3,lo:-2.5,hi:2.5,v:{x0:-2.8,x1:2.8,y0:-9,y1:9},nom:'f(x) = x³ − 3x',u:'',x:'x'},
+    sen:{f:Math.sin,d:Math.cos,lo:0,hi:12.5,v:{x0:-0.5,x1:13,y0:-1.8,y1:1.8},nom:'f(x) = sen x',u:'',x:'x'},
+    raiz:{f:x=>Math.sqrt(Math.max(0,x)),d:x=>x>0?0.5/Math.sqrt(x):Infinity,lo:0,hi:9,v:{x0:-0.5,x1:9.5,y0:-0.6,y1:3.6},nom:'f(x) = √x',u:'',x:'x'}
+  };
+  let K='viaje',Fr=null;
+  const ini={viaje:[0,4],cub:[-2,2],sen:[0.5,10],raiz:[0,4]};
+  const pos=v=>{const q=F[K];return q.lo+(q.hi-q.lo)*v/1000;};
+  const sl=x=>{const q=F[K];return Math.round((x-q.lo)/(q.hi-q.lo)*1000);};
+  function ab(){let a=pos(+$('#c5a-a').value),b=pos(+$('#c5a-b').value);return a<=b?[a,b]:[b,a];}
+  function raices(g,a,b){
+    const out=[],N=1200;let xp=a,gp=g(a+1e-9);
+    for(let i=1;i<=N;i++){const x=a+(b-a)*i/N-(i===N?1e-9:0),gx=g(x);
+      if(isFinite(gp)&&isFinite(gx)&&gp*gx<0){let lo=xp,hi=x;for(let k=0;k<60;k++){const m=(lo+hi)/2;if(g(lo)*g(m)<=0)hi=m;else lo=m;}out.push((lo+hi)/2);}
+      else if(gx===0&&i<N)out.push(x);
+      xp=x;gp=gx;}
+    return out;
+  }
+  function calc(){
+    const q=F[K],[a,b]=ab();
+    if(b-a<1e-6)return {a,b,m:NaN,cs:[]};
+    const m=(q.f(b)-q.f(a))/(b-a);
+    return {a,b,m,cs:raices(x=>q.d(x)-m,a,b)};
+  }
+  const dibujar=canvasWidget($('#c5a-cv'),w=>w<520?.85:.6,(ctx,w,h)=>{
+    const q=F[K],r=calc();
+    const Fv=frame(ctx,w,h,q.v);Fr=Fv;
+    curve(ctx,Fv,x=>(x>=q.lo&&x<=q.hi)?q.f(x):NaN,tok('--accent'),2.6);
+    if(isFinite(r.m)){
+      Fv.clip();ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.8;ctx.setLineDash([6,5]);ctx.beginPath();
+      ctx.moveTo(Fv.X(r.a),Fv.Y(q.f(r.a)));ctx.lineTo(Fv.X(r.b),Fv.Y(q.f(r.b)));ctx.stroke();ctx.setLineDash([]);ctx.restore();
+      const Lx=(Fv.x1-Fv.x0)*0.12;
+      r.cs.forEach(c=>{const y=q.f(c);seg(ctx,Fv,x=>y+r.m*(x-c),c-Lx,c+Lx,tok('--good'),2.4,4);dot(ctx,Fv.X(c),Fv.Y(y),tok('--good'),5);});
+    }
+    [r.a,r.b].forEach((x,i)=>{dot(ctx,Fv.X(x),Fv.Y(q.f(x)),tok('--warm'),7);label(ctx,i?'b':'a',Fv.X(x)+9,Fv.Y(q.f(x))+14,tok('--warm'));});
+  });
+  function leer(){
+    const q=F[K],r=calc();
+    $('#c5a-a-o').textContent=dec(r.a,2);$('#c5a-b-o').textContent=dec(r.b,2);
+    let s='<span>'+q.nom+' en ['+dec(r.a,2)+'; '+dec(r.b,2)+']</span>';
+    if(!isFinite(r.m)){s+='<span class="warn">Los dos extremos coinciden: no hay arco ni cuerda. Separa a y b.</span>';}
+    else{
+      s+='<span class="big">Pendiente de la cuerda: m = '+dec(r.m,3)+q.u+'</span>';
+      if(r.cs.length===0)s+='<span class="warn">No se encontró c (no debería pasar si f es derivable en (a, b)).</span>';
+      else{
+        s+='<span>'+(r.cs.length===1?'Un punto c':r.cs.length+' puntos c')+' con f′(c) = m:</span>';
+        s+=r.cs.map(c=>'<span class="ok">'+q.x+' = '+dec(c,3)+' → f′('+dec(c,3)+') = '+dec(q.d(c),3)+q.u+'</span>').join('');
+      }
+      if(K==='raiz'&&r.a===0)s+='<span>√x no es derivable en 0, pero el teorema solo pide derivabilidad en el intervalo abierto (0, b).</span>';
+      if(K==='viaje'&&Math.abs(r.a)<1e-9&&Math.abs(r.b-4)<1e-9)s+='<span>Todo el viaje: 320 km en 4 h. El velocímetro marcó la media, 80 km/h, dos veces: t = 2 ± 2/√3.</span>';
+    }
+    $('#c5a-out').innerHTML=s;dibujar();
+  }
+  function elegir(k){K=k;document.querySelectorAll('#c5a-fn button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k?'true':'false'));
+    $('#c5a-a').value=sl(ini[k][0]);$('#c5a-b').value=sl(ini[k][1]);leer();}
+  document.querySelectorAll('#c5a-fn button').forEach(b=>b.addEventListener('click',()=>elegir(b.dataset.k)));
+  $('#c5a-a').addEventListener('input',leer);$('#c5a-b').addEventListener('input',leer);
+  const cv=$('#c5a-cv');cv.style.touchAction='none';let cual=null;
+  const xEv=ev=>{const r=cv.getBoundingClientRect();return Fr.IX(ev.clientX-r.left);};
+  cv.addEventListener('pointerdown',ev=>{if(!Fr)return;const x=xEv(ev),pa=pos(+$('#c5a-a').value),pb=pos(+$('#c5a-b').value);
+    cual=Math.abs(x-pa)<=Math.abs(x-pb)?'#c5a-a':'#c5a-b';
+    cv.setPointerCapture(ev.pointerId);mover(ev);});
+  const mover=ev=>{const q=F[K];let x=Math.max(q.lo,Math.min(q.hi,xEv(ev)));$(cual).value=sl(x);leer();};
+  cv.addEventListener('pointermove',ev=>{if(cual)mover(ev);});
+  cv.addEventListener('pointerup',()=>{cual=null;});cv.addEventListener('pointercancel',()=>{cual=null;});
+  elegir('viaje');
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,dot,label}=window.Lab;
+  const dec=(v,d)=>{if(!isFinite(v))return '∞';const r=(Math.round(v*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);return r.replace('.',',').replace('-','−');};
+  const P=[
+    {g:Math.cos,f:Math.sin,gd:t=>-Math.sin(t),fd:Math.cos,bmin:0.6,bmax:2*Math.PI-0.2,b0:1.5*Math.PI,v:{x0:-2.3,x1:2.3,equal:true,cy:0},nom:'g = cos t, f = sen t'},
+    {g:t=>t*t,f:t=>t*t*t,gd:t=>2*t,fd:t=>3*t*t,bmin:0.3,bmax:1.5,b0:1,v:{x0:-0.3,x1:2.5,y0:-0.4,y1:3.6},nom:'g = t², f = t³'},
+    {g:t=>t-Math.sin(t),f:t=>1-Math.cos(t),gd:t=>1-Math.cos(t),fd:Math.sin,bmin:0.6,bmax:2*Math.PI,b0:2*Math.PI,v:{x0:-0.4,x1:6.7,y0:-0.4,y1:2.6},nom:'g = t − sen t, f = 1 − cos t'}
+  ];
+  let K=0,Fr=null;
+  const bv=()=>{const p=P[K];return p.bmin+(p.bmax-p.bmin)*(+$('#c5d-b').value)/1000;};
+  const tv=()=>bv()*(+$('#c5d-t').value)/1000;
+  function cs(b){
+    const p=P[K],dg=p.g(b)-p.g(0),df=p.f(b)-p.f(0);
+    const H=t=>df*p.gd(t)-dg*p.fd(t);const out=[],N=1500;let tp=1e-6,hp=H(tp);
+    for(let i=1;i<=N;i++){const t=b*i/N-(i===N?1e-6:0),h=H(t);
+      if(hp*h<0){let lo=tp,hi=t;for(let k=0;k<60;k++){const m=(lo+hi)/2;if(H(lo)*H(m)<=0)hi=m;else lo=m;}out.push((lo+hi)/2);}
+      else if(Math.abs(h)<1e-12&&i<N)out.push(t);
+      tp=t;hp=h;}
+    return out;
+  }
+  function angulo(t,b){const p=P[K];const a1=Math.atan2(p.fd(t),p.gd(t)),a2=Math.atan2(p.f(b)-p.f(0),p.g(b)-p.g(0));let d=Math.abs(a1-a2)%Math.PI;return Math.min(d,Math.PI-d);}
+  function recta(ctx,F,x,y,dx,dy,color,lw){const n=Math.hypot(dx,dy);if(n<1e-12)return;const L=(F.x1-F.x0)*0.3;dx*=L/n;dy*=L/n;F.clip();ctx.strokeStyle=color;ctx.lineWidth=lw;ctx.beginPath();ctx.moveTo(F.X(x-dx),F.Y(y-dy));ctx.lineTo(F.X(x+dx),F.Y(y+dy));ctx.stroke();ctx.restore();}
+  const dibujar=canvasWidget($('#c5d-cv'),w=>w<520?.9:.6,(ctx,w,h)=>{
+    const p=P[K],b=bv(),t=tv(),F=frame(ctx,w,h,p.v);Fr=F;
+    // la curva completa, tenue, y el arco [0, b]
+    const pinta=(t0,t1,color,lw)=>{F.clip();ctx.strokeStyle=color;ctx.lineWidth=lw;ctx.beginPath();for(let i=0;i<=400;i++){const s=t0+(t1-t0)*i/400;const X=F.X(p.g(s)),Y=F.Y(p.f(s));i?ctx.lineTo(X,Y):ctx.moveTo(X,Y);}ctx.stroke();ctx.restore();};
+    pinta(0,p.bmax,tok('--grid'),2);pinta(0,b,tok('--accent'),2.8);
+    F.clip();ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.8;ctx.setLineDash([6,5]);ctx.beginPath();ctx.moveTo(F.X(p.g(0)),F.Y(p.f(0)));ctx.lineTo(F.X(p.g(b)),F.Y(p.f(b)));ctx.stroke();ctx.setLineDash([]);ctx.restore();
+    cs(b).forEach(c=>{recta(ctx,F,p.g(c),p.f(c),p.gd(c),p.fd(c),tok('--good'),1.6);dot(ctx,F.X(p.g(c)),F.Y(p.f(c)),tok('--good'),5);});
+    const par=angulo(t,b)<0.03;
+    recta(ctx,F,p.g(t),p.f(t),p.gd(t),p.fd(t),par?tok('--good'):tok('--c-apl'),2.6);
+    dot(ctx,F.X(p.g(0)),F.Y(p.f(0)),tok('--accent'),5);dot(ctx,F.X(p.g(b)),F.Y(p.f(b)),tok('--accent'),5);
+    label(ctx,'t = 0',F.X(p.g(0))+8,F.Y(p.f(0))+14,tok('--muted'));label(ctx,'t = b',F.X(p.g(b))+8,F.Y(p.f(b))-12,tok('--muted'));
+    dot(ctx,F.X(p.g(t)),F.Y(p.f(t)),tok('--warm'),7);
+  });
+  function leer(){
+    const p=P[K],b=bv(),t=tv(),dg=p.g(b)-p.g(0),df=p.f(b)-p.f(0);
+    $('#c5d-t-o').textContent=dec(t,3);$('#c5d-b-o').textContent=dec(b,3);
+    const mc=Math.abs(dg)<1e-12?Infinity:df/dg,mt=Math.abs(p.gd(t))<1e-12?Infinity:p.fd(t)/p.gd(t);
+    const lista=cs(b),par=angulo(t,b)<0.03;
+    let s='<span>'+p.nom+', con t en [0; '+dec(b,3)+'].</span>';
+    s+='<span class="big">Cuerda: Δf/Δg = '+dec(df,3)+' / '+dec(dg,3)+' = '+dec(mc,3)+' · tangente en t: f′/g′ = '+dec(mt,3)+'</span>';
+    s+=par?'<span class="ok">La tangente es paralela a la cuerda: t = '+dec(t,3)+' es (casi) un c de Cauchy.</span>':'<span>Ángulo entre la tangente y la cuerda: '+dec(angulo(t,b)*180/Math.PI,1)+'°.</span>';
+    s+='<span>Los c de este arco, con (f(b) − f(a)) g′(c) = (g(b) − g(a)) f′(c): '+(lista.length?lista.map(c=>dec(c,3)).join(' · '):'ninguno encontrado')+'</span>';
+    if(K===0&&b>Math.PI)s+='<span>La curva pasa por una tangente vertical: no es la gráfica de una función, y aun así el teorema vale.</span>';
+    if(K===1&&Math.abs(b-1)<0.01)s+='<span>Con b = 1, c = 2/3 ≈ 0,667, distinto de los c de Lagrange para f (≈ 0,577) y para g (0,5).</span>';
+    $('#c5d-out').innerHTML=s;dibujar();
+  }
+  function elegir(k){K=k;document.querySelectorAll('#c5d-fn button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.k===k?'true':'false'));
+    const p=P[k];$('#c5d-b').value=Math.round((p.b0-p.bmin)/(p.bmax-p.bmin)*1000);$('#c5d-t').value=300;leer();}
+  document.querySelectorAll('#c5d-fn button').forEach(x=>x.addEventListener('click',()=>elegir(+x.dataset.k)));
+  $('#c5d-t').addEventListener('input',leer);$('#c5d-b').addEventListener('input',leer);
+  const cv=$('#c5d-cv');cv.style.touchAction='none';let arr=false;
+  const mover=ev=>{if(!Fr)return;const r=cv.getBoundingClientRect(),px=ev.clientX-r.left,py=ev.clientY-r.top,p=P[K],b=bv();
+    let best=0,bd=Infinity;for(let i=0;i<=600;i++){const s=b*i/600,d=Math.hypot(Fr.X(p.g(s))-px,Fr.Y(p.f(s))-py);if(d<bd){bd=d;best=s;}}
+    $('#c5d-t').value=Math.round(best/b*1000);leer();};
+  cv.addEventListener('pointerdown',ev=>{arr=true;cv.setPointerCapture(ev.pointerId);mover(ev);});
+  cv.addEventListener('pointermove',ev=>{if(arr)mover(ev);});
+  cv.addEventListener('pointerup',()=>{arr=false;});cv.addEventListener('pointercancel',()=>{arr=false;});
+  elegir(0);
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,curve,dot}=window.Lab;
+  const dec=(v,d)=>{if(!isFinite(v))return '—';const r=(Math.round(v*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);return r.replace('.',',').replace('-','−');};
+  const E=[
+    {q:x=>Math.sin(x)/x,d:x=>Math.cos(x),a:0,L:1,Lt:'1',v:{x0:-1.3,x1:1.3,y0:0.2,y1:1.25},f:'sen x',g:'x',fp:'cos x',gp:'1',form:'0/0'},
+    {q:x=>(1-Math.cos(x))/(x*x),d:x=>Math.sin(x)/(2*x),a:0,L:0.5,Lt:'1/2',v:{x0:-1.3,x1:1.3,y0:0.25,y1:0.6},f:'1 − cos x',g:'x²',fp:'sen x',gp:'2x',form:'0/0'},
+    {q:x=>(Math.exp(x)-1)/x,d:x=>Math.exp(x),a:0,L:1,Lt:'1',v:{x0:-1.3,x1:1.3,y0:0,y1:3.2},f:'eˣ − 1',g:'x',fp:'eˣ',gp:'1',form:'0/0'},
+    {q:x=>Math.log(x)/(x-1),d:x=>1/x,a:1,L:1,Lt:'1',v:{x0:0.1,x1:2.3,y0:0,y1:3.2},f:'ln x',g:'x − 1',fp:'1/x',gp:'1',form:'0/0'},
+    {q:x=>(x-Math.sin(x))/(x*x*x),d:x=>(1-Math.cos(x))/(3*x*x),a:0,L:1/6,Lt:'1/6',v:{x0:-1.3,x1:1.3,y0:0.12,y1:0.19},f:'x − sen x',g:'x³',fp:'1 − cos x',gp:'3x²',form:'0/0'}
+  ];
+  let K=0;
+  const H=()=>Math.pow(10,-(+$('#c5b-h').value));
+  const dibujar=canvasWidget($('#c5b-cv'),w=>w<520?.85:.55,(ctx,w,h)=>{
+    const e=E[K],F=frame(ctx,w,h,e.v),x=e.a+H();
+    const sinA=t=>Math.abs(t-e.a)<1e-9?NaN:t;
+    curve(ctx,F,()=>e.L,tok('--muted'),1.5,[5,5]);
+    F.clip();ctx.strokeStyle=tok('--warm');ctx.lineWidth=1.2;ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(F.X(x),F.p.t);ctx.lineTo(F.X(x),F.p.t+F.ph);ctx.stroke();ctx.setLineDash([]);ctx.restore();
+    curve(ctx,F,t=>e.d(sinA(t)),tok('--c-apl'),2.4);
+    curve(ctx,F,t=>e.q(sinA(t)),tok('--accent'),2.6);
+    if(x<=F.x1){dot(ctx,F.X(x),F.Y(e.q(x)),tok('--accent'),6);dot(ctx,F.X(x),F.Y(e.d(x)),tok('--c-apl'),5);}
+    ctx.beginPath();ctx.arc(F.X(e.a),F.Y(e.L),6,0,Math.PI*2);ctx.fillStyle=tok('--card');ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=tok('--muted');ctx.stroke();
+  });
+  function leer(){
+    const e=E[K],h=H(),x=e.a+h,q=e.q(x),d=e.d(x);
+    $('#c5b-h-o').textContent=dec(h,h<0.01?4:3);
+    let t='<tr><th>h</th><th>f/g</th><th>f′/g′</th><th>|f/g − L|</th><th>|f′/g′ − L|</th></tr>';
+    [1,0.1,0.01,0.001].forEach(hh=>{const xx=e.a+hh;const act=Math.abs(Math.log10(hh)-Math.log10(h))<0.026;
+      t+='<tr'+(act?' class="c5b-act"':'')+'><td>'+dec(hh,3)+'</td><td>'+dec(e.q(xx),6)+'</td><td>'+dec(e.d(xx),6)+'</td><td>'+dec(Math.abs(e.q(xx)-e.L),6)+'</td><td>'+dec(Math.abs(e.d(xx)-e.L),6)+'</td></tr>';});
+    $('#c5b-tab').innerHTML=t;
+    let s='<span>Límite de ('+e.f+') / ('+e.g+') cuando x → '+e.a+', forma '+e.form+'. Derivadas: ('+e.fp+') / ('+e.gp+').</span>';
+    s+='<span class="big">En x = '+dec(x,4)+': f/g = '+dec(q,6)+' · f′/g′ = '+dec(d,6)+'</span>';
+    s+='<span>Límite L = '+e.Lt+' = '+dec(e.L,6)+'. Distancias: '+dec(Math.abs(q-e.L),6)+' y '+dec(Math.abs(d-e.L),6)+'.</span>';
+    if(K===0)s+='<span class="warn">Cuidado: usar L\'Hôpital aquí es un círculo vicioso, porque la derivada del seno se dedujo de este límite.</span>';
+    else if(K===1||K===4)s+='<span>f′/g′ vuelve a ser 0/0 en el punto: la regla se aplica otra vez, y por eso f′/g′ tiene el mismo límite.</span>';
+    else s+='<span>f′/g′ ya no es indeterminado: basta sustituir x = '+e.a+' para leer L.</span>';
+    $('#c5b-out').innerHTML=s;dibujar();
+  }
+  function elegir(k){K=k;document.querySelectorAll('#c5b-fn button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k?'true':'false'));leer();}
+  document.querySelectorAll('#c5b-fn button').forEach(b=>b.addEventListener('click',()=>elegir(+b.dataset.k)));
+  $('#c5b-h').addEventListener('input',leer);
+  elegir(0);
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,seg,dot}=window.Lab;
+  const dec=(v,d)=>{const r=(Math.round(v*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);return r.replace(/^-(0[.,]0+)$/,'$1').replace('.',',').replace('-','−');};
+  const E=[
+    {q:x=>(x+Math.sin(x))/x,d:x=>1+Math.cos(x),L:1,Lt:'1',f:'x + sen x',g:'x',fp:'1 + cos x',gp:'1',
+     x:v=>5+195*v/1000,win:x=>[Math.max(0.5,x-60),x+8],y:[-0.3,2.4]},
+    {q:x=>x*x*Math.sin(1/x)/Math.sin(x),d:x=>(2*x*Math.sin(1/x)-Math.cos(1/x))/Math.cos(x),L:0,Lt:'0',f:'x² sen(1/x)',g:'sen x',fp:'2x sen(1/x) − cos(1/x)',gp:'cos x',
+     x:v=>Math.pow(10,-(0.3+2*v/1000)),win:x=>[0,Math.min(1.2,Math.max(0.08,x*4))],y:[-1.5,1.5]}
+  ];
+  let K=0;
+  const X=()=>E[K].x(+$('#c5e-x').value);
+  const dibujar=canvasWidget($('#c5e-cv'),w=>w<520?.8:.5,(ctx,w,h)=>{
+    const e=E[K],x=X(),[a,b]=e.win(x);
+    const F=frame(ctx,w,h,{x0:a,x1:b,y0:e.y[0],y1:e.y[1]});
+    seg(ctx,F,()=>e.L,a,b,tok('--muted'),1.4,2);
+    const lo=K===1?Math.max(a,b/2000):a;
+    seg(ctx,F,e.d,lo,b,tok('--c-apl'),2,4000);
+    seg(ctx,F,e.q,lo,b,tok('--accent'),2.8,4000);
+    F.clip();ctx.strokeStyle=tok('--warm');ctx.lineWidth=1.5;ctx.setLineDash([4,3]);ctx.beginPath();ctx.moveTo(F.X(x),F.p.t);ctx.lineTo(F.X(x),F.p.t+F.ph);ctx.stroke();ctx.setLineDash([]);ctx.restore();
+    dot(ctx,F.X(x),F.Y(e.q(x)),tok('--accent'),6);dot(ctx,F.X(x),F.Y(e.d(x)),tok('--c-apl'),6);
+  });
+  function leer(){
+    const e=E[K],x=X();
+    $('#c5e-x-o').textContent=K===0?dec(x,1):dec(x,4);
+    // rango de f'/g' en la última ventana
+    let mn=Infinity,mx=-Infinity;const [u0,u1]=K===0?[x-2*Math.PI,x]:[x,2*x];
+    for(let i=0;i<=3000;i++){const t=u0+(u1-u0)*i/3000,v=e.d(t);if(isFinite(v)){mn=Math.min(mn,v);mx=Math.max(mx,v);}}
+    let s='<span>Límite de ('+e.f+') / ('+e.g+'). Derivadas: ('+e.fp+') / ('+e.gp+').</span>';
+    s+='<span class="big">En x = '+(K===0?dec(x,1):dec(x,4))+': f/g = '+dec(e.q(x),5)+' · f′/g′ = '+dec(e.d(x),5)+'</span>';
+    if(K===0){
+      s+='<span class="ok">f/g → 1: su distancia a 1 es |sen x|/x ≤ 1/x = '+dec(1/x,5)+'.</span>';
+      s+='<span class="warn">f′/g′ = 1 + cos x recorrió ['+dec(mn,3)+'; '+dec(mx,3)+'] en la última vuelta (de x − 2π a x): sigue oscilando entre 0 y 2, no tiene límite.</span>';
+    }else{
+      s+='<span class="ok">f/g → 0: es (x / sen x) · x sen(1/x), y el segundo factor está acotado por x = '+dec(x,4)+'.</span>';
+      s+='<span class="warn">f′/g′ recorrió ['+dec(mn,3)+'; '+dec(mx,3)+'] entre x y 2x: el término −cos(1/x) oscila entre −1 y 1 cada vez más rápido, sin límite.</span>';
+    }
+    s+='<span>La regla de L\'Hôpital exige que exista el límite de f′/g′. Aquí no existe, así que la regla no decide; el límite de f/g sale por otro camino.</span>';
+    $('#c5e-out').innerHTML=s;dibujar();
+  }
+  function elegir(k){K=k;document.querySelectorAll('#c5e-fn button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k?'true':'false'));$('#c5e-x').value=150;leer();}
+  document.querySelectorAll('#c5e-fn button').forEach(b=>b.addEventListener('click',()=>elegir(+b.dataset.k)));
+  $('#c5e-x').addEventListener('input',leer);
+  elegir(0);
+})();
+</script>
+</body>
+</html>

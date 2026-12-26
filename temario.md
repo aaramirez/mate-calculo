@@ -192,7 +192,7 @@ Aproximar una función con un polinomio y saber cuánto se equivoca.
 
 - Sube el grado del polinomio de Taylor de sen x y mira hasta dónde lo copia
 - Newton paso a paso: elige el punto de partida y mira las tangentes acercarse a la raíz, o escaparse
-- Mueve el punto a de la recta tangente de √x y aproxima √1,1 desde 1 y desde 1,21: mira cómo el error crece al alejarte
+- Mueve el punto a de la recta tangente de √x y aproxima √1,1 desde 1, desde 1,21 y desde 2,25: mira cómo el error crece al alejarte y por qué 1 y 1,21 dan lo mismo
 - Calculadora de la cota de Lagrange: elige x y el grado n para eˣ y mira, paso a paso, cuántos términos hacen falta para seis decimales
 - Predice si cos x ≥ 1 − x²/2 para todo x y compruébalo con la gráfica de la diferencia y el signo del resto de Taylor
 
